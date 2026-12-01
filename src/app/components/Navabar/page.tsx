@@ -127,6 +127,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const openQuotePopup = () => setOpen(true);
+
+    window.addEventListener("megha-open-quote-popup", openQuotePopup);
+    return () => {
+      window.removeEventListener("megha-open-quote-popup", openQuotePopup);
+    };
+  }, []);
+
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
