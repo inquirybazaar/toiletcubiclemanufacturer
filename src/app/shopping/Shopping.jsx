@@ -82,7 +82,7 @@ export default function Shopping() {
               className="group relative bg-white border border-blue-900/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col hover:-translate-y-1"
             >
               {/* Product Image */}
-              <div className="relative h-75 w-full overflow-hidden bg-blue-950/5">
+              <div className="relative h-90 md:h-75 w-full overflow-hidden ">
                 {product.image ? (
                   <img
                     src={product.image}
@@ -90,9 +90,9 @@ export default function Shopping() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-950/10 to-blue-950/5">
+                  <div className="w-full h-full flex items-center justify-center">
                     <div className="text-center px-6">
-                      <Layers className="w-10 h-10 mx-auto mb-2 text-[#0d2461]/30" />
+                    
 
                       <span className="text-xs font-semibold uppercase tracking-wider text-blue-900/40">
                         Product Image

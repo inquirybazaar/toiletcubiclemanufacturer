@@ -305,7 +305,7 @@ export default function ProjectDetail() {
                                 <img
                                     src={desktopImage}
                                     alt={project.name}
-                                    className="w-full h-[400px] sm:h-[500px] lg:h-[600px] object-cover"
+                                    className="w-full h-320px] sm:h-[500px] lg:h-[600px] object-cover"
                                 />
                             </picture>
                         </div>
