@@ -66,15 +66,15 @@ const products = [
 
 
 
-// const customization = [
-//   "Available restroom dimensions",
-//   "Number of required cubicles",
-//   "Panel thickness and material selection",
-//   "Door and partition configurations",
-//   "Hardware and fitting requirements",
-//   "Colour and finish preferences",
-//   "Site-specific installation requirements",
-// ];
+const customization = [
+  "Available restroom dimensions",
+  "Number of required cubicles",
+  "Panel thickness and material selection",
+  "Door and partition configurations",
+  "Hardware and fitting requirements",
+  "Colour and finish preferences",
+  "Site-specific installation requirements",
+];
 
  const industries = [
   {
@@ -130,7 +130,7 @@ const locations = [
 
 
 const SectionLabel = ({ children, light = false }) => (
-  <div className={`mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] ${
+  <div className={`mb-5 flex !items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] ${
     light ? "text-[#F5BD24]" : "text-[#142F6C]"
   }`}>
     <span className={`h-[2px] w-8 ${light ? "bg-[#F5BD24]" : "bg-[#142F6C]"}`} />
@@ -412,7 +412,7 @@ export default function RestRoom({ city = "Delhi" }) {
       
     
      {/* // Customized Solutions */}
-      {/* <section className="relative overflow-hidden bg-white py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-white py-20 sm:py-28">
         <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#eaf5f0]" />
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
@@ -484,7 +484,7 @@ export default function RestRoom({ city = "Delhi" }) {
 
           </div>
         </div>
-      </section>  */}
+      </section> 
 
       {/* WHY CHOOSE */}
      <WhyChooseToiletCubiclesC city={city} />

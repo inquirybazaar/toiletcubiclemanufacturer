@@ -44,10 +44,10 @@ export default function HeroC({ city }) {
 
           {/* Heading */}
           <h1 className="text-3xl flex font-extrabold flex-wrap justify-center text-nowrap  leading-[0.9]  text-white sm:text-6xl">
-           Commercial Toilet Cubicle Manufacturer
+           Commercial Toilet Cubicle 
             
             <span className="text-[#f5bd24] ml-4">
-               in {city}
+             Manufacturer in {city}
             </span>
           </h1>
 
