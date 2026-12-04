@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 
 import ToiletCubicle from "./ToiletCubicle";
 import RestRoom from "./RestRoom";
+import Commercial from "./Commercial";
+import ToiletCubiclePartition from "./ToiletCubiclesPartition";
 
 // ============================================================
 // ALLOWED CITIES
@@ -124,17 +126,27 @@ function getPageData(location) {
   let citySlug = "";
   let type = "";
 
-  if (slug.startsWith("toilet-cubicle-in-")) {
-    citySlug = slug.replace("toilet-cubicle-in-", "");
-    type = "toilet";
-  } else if (slug.startsWith("restroom-cubicle-in-")) {
-    citySlug = slug.replace("restroom-cubicle-in-", "");
-    type = "restroom";
-  } else {
-    return null;
-  }
+if (slug.startsWith("toilet-cubicle-in-")) {
+  citySlug = slug.replace("toilet-cubicle-in-", "");
+  type = "toilet";
+} else if (slug.startsWith("restroom-cubicle-in-")) {
+  citySlug = slug.replace("restroom-cubicle-in-", "");
+  type = "restroom";
+} else if (
+  slug.startsWith("commercial-toilet-cubicle-manufacturer-in-")
+) {
+  citySlug = slug.replace(
+    "commercial-toilet-cubicle-manufacturer-in-",
+    ""
+  );
+  type = "commercial";
+} else if (slug.startsWith("toilet-cubicle-partition-in-")) {
+  citySlug = slug.replace("toilet-cubicle-partition-in-", "");
+  type = "partition";
+} else {
+  return null;
+}
 
-  // Convert slug to city name
   const city = citySlug
     .split("-")
     .filter(Boolean)
@@ -144,28 +156,20 @@ function getPageData(location) {
     )
     .join(" ");
 
-  // Check city
-  const cityExists = cities.some(
-    (allowedCity) =>
-      allowedCity.toLowerCase() === city.toLowerCase()
-  );
-
-  if (!cityExists) {
-    return null;
-  }
-
-  // Use original city spelling from array
   const actualCity = cities.find(
     (allowedCity) =>
       allowedCity.toLowerCase() === city.toLowerCase()
   );
+
+  if (!actualCity) {
+    return null;
+  }
 
   return {
     city: actualCity,
     type,
   };
 }
-
 // ============================================================
 // DYNAMIC SEO METADATA
 // ============================================================
@@ -175,7 +179,6 @@ export async function generateMetadata({ params }) {
 
   const pageData = getPageData(location);
 
-  // Invalid page
   if (!pageData) {
     return {
       title: "Page Not Found | Megha Systems",
@@ -186,32 +189,33 @@ export async function generateMetadata({ params }) {
 
   const { city, type } = pageData;
 
-  // ==========================================================
-  // TOILET CUBICLE SEO
-  // ==========================================================
-
   if (type === "toilet") {
     return {
       title: `Toilet Cubicle in ${city} | Toilet Partition Price`,
-
       description: `Find durable toilet cubicles in ${city} from Megha Systems. Explore HPL toilet cubicles and partitions with custom designs, quality materials, installation, and competitive pricing.`,
-
-     
-
     };
   }
 
-  // ==========================================================
-  // RESTROOM CUBICLE SEO
-  // ==========================================================
+  if (type === "restroom") {
+    return {
+      title: `Restroom Cubicle in ${city} | Restroom Partition Price`,
+      description: `Looking for a restroom cubicle in ${city}? Megha Systems offers durable HPL restroom cubicles and partitions with custom designs, professional installation, and competitive pricing.`,
+    };
+  }
 
-  return {
-    title: `Restroom Cubicle in ${city} | Restroom Partition Price`,
+  if (type === "commercial") {
+    return {
+      title: `Commercial Toilet Cubicle Manufacturer in ${city} | Megha Systems`,
+      description: `Megha Systems is a commercial toilet cubicle manufacturer in ${city}, offering durable HPL toilet cubicles, commercial toilet partitions, customized designs, and professional installation services.`,
+    };
+  }
 
-    description: `Looking for a restroom cubicle in ${city}? Megha Systems offers durable HPL restroom cubicles and partitions with custom designs, professional installation, and competitive pricing.`,
-
-   
-  };
+  if (type === "partition") {
+    return {
+      title: `Toilet Cubicle Partition in ${city} | HPL Toilet Partitions`,
+      description: `Looking for toilet cubicle partitions in ${city}? Megha Systems offers durable HPL toilet cubicle partitions with customized designs, quality materials, professional installation, and competitive pricing.`,
+    };
+  }
 }
 
 // ============================================================
@@ -223,20 +227,27 @@ export default async function Page({ params }) {
 
   const pageData = getPageData(location);
 
-  // Invalid URL/city
   if (!pageData) {
     redirect("/");
   }
 
   const { city, type } = pageData;
 
-  // ==========================================================
-  // RENDER CORRECT PAGE
-  // ==========================================================
-
   if (type === "toilet") {
     return <ToiletCubicle city={city} />;
   }
+
+  if (type === "restroom") {
+    return <RestRoom city={city} />;
+  }
+
+  if (type === "commercial") {
+    return <Commercial city={city} />;
+  }
+
+  if (type === "partition") {
+  return <ToiletCubiclePartition city={city} />;
+}
 
   return <RestRoom city={city} />;
 }
