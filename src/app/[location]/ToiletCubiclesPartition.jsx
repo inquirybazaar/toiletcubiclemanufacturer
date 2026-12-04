@@ -1,12 +1,15 @@
 
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Check,
+ Check,
+   ArrowRight,
+ 
+  CheckCircle2,
   ShieldCheck,
   Droplets,
   Layers3,
@@ -33,6 +36,8 @@ import {
 import ClientMarquee from "../components/ClientMarquee/page";
 import ContactSection from "../components/contactUs/page";
 import BuyNowBanner from "../components/BuyNowBanner/page";
+import PopupForm from "@/components/PopupForm";
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -199,6 +204,54 @@ const reasons = [
     icon: Layers3,
   },
 ];
+const Projects = [
+  {
+    number: "01",
+    title: "Luxury Toilet Cubicles",
+    tag: "Premium Washroom Solutions",
+    image: "/product/Premia.webp",
+   
+    details:  "Megha Systems offers premium toilet cubicle solutions featuring high-quality materials, refined finishes and carefully selected hardware. Our luxury range is suitable for hotels, corporate offices, shopping malls and other premium commercial establishments. Custom configurations and finishes can be selected according to individual project requirements.",
+    features: [
+      "Premium Gold PVD hardware",
+      "Grade 316 components",
+      "Elegant and modern finishes",
+      "Customized configurations",
+    ],
+    category: "PREMIUM RANGE",
+  },
+  {
+    number: "02",
+    title: "Urinal Modesty Panels",
+    tag: "Privacy & Functionality",
+    image: "/product/Commercial Urinal Partitions.webp",
+   
+
+     details: "Megha Systems manufactures commercial urinal partitions using compact-grade laminate materials. These panels help create individual privacy zones in shared washrooms while maintaining an organized layout. Available configurations can be adapted to suit different washroom dimensions and project specifications.",
+    features: [
+      "Compact-grade laminate",
+      "Minimum 12 mm thickness",
+      "Privacy-focused design",
+      "Durable mounting hardware",
+    ],
+    category: "URINAL PARTITIONS",
+  },
+  {
+    number: "03",
+    title: "Kids Toilet Cubicles",
+    tag: "Child-Friendly Designs",
+    image: "/product/Kiddiez.webp",
+    details:
+      "Megha Systems kids toilet cubicles are designed for educational institutions and other environments used by children. The solutions focus on appropriate dimensions, practical functionality, durable construction and attractive finishes. Configurations can be customized according to the available washroom space and project requirements.",
+    features: [
+      "Child-friendly proportions",
+      "Colourful finish options",
+      "Durable construction",
+      "Customized dimensions",
+    ],
+    category: "KIDS RANGE",
+  },
+];
 
 const localities = [
   "Connaught Place",
@@ -254,6 +307,8 @@ const faqs = [
 ];
 
 export default function ToiletCubiclePartition({ city = "Delhi" }) {
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+
   return (
     <main className="overflow-hidden bg-white text-[#243247]">
 
@@ -398,8 +453,9 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
           </p>
         </div>
 
-        <a
-          href="#quote"
+        <button
+          type="button"
+          onClick={() => setIsQuoteOpen(true)}
           className="group mt-9 inline-flex items-center gap-4 rounded-full bg-[#10243f] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#f5bd24] hover:text-[#10243f]"
         >
           Discuss Your Project
@@ -407,7 +463,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
             <ArrowUpRight size={17} />
           </span>
-        </a>
+        </button>
       </motion.div>
 
       {/* RIGHT IMAGE DESIGN */}
@@ -557,94 +613,216 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
       {/* =====================================================
           PARTITION TYPES
       ====================================================== */}
-      <section className="bg-[#f4f6f8] py-16 sm:py-20" id="solutions">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+   <section
+      id="solutions"
+      className="relative overflow-hidden bg-[#f3f6fa] py-16 sm:py-24"
+    >
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -right-36 top-10 h-96 w-96 rounded-full border-[45px] border-[#e8edf5]" />
 
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#b68b00]">
-              Explore Our Materials
+      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full border-[40px] border-[#e8edf5]" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+        {/* SECTION HEADER */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-14 max-w-3xl text-center"
+        >
+          <span className="inline-flex items-center gap-3 rounded-full border border-[#10243f]/15 bg-white px-5 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#10243f]">
+            <span className="h-2 w-2 rounded-full bg-[#f5bd24]" />
+            Explore Our Products
+          </span>
+
+          <h2 className="mt-5 text-3xl font-black leading-tight text-[#10243f] sm:text-4xl lg:text-[44px]">
+            Our Toilet Cubicle{" "}
+            <span className="text-[#e9ad12]">
+              Solutions
             </span>
+          </h2>
 
-            <h2 className="mt-4 text-3xl font-black text-[#10243f] sm:text-4xl">
-              Types of Toilet Cubicle Partitions
-            </h2>
+          <div className="mx-auto mt-6 h-1.5 w-24 rounded-full bg-[#f5bd24]" />
 
-            <p className="mt-5 text-sm leading-8 text-gray-600 sm:text-base">
-              Different washroom environments require different
-              partition materials and configurations. Selecting
-              the right toilet cubicle partition depends on
-              application, usage frequency, moisture exposure
-              and project specifications.
-            </p>
-          </div>
+          <p className="mt-6 text-sm leading-8 text-gray-600 sm:text-base">
+            Discover our range of premium toilet cubicles,
+            urinal modesty panels and child-friendly washroom
+            solutions. Megha Systems offers customized
+            partition solutions for different commercial
+            and institutional requirements.
+          </p>
+        </motion.div>
 
-          <div className="space-y-8">
-            {materials.map((item, index) => (
-              <motion.div
-                key={item.number}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.6 }}
-                className={`grid overflow-hidden rounded-2xl bg-white shadow-sm lg:grid-cols-2 ${
-                  index % 2 !== 0 ? "lg:[&>div:first-child]:order-2" : ""
-                }`}
-              >
-                <div className="relative min-h-[280px] lg:min-h-[410px]">
-                  <Image
-                    src={item.image}
-                    alt={`${item.title} in ${city}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
+        {/* PRODUCT LIST */}
+        <div className="space-y-8 sm:space-y-12">
 
-                  <div className="absolute left-5 top-5 rounded-lg bg-[#f5bd24] px-4 py-2 text-xs font-black text-[#10243f]">
-                    {item.tag}
-                  </div>
+          {Projects.map((item, index) => (
+            <motion.div
+              key={item.number}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6 }}
+              className={`grid overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white shadow-sm transition-all duration-500 hover:shadow-xl lg:grid-cols-2 ${
+                index % 2 !== 0
+                  ? "lg:[&>div:first-child]:order-2"
+                  : ""
+              }`}
+            >
+
+              {/* PRODUCT IMAGE */}
+              <div className="relative min-h-[300px] overflow-hidden bg-[#e8edf3] sm:min-h-[380px] lg:min-h-[430px]">
+
+                <Image
+                  src={item.image}
+                  alt={`${item.title} by Megha Systems`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081a36]/90 via-[#10243f]/10 to-transparent" />
+
+                <div className="absolute left-5 top-5 rounded-lg bg-[#f5bd24] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-[#10243f] shadow-lg sm:left-7 sm:top-7">
+                  {item.category}
                 </div>
 
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <span className="text-4xl font-black text-[#f5bd24]">
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-9">
+                  <span className="text-5xl font-black leading-none text-white/40 sm:text-6xl">
                     {item.number}
                   </span>
 
-                  <h3 className="mt-4 text-2xl font-black leading-tight text-[#10243f] sm:text-3xl">
+                  <h3 className="mt-3 text-2xl font-black text-white sm:text-3xl">
                     {item.title}
                   </h3>
 
-                  <p className="mt-5 text-sm leading-8 text-gray-600">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {item.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-2">
-                        <Check
-                          size={16}
-                          className="mt-1 shrink-0 text-[#b68b00]"
-                        />
-                        <span className="text-xs font-semibold leading-6 text-gray-600">
-                          {feature}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <a
-                    href="#quote"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-extrabold text-[#10243f] hover:text-[#b68b00]"
-                  >
-                    Discuss Requirements
-                    <ArrowUpRight size={17} />
-                  </a>
+                  <div className="mt-4 h-1 w-16 rounded-full bg-[#f5bd24]" />
                 </div>
-              </motion.div>
-            ))}
-          </div>
+
+                <div className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#10243f] shadow-lg">
+                  <ArrowUpRight size={22} />
+                </div>
+              </div>
+
+              {/* PRODUCT CONTENT */}
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-11">
+
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-black tracking-[0.2em] text-[#b68b00]">
+                    PRODUCT {item.number}
+                  </span>
+
+                  <span className="h-px flex-1 bg-gray-200" />
+                </div>
+
+                <h3 className="mt-5 text-2xl font-black leading-tight text-[#10243f] sm:text-3xl">
+                  {item.title}
+                </h3>
+
+                <div className="mt-5 h-1.5 w-16 rounded-full bg-[#f5bd24]" />
+
+                {/* <p className="mt-6 text-sm leading-8 text-gray-600 sm:text-base">
+                  {item.description}
+                </p>
+
+                <p className="mt-4 text-sm leading-8 text-gray-600">
+                  {item.details}
+                </p> */}
+
+                {/* FEATURES */}
+                <div className="mb-5 mt-7 flex items-center gap-3">
+                  <CheckCircle2
+                    size={19}
+                    className="shrink-0 text-[#10243f]"
+                  />
+
+                  <h4 className="text-xs font-black uppercase tracking-[0.15em] text-[#10243f]">
+                    Key Features
+                  </h4>
+                </div>
+
+                <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                  {item.features.map((feature) => (
+                    <div
+                      key={feature}
+                      className="flex items-start gap-3"
+                    >
+                      <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10243f] text-white">
+                        <Check size={12} />
+                      </div>
+
+                      <span className="text-xs font-semibold leading-6 text-gray-600">
+                        {feature}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <div className="mt-8 border-t border-gray-100 pt-6">
+                  <button
+                    type="button"
+                    onClick={() => setIsQuoteOpen(true)}
+                    className="group inline-flex items-center gap-3 rounded-full bg-[#10243f] px-6 py-3.5 text-xs font-extrabold text-white transition-all duration-300 hover:bg-[#f5bd24] hover:text-[#10243f]"
+                  >
+                    Discuss Your Requirements
+
+                    <ArrowUpRight
+                      size={17}
+                      className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    />
+                  </button>
+                </div>
+
+              </div>
+            </motion.div>
+          ))}
+
         </div>
-      </section>
+
+        {/* BOTTOM CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-14 rounded-2xl bg-[#10243f] p-7 sm:p-10 lg:p-12"
+        >
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+
+            <div className="max-w-2xl border-l-4 border-[#f5bd24] pl-5">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5bd24]">
+                Megha Systems
+              </span>
+
+              <h3 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
+                Let's Build Your Next Washroom.
+              </h3>
+
+              <p className="mt-4 text-sm leading-7 text-white/65">
+                From premium toilet cubicles to customized
+                urinal partitions and kids washroom solutions,
+                we help you create functional and modern
+                restroom spaces.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsQuoteOpen(true)}
+              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f5bd24] px-7 py-4 text-xs font-black uppercase tracking-wider text-[#10243f] transition-all duration-300 hover:bg-white"
+            >
+              Discuss Your Project
+              <ArrowRight size={17} />
+            </button>
+
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
 
       {/* =====================================================
           BENEFITS
@@ -1041,13 +1219,14 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                   toilet cubicle partitions.
                 </p>
 
-                <a
-                  href="/contact-us"
+                <button
+                  type="button"
+                  onClick={() => setIsQuoteOpen(true)}
                   className="mt-7 flex w-full items-center justify-center gap-3 rounded-lg bg-[#10243f] px-5 py-4 text-sm font-extrabold text-white transition hover:bg-[#f5bd24] hover:text-[#10243f]"
                 >
                   Contact Megha Systems
                   <ArrowUpRight size={18} />
-                </a>
+                </button>
 
                 <p className="mt-4 text-center text-xs text-gray-400">
                   Commercial & Institutional Projects
@@ -1088,13 +1267,14 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                 Contact Megha Systems to discuss your specific
                 partition requirements.
               </p>
-              <a
-                href="#quote"
+              <button
+                type="button"
+                onClick={() => setIsQuoteOpen(true)}
                 className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#f5bd24]"
               >
                 Get Project Assistance
                 <ArrowUpRight size={17} />
-              </a>
+              </button>
             </div>
           </div>
 
@@ -1129,7 +1309,10 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
   
 
         <ContactSection/>
-                 
+        <PopupForm
+          isOpen={isQuoteOpen}
+          onClose={() => setIsQuoteOpen(false)}
+        />
 
     </main>
   );

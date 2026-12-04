@@ -206,14 +206,14 @@ export async function generateMetadata({ params }) {
   if (type === "commercial") {
     return {
       title: `Commercial Toilet Cubicle Manufacturer in ${city} | Megha Systems`,
-      description: `Megha Systems is a commercial toilet cubicle manufacturer in ${city}, offering durable HPL toilet cubicles, commercial toilet partitions, customized designs, and professional installation services.`,
+      description: `Looking for commercial toilet cubicles in ${city}? Megha Systems offers customized HPL toilet cubicles and durable restroom partition solutions for commercial projects.`,
     };
   }
 
   if (type === "partition") {
     return {
-      title: `Toilet Cubicle Partition in ${city} | HPL Toilet Partitions`,
-      description: `Looking for toilet cubicle partitions in ${city}? Megha Systems offers durable HPL toilet cubicle partitions with customized designs, quality materials, professional installation, and competitive pricing.`,
+      title: `Toilet Cubicle Partition in  ${city} |Megha Systems`,
+      description: `Get durable toilet cubicle partitions in ${city} from Megha Systems. Explore customized HPL and HDF partition solutions for commercial and institutional washrooms.`,
     };
   }
 }

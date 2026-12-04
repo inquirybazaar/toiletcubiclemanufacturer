@@ -1,5 +1,5 @@
-
-import React from "react";
+"use client"
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -31,6 +31,7 @@ import WhyChooseToiletCubiclesC from "../../components/CommercialToilet/WhyChoos
 
 
 import HPLToiletCubiclesC from "../../components/CommercialToilet/HPLToiletCubiclesC";
+import PopupForm from "@/components/PopupForm";
 
 const products = [
   {
@@ -130,9 +131,9 @@ const locations = [
 
 const SectionLabel = ({ children, light = false }) => (
   <div className={`mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] ${
-    light ? "text-[#9bd9cf]" : "text-[#07847d]"
+    light ? "text-[#F5BD24]" : "text-[#142F6C]"
   }`}>
-    <span className={`h-[2px] w-8 ${light ? "bg-[#9bd9cf]" : "bg-[#07847d]"}`} />
+    <span className={`h-[2px] w-8 ${light ? "bg-[#F5BD24]" : "bg-[#142F6C]"}`} />
     {children}
   </div>
 );
@@ -146,6 +147,7 @@ const SectionHeading = ({ children, light = false, className = "" }) => (
 );
 
 export default function RestRoom({ city = "Delhi" }) {
+    const [open, setOpen] = useState(false);
   return (
     <main className="w-full overflow-hidden bg-[#fafbf9] text-[#142b3a]">
 
@@ -154,8 +156,8 @@ export default function RestRoom({ city = "Delhi" }) {
 
       {/* INTRODUCTION */}
       <section className="relative overflow-hidden bg-[#f5f7f4] py-20 sm:py-28 lg:py-32">
-        <div className="pointer-events-none absolute -right-32 top-10 h-[450px] w-[450px] rounded-full border border-[#087f78]/10" />
-        <div className="pointer-events-none absolute -right-16 top-24 h-[320px] w-[320px] rounded-full border border-[#087f78]/10" />
+        <div className="pointer-events-none absolute -right-32 top-10 h-[450px] w-[450px] rounded-full border border-[#142F6C]/10" />
+        <div className="pointer-events-none absolute -right-16 top-24 h-[320px] w-[320px] rounded-full border border-[#142F6C]/10" />
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
@@ -165,9 +167,9 @@ export default function RestRoom({ city = "Delhi" }) {
 
               <h2 className="max-w-[700px] text-[38px] font-bold leading-[1.13] tracking-[-1.5px] sm:text-5xl lg:text-[58px]">
                 Commercial Toilet Cubicle Manufacturer in{" "}
-                <span className="relative inline-block text-[#07847d]">
+                <span className="relative inline-block text-[#F5BD24]">
                   {city}
-                  <span className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-[#07847d]/20" />
+                  <span className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-[#142F6C]/20" />
                 </span>
               </h2>
 
@@ -188,31 +190,33 @@ export default function RestRoom({ city = "Delhi" }) {
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <a
-                  href="#commercial-solutions"
-                  className="group inline-flex items-center gap-4 rounded-full bg-[#087f78] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#142b3a]"
+                  href="/products"
+                  className="group inline-flex items-center gap-4 rounded-full bg-[#F5BD24] px-7 py-4 
+                  text-sm font-bold text-white  transition-all duration-300 hover:bg-[#142b3a]"
                 >
                   Explore Solutions
                   <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
 
-                <a
-                  href="#commercial-contact"
-                  className="inline-flex items-center gap-3 rounded-full border border-[#cbd6d9] px-7 py-4 text-sm font-bold text-[#142b3a] transition hover:border-[#087f78] hover:bg-white hover:text-[#087f78]"
+                <button
+                  onClick={() => setOpen(true)}
+                  className="inline-flex items-center gap-3 rounded-full border border-[#cbd6d9] px-7 py-4 text-sm font-bold text-[#142b3a] transition hover:border-[#142F6C] hover:bg-white hover:text-[#142F6C]"
+                
                 >
                   Get a Quotation
                   <ArrowUpRight size={17} />
-                </a>
+                </button>
               </div>
 
               <div className="mt-12 flex items-center gap-4 border-t border-[#dce4e1] pt-7">
                 <div className="flex -space-x-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#f5f7f4] bg-[#087f78] text-white">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#f5f7f4] bg-[#142F6C] text-white">
                     <Building2 size={17} />
                   </span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#f5f7f4] bg-[#142b3a] text-white">
                     <ShieldCheck size={17} />
                   </span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#f5f7f4] bg-[#d7e9e4] text-[#087f78]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#f5f7f4] bg-[#d7e9e4] text-[#142F6C]">
                     <Wrench size={17} />
                   </span>
                 </div>
@@ -238,7 +242,7 @@ export default function RestRoom({ city = "Delhi" }) {
               </div>
 
               <div className="absolute -bottom-7 -left-5 max-w-[300px] rounded-2xl bg-[#142b3a] p-6 text-white shadow-2xl sm:-left-10 sm:p-7">
-                <div className="mb-4 flex items-center gap-2 text-[#9bd9cf]">
+                <div className="mb-4 flex items-center gap-2 text-[#F5BD24]">
                   <Sparkles size={17} />
                   <span className="text-[10px] font-bold uppercase tracking-[2px]">
                     Commercial Applications
@@ -253,7 +257,7 @@ export default function RestRoom({ city = "Delhi" }) {
                 </p>
               </div>
 
-              <div className="absolute -right-4 top-1/2 hidden h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full border border-[#087f78]/30 bg-white text-[#087f78] lg:flex">
+              <div className="absolute -right-4 top-1/2 hidden h-20 w-20 -translate-y-1/2 items-center justify-center rounded-full border border-[#142F6C]/30 bg-white text-[#142F6C] lg:flex">
                 <ArrowUpRight size={30} />
               </div>
             </div>
@@ -300,7 +304,7 @@ export default function RestRoom({ city = "Delhi" }) {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#142b3a]/40 via-transparent to-transparent opacity-60" />
 
-                  <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#087f78]">
+                  <span className="absolute left-4 top-4 rounded-full bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#142F6C]">
                     {product.label}
                   </span>
 
@@ -308,7 +312,7 @@ export default function RestRoom({ city = "Delhi" }) {
                     {product.number}
                   </span>
 
-                  <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#087f78] text-white transition duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#087f78]">
+                  <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#142F6C] text-white transition duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#142F6C]">
                     <ArrowUpRight size={21} />
                   </span>
                 </div>
@@ -318,11 +322,11 @@ export default function RestRoom({ city = "Delhi" }) {
                     <h3 className="text-lg font-bold leading-6 text-[#142b3a]">
                       {product.name}
                     </h3>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#087f78]">
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#142F6C]">
                       Explore Product
                     </p>
                   </div>
-                  <MoveUpRight className="shrink-0 text-[#087f78] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" size={21} />
+                  <MoveUpRight className="shrink-0 text-[#142F6C] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" size={21} />
                 </div>
               </Link>
             ))}
@@ -347,7 +351,7 @@ export default function RestRoom({ city = "Delhi" }) {
  
     <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div className="max-w-3xl">
-        <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-[#087f78]">
+        <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-[#142F6C]">
           Industry Applications
         </span>
 
@@ -371,11 +375,11 @@ export default function RestRoom({ city = "Delhi" }) {
       {industries.map((item, index) => (
         <article
           key={item.title}
-          className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e1eae7] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#087f78]/40 hover:shadow-xl"
+          className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e1eae7] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#142F6C]/40 hover:shadow-xl"
         >
         
           <div className="mb-6 flex items-center justify-between">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#eaf4f1] text-[#087f78] transition-colors duration-300 group-hover:bg-[#087f78] group-hover:text-white">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#eaf4f1] text-[#142F6C] transition-colors duration-300 group-hover:bg-[#142F6C] group-hover:text-white">
               <Building2 size={26} strokeWidth={1.7} />
             </div>
 
@@ -396,7 +400,7 @@ export default function RestRoom({ city = "Delhi" }) {
           </div>
 
 
-          <div className="mt-6 h-1 w-12 rounded-full bg-[#087f78] transition-all duration-300 group-hover:w-20" />
+          <div className="mt-6 h-1 w-12 rounded-full bg-[#142F6C] transition-all duration-300 group-hover:w-20" />
         </article>
       ))}
     </div>
@@ -436,7 +440,7 @@ export default function RestRoom({ city = "Delhi" }) {
               <div className="absolute -bottom-28 -right-20 h-80 w-80 rounded-full border-[45px] border-white/[0.035]" />
 
               <div className="relative">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#087f78]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#142F6C]">
                   <Ruler size={30} />
                 </div>
 
@@ -454,7 +458,7 @@ export default function RestRoom({ city = "Delhi" }) {
 
               <a
                 href="#commercial-contact"
-                className="relative mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-bold text-[#087f78] transition hover:bg-[#087f78] hover:text-white"
+                className="relative mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-bold text-[#142F6C] transition hover:bg-[#142F6C] hover:text-white"
               >
                 Discuss Your Project
                 <ArrowUpRight size={18} />
@@ -465,9 +469,9 @@ export default function RestRoom({ city = "Delhi" }) {
               {customization.map((item, index) => (
                 <div
                   key={index}
-                  className="group flex items-start gap-4 rounded-2xl border border-[#e5ebed] bg-[#f8faf9] p-5 transition duration-300 hover:border-[#087f78]/40 hover:bg-white hover:shadow-md"
+                  className="group flex items-start gap-4 rounded-2xl border border-[#e5ebed] bg-[#f8faf9] p-5 transition duration-300 hover:border-[#142F6C]/40 hover:bg-white hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#dcefed] text-[#087f78] transition group-hover:bg-[#087f78] group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#dcefed] text-[#142F6C] transition group-hover:bg-[#142F6C] group-hover:text-white">
                     <Check size={17} strokeWidth={3} />
                   </span>
 
@@ -518,10 +522,10 @@ export default function RestRoom({ city = "Delhi" }) {
               </p>
 
               <div className="mt-9 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#087f78]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#142F6C]">
                   <MapPin size={23} />
                 </div>
-                <p className="text-sm font-semibold leading-6 text-[#9bd9cf]">
+                <p className="text-sm font-semibold leading-6 text-[#F5BD24]">
                   Project-Based Supply & Installation Support
                 </p>
               </div>
@@ -530,7 +534,8 @@ export default function RestRoom({ city = "Delhi" }) {
             <div className="rounded-[26px] border border-white/10 bg-white/[0.055] p-7 sm:p-10">
               <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[3px] text-[#9bd9cf]">
+                  <span className="text-[10px] font-bold uppercase 
+                  tracking-[3px] text-[#F5BD24]">
                     Location Coverage
                   </span>
                   <h3 className="mt-3 text-2xl font-bold">
@@ -538,7 +543,7 @@ export default function RestRoom({ city = "Delhi" }) {
                   </h3>
                 </div>
 
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#087f78]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#142F6C]">
                   <MapPin size={23} />
                 </div>
               </div>
@@ -549,7 +554,7 @@ export default function RestRoom({ city = "Delhi" }) {
                     key={index}
                     className="group flex items-start gap-3 text-sm text-gray-300 transition hover:text-white"
                   >
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#80d4c9] transition group-hover:scale-150" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#F5BD24] transition group-hover:scale-150" />
                     {location}
                   </div>
                 ))}
@@ -567,6 +572,11 @@ export default function RestRoom({ city = "Delhi" }) {
       <div id="contact">
         <ContactSection />
       </div>
+
+       <PopupForm
+              isOpen={open}
+              onClose={() => setOpen(false)}
+            />
 
     </main>
   );
