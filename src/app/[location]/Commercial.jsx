@@ -291,14 +291,16 @@ export default function RestRoom({ city = "Delhi" }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((product) => (
+<div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              {products.map((product) => (
               <Link
                 href={product.href}
                 key={product.number}
-                className="group relative overflow-hidden rounded-[22px] border border-[#e8edeb] bg-[#f7f9f7] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(20,43,58,0.12)]"
+                className="group relative overflow-hidden rounded-[22px] border
+                 border-[#e8edeb] bg-[#f7f9f7] transition-all duration-500 hover:-translate-y-2 
+                 hover:shadow-[0_25px_60px_rgba(20,43,58,0.12)]"
               >
-                <div className="relative h-[220px] overflow-hidden bg-[#edf1f2]">
+                <div className="relative h-[140px] md:h-[220px] overflow-hidden bg-[#edf1f2]">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -395,7 +397,7 @@ export default function RestRoom({ city = "Delhi" }) {
       
     
      {/* // Customized Solutions */}
-      <section className="relative overflow-hidden bg-white py-15 sm:py-17">
+      {/* <section className="relative overflow-hidden bg-white py-15 sm:py-17">
         <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#eaf5f0]" />
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
@@ -465,7 +467,7 @@ export default function RestRoom({ city = "Delhi" }) {
 
           </div>
         </div>
-      </section> 
+      </section>  */}
 
       {/* WHY CHOOSE */}
      <WhyChooseToiletCubiclesC city={city} />
