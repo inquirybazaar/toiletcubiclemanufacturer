@@ -38,7 +38,7 @@ const supplySolutions = [
     description:
       "Reliable solutions for high-traffic public spaces.",
     icon: Building2,
-    link: "/commercial-toilet-manufacturer-in-delhi",
+    link: "/commercial-toilet-cubicle-manufacturer-in-delhi",
   },
 ];
 
