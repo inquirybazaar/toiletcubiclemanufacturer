@@ -291,7 +291,7 @@ export default function RestRoom({ city = "Delhi" }) {
             </p>
           </div>
 
-<div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+<div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">/
               {products.map((product) => (
               <Link
                 href={product.href}
