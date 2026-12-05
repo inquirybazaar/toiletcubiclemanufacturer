@@ -755,7 +755,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                                             type="button"
                                            href="tel:9873735713"
                                             className="group inline-flex items-center gap-3 rounded-full 
-                                            bg-red-700 px-6 py-3.5 text-xs font-extrabold mx-4
+                                            bg-red-700 px-6 py-3.5 text-xs font-extrabold mx-4 mt-5 md:my-1
                                             text-white transition-all duration-300 hover:bg-[#f5bd24] hover:text-[#10243f]"
                                         >
                                            Call Now 
