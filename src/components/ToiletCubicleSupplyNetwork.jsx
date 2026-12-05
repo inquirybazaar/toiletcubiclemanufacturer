@@ -17,59 +17,59 @@ export default function ToiletCubicleSupplyNetwork() {
             Toilet Cubicle Supply Network
           </h2>
 
-          
+
         </div>
 
         {/* Cities */}
         <div className="w-full">
-  <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
-    {toiletCubicleCities.map((city, index) => (
-      <div key={`${city.href}-${index}`}>
-        <Link
-          href={city.href}
-          className="transition-colors duration-200 hover:text-[#1f306d]"
-        >
-          {city.label}
-        </Link>
+          <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
+            {toiletCubicleCities.map((city, index) => (
+              <div key={`${city.href}-${index}`}>
+                <Link
+                  href={city.href}
+                  className="transition-colors duration-200 hover:text-[#1f306d]"
+                >
+                  {city.label}
+                </Link>
 
-        {index !== toiletCubicleCities.length - 1 && (
-          <span className="mx-2 text-gray-400">|</span>
-        )}
-      </div>
-    ))}
-  </div>
-</div>
+                {index !== toiletCubicleCities.length - 1 && (
+                  <span className="mx-2 text-gray-400">|</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
 
 
- <div className="mx-auto mt-6 mb-5 max-w-3xl text-center">
-        
+        <div className="mx-auto mt-6 mb-5 max-w-3xl text-center">
+
 
           <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
             Restroom Cubicle Supply Network
           </h2>
 
-          
+
         </div>
 
         {/* Cities */}
         <div className="w-full">
-  <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
-    {restroomCities.map((city, index) => (
-      <div key={`${city.href}-${index}`}>
-        <Link
-          href={city.href}
-          className="transition-colors duration-200 hover:text-[#1f306d]"
-        >
-          {city.label}
-        </Link>
+          <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
+            {restroomCities.map((city, index) => (
+              <div key={`${city.href}-${index}`}>
+                <Link
+                  href={city.href}
+                  className="transition-colors duration-200 hover:text-[#1f306d]"
+                >
+                  {city.label}
+                </Link>
 
-        {index !== restroomCities.length - 1 && (
-          <span className="mx-2 text-gray-400">|</span>
-        )}
-      </div>
-    ))}
-  </div>
-</div>
+                {index !== restroomCities.length - 1 && (
+                  <span className="mx-2 text-gray-400">|</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>

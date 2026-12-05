@@ -37,6 +37,10 @@ import ClientMarquee from "../components/ClientMarquee/page";
 import ContactSection from "../components/contactUs/page";
 import BuyNowBanner from "../components/BuyNowBanner/page";
 import PopupForm from "@/components/PopupForm";
+import AuthorisedPartners from "@/components/AuthorisedPartners";
+import { toiletCubicleCities, toiletCubiclespartiCities } from "@/CityData";
+import Link from "next/link";
+
 
 
 const fadeUp = {
@@ -97,6 +101,8 @@ const materials = [
             "Multiple colours and finishes",
         ],
         image: "/luxe4.jpeg",
+   
+
     },
     {
         number: "02",
@@ -128,38 +134,7 @@ const materials = [
     },
 ];
 
-const benefits = [
-    {
-        title: "Privacy & Convenience",
-        desc: "Individual cubicles provide privacy and separate restroom spaces for multiple users.",
-        icon: ShieldCheck,
-    },
-    {
-        title: "Efficient Space Utilization",
-        desc: "Partition systems help organize available restroom space and create individual compartments.",
-        icon: Maximize2,
-    },
-    {
-        title: "Easy Maintenance",
-        desc: "Appropriate partition materials and smooth surface finishes support convenient cleaning.",
-        icon: Droplets,
-    },
-    {
-        title: "Modern Appearance",
-        desc: "Different colours, textures and finishes complement contemporary washroom interiors.",
-        icon: Sparkles,
-    },
-    {
-        title: "Durable Construction",
-        desc: "Quality partition materials and suitable hardware help support regular commercial usage.",
-        icon: Layers3,
-    },
-    {
-        title: "Customized Configurations",
-        desc: "Partitions can be planned according to restroom layouts, dimensions and cubicle quantity.",
-        icon: Settings2,
-    },
-];
+
 
 const customizations = [
     { title: "Panel Height & Width", icon: Ruler },
@@ -204,12 +179,13 @@ const reasons = [
         icon: Layers3,
     },
 ];
-const Projects = [
+const Products = [
     {
         number: "01",
-        title: "Luxury Toilet Cubicles",
+        title: "Premia",
         tag: "Premium Washroom Solutions",
         image: "/product/Premia.webp",
+        slug:"/products/premia",
 
         details: "Megha Systems offers premium toilet cubicle solutions featuring high-quality materials, refined finishes and carefully selected hardware. Our luxury range is suitable for hotels, corporate offices, shopping malls and other premium commercial establishments. Custom configurations and finishes can be selected according to individual project requirements.",
         features: [
@@ -218,14 +194,14 @@ const Projects = [
             "Elegant and modern finishes",
             "Customized configurations",
         ],
-        category: "PREMIUM RANGE",
+        category: "Luxe Range",
     },
     {
         number: "02",
         title: "Urinal Modesty Panels",
         tag: "Privacy & Functionality",
         image: "/product/Commercial Urinal Partitions.webp",
-
+        slug: "/products/urinal-modesty-panels",
 
         details: "Megha Systems manufactures commercial urinal partitions using compact-grade laminate materials. These panels help create individual privacy zones in shared washrooms while maintaining an organized layout. Available configurations can be adapted to suit different washroom dimensions and project specifications.",
         features: [
@@ -238,9 +214,10 @@ const Projects = [
     },
     {
         number: "03",
-        title: "Kids Toilet Cubicles",
+        title: "Kiddiez",
         tag: "Child-Friendly Designs",
-        image: "/product/Kiddiez.webp",
+        image: "/products/Kiddiez.webp",
+        slug: "/products/kiddiez",
         details:
             "Megha Systems kids toilet cubicles are designed for educational institutions and other environments used by children. The solutions focus on appropriate dimensions, practical functionality, durable construction and attractive finishes. Configurations can be customized according to the available washroom space and project requirements.",
         features: [
@@ -657,7 +634,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                     {/* PRODUCT LIST */}
                     <div className="space-y-8 sm:space-y-12">
 
-                        {Projects.map((item, index) => (
+                        {Products.map((item, index) => (
                             <motion.div
                                 key={item.number}
                                 initial={{ opacity: 0, y: 30 }}
@@ -672,7 +649,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
 
                                 {/* PRODUCT IMAGE */}
                                 <div className="relative min-h-[300px] overflow-hidden bg-[#e8edf3] sm:min-h-[380px] lg:min-h-[430px]">
-
+                                  <a href={item.slug}>
                                     <Image
                                         src={item.image}
                                         alt={`${item.title} by Megha Systems`}
@@ -702,6 +679,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                                     <div className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#10243f] shadow-lg">
                                         <ArrowUpRight size={22} />
                                     </div>
+                                    </a>
                                 </div>
 
                                 {/* PRODUCT CONTENT */}
@@ -716,7 +694,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                                     </div>
 
                                     <h3 className="mt-5 text-2xl font-black leading-tight text-[#10243f] sm:text-3xl">
-                                        {item.title}
+                                        {item.category}
                                     </h3>
 
                                     <div className="mt-5 h-1.5 w-16 rounded-full bg-[#f5bd24]" />
@@ -759,7 +737,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                                     </div>
 
                                     {/* CTA */}
-                                    <div className="mt-8 border-t border-gray-100 pt-6">
+                                    <div className="mt-8 border-t border-gray-100 pt-6 flex-2">
                                         <button
                                             type="button"
                                             onClick={() => setIsQuoteOpen(true)}
@@ -772,6 +750,21 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                                                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                                             />
                                         </button>
+
+                                           <a
+                                            type="button"
+                                           href="tel:9873735713"
+                                            className="group inline-flex items-center gap-3 rounded-full 
+                                            bg-red-700 px-6 py-3.5 text-xs font-extrabold mx-4
+                                            text-white transition-all duration-300 hover:bg-[#f5bd24] hover:text-[#10243f]"
+                                        >
+                                           Call Now 
+
+                                            <ArrowUpRight
+                                                size={17}
+                                                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                                            />
+                                        </a>
                                     </div>
 
                                 </div>
@@ -822,62 +815,7 @@ export default function ToiletCubiclePartition({ city = "Delhi" }) {
                 </div>
             </section>
 
-            {/* =====================================================
-          BENEFITS
-      ====================================================== */}
-            <section className="relative overflow-hidden bg-[#10243f] py-14 text-white sm:py-10">
-                <div className="absolute -right-40 top-0 h-[400px] w-[400px] rounded-full bg-[#f5bd24]/10 
-        blur-[100px]" />
-
-                <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-                    <div className="max-w-2xl">
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5bd24]">
-                            Why Partitions Matter
-                        </span>
-
-                        <h2 className="mt-4 text-3xl font-black sm:text-4xl">
-                            Benefits of Installing Toilet Cubicle Partitions
-                        </h2>
-
-                        <p className="mt-5 text-sm leading-8 text-white/65 sm:text-base">
-                            A properly designed toilet cubicle partition system
-                            improves restroom functionality and provides a
-                            better experience for users.
-                        </p>
-                    </div>
-
-                    <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-                        {benefits.map((item, index) => {
-                            const Icon = item.icon;
-
-                            return (
-                                <motion.div
-                                    key={item.title}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true }}
-                                    variants={fadeUp}
-                                    transition={{ duration: 0.5, delay: index * 0.06 }}
-                                    className="group rounded-xl border border-white/10 bg-white/[0.05] p-3 sm:p-7 transition-all hover:border-[#f5bd24]/60 hover:bg-white/[0.09]"                >
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#f5bd24] text-[#10243f] transition-transform group-hover:-translate-y-1">
-                                        <Icon size={23} />
-                                    </div>
-
-                                    <h3 className="mt-4 sm:mt-6 text-sm sm:text-lg font-extrabold leading-snug text-white">
-                                        {item.title}
-                                    </h3>
-
-                                    <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-6 sm:leading-7 text-white/60">
-                                        {item.desc}
-                                    </p>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
-
+     <AuthorisedPartners />
             {/* =====================================================
           CUSTOMIZATION
       ====================================================== */}
@@ -1304,12 +1242,57 @@ className="rounded-xl border border-gray-200 bg-white p-3 sm:p-7 transition-all 
             </section>
 
 
-
             <ContactSection />
+
+
+    {/* Our Supply Network  */}
+
+     <section className="w-full bg-[#f5f7fa] py-6 md:py-13">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    
+            {/* Heading */}
+            <div className="mx-auto mb-6 max-w-3xl text-center">
+              <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[#1f306d]">
+                Our Supply Network
+              </span>
+    
+              <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
+                Toilet Cubicle Partition Supply Network
+              </h2>
+    
+    
+            </div>
+    
+            {/* Cities */}
+            <div className="w-full">
+              <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
+                {toiletCubiclespartiCities.map((city, index) => (
+                  <div key={`${city.href}-${index}`}>
+                    <Link
+                      href={city.href}
+                      className="transition-colors duration-200 hover:text-[#1f306d]"
+                    >
+                      {city.label}
+                    </Link>
+    
+                    {index !== toiletCubiclespartiCities.length - 1 && (
+                      <span className="mx-2 text-gray-400">|</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+    
+          </div>
+        </section>
+
+    
             <PopupForm
                 isOpen={isQuoteOpen}
                 onClose={() => setIsQuoteOpen(false)}
             />
+
+            
 
         </main>
     );

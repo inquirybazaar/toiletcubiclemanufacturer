@@ -21,6 +21,7 @@ import CertificatesMarquee from '@/app/components/CertificatesMarquee/page';
 import BuyNowBanner from '@/app/components/BuyNowBanner/page';
 import StickyContactButtons from '@/components/StickyContactButtons';
 import ToiletCubicleSupplyNetwork from '@/components/ToiletCubicleSupplyNetwork';
+import Network from '@/components/Network';
 
 export default function Home() {
   return (
@@ -42,10 +43,13 @@ export default function Home() {
         <WashroomCubiclesFAQ />
         <ContactSection />
         <BuyNowBanner />
-        <ToiletCubicleSupplyNetwork/>
+          <Network/> 
+        {/* <ToiletCubicleSupplyNetwork/> */}
         <StickyContactButtons />
+   
       </main>
     </SmoothScroll>
+   
   );
 }
 

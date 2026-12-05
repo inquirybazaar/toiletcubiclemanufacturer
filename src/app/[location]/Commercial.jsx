@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -17,6 +18,8 @@ import {
 
   MoveUpRight,
   Sparkles,
+  MessageCircle,
+  ArrowRight,
 } from "lucide-react";
 
 
@@ -32,6 +35,8 @@ import WhyChooseToiletCubiclesC from "../../components/CommercialToilet/WhyChoos
 
 import HPLToiletCubiclesC from "../../components/CommercialToilet/HPLToiletCubiclesC";
 import PopupForm from "@/components/PopupForm";
+import AuthorisedPartners from "@/components/AuthorisedPartners";
+import { CommercialCities, toiletCubicleCities } from "@/CityData";
 
 const products = [
   {
@@ -56,9 +61,9 @@ const products = [
     label: "For Kids",
   },
   {
-    name: "Full SS Restroom Cubicle Systems",
-    href: "/products/urinal-modesty-panels",
-    image: "/citypg/uni.webp",
+    name: "Maxi",
+    href: "/products/maxi",
+    image: "/product/Maxi.webp",
     number: "04",
     label: "Stainless Steel",
   },
@@ -130,7 +135,7 @@ const locations = [
 
 
 const SectionLabel = ({ children, light = false }) => (
-  <div className={`mb-5 flex !items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] ${
+  <div className={`mb-5 flex !items-center gap-3 text-[11px] !text-center font-bold uppercase tracking-[3px] ${
     light ? "text-[#F5BD24]" : "text-[#142F6C]"
   }`}>
     <span className={`h-[2px] w-8 ${light ? "bg-[#F5BD24]" : "bg-[#142F6C]"}`} />
@@ -147,7 +152,7 @@ const SectionHeading = ({ children, light = false, className = "" }) => (
 );
 
 export default function RestRoom({ city = "Delhi" }) {
-    const [open, setOpen] = useState(false);
+    const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   return (
     <main className="w-full overflow-hidden bg-[#fafbf9] text-[#142b3a]">
 
@@ -199,7 +204,7 @@ export default function RestRoom({ city = "Delhi" }) {
                 </a>
 
                 <button
-                  onClick={() => setOpen(true)}
+                  onClick={() => setIsQuoteOpen(true)}
                   className="inline-flex items-center gap-3 rounded-full border border-[#cbd6d9] px-7 py-4 text-sm font-bold text-[#142b3a] transition hover:border-[#142F6C] hover:bg-white hover:text-[#142F6C]"
                 
                 >
@@ -293,7 +298,7 @@ export default function RestRoom({ city = "Delhi" }) {
                 key={product.number}
                 className="group relative overflow-hidden rounded-[22px] border border-[#e8edeb] bg-[#f7f9f7] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(20,43,58,0.12)]"
               >
-                <div className="relative h-[300px] overflow-hidden bg-[#edf1f2]">
+                <div className="relative h-[220px] overflow-hidden bg-[#edf1f2]">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -338,89 +343,65 @@ export default function RestRoom({ city = "Delhi" }) {
 
         <Afforable city={city} />
 
+         <AuthorisedPartners />
+
       {/* HPL SECTION */}
-     <HPLToiletCubiclesC city={city} />
-
-    
-
-      {/* INDUSTRIAL APPLICATION */}
-      
-    <section className="bg-[#f7f9f8] py-16 md:py-20">
-  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
- 
-    <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-      <div className="max-w-3xl">
-        <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-[#142F6C]">
-          Industry Applications
-        </span>
-
-        <h2 className="text-3xl font-bold leading-tight text-[#183b38] md:text-4xl">
-          Commercial Toilet Cubicle Solutions for Every Industry
-        </h2>
-
-        <p className="mt-4 max-w-2xl text-base leading-7 text-gray-600">
-          Every commercial facility has different restroom requirements.
-          Megha Systems provides customized commercial toilet cubicle
-          partitions suitable for different industries and high-traffic
-          environments.
-        </p>
-      </div>
-
-      
-    </div>
-
-   
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {industries.map((item, index) => (
-        <article
-          key={item.title}
-          className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e1eae7] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#142F6C]/40 hover:shadow-xl"
-        >
-        
-          <div className="mb-6 flex items-center justify-between">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#eaf4f1] text-[#142F6C] transition-colors duration-300 group-hover:bg-[#142F6C] group-hover:text-white">
-              <Building2 size={26} strokeWidth={1.7} />
-            </div>
-
-            <span className="text-3xl font-bold text-[#e4eeeb] transition-colors duration-300 group-hover:text-[#b8d8d0]">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
+     {/* <HPLToiletCubiclesC city={city} /> */}
 
        
-          <div className="flex-1">
-            <h3 className="mb-3 text-xl font-bold leading-snug text-[#183b38]">
-              {item.title}
-            </h3>
+                    {/* BOTTOM CTA */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 25 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                        className="mt-14 rounded-2xl bg-[#10243f] p-7 sm:p-10 lg:p-12 w-7x1"
+                    >
+                        <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
 
-            <p className="text-sm leading-7 text-gray-600">
-              {item.description}
-            </p>
-          </div>
+                            <div className="max-w-2xl border-l-4 border-[#f5bd24] pl-5">
+                                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5bd24]">
+                                    Megha Systems
+                                </span>
 
+                                <h3 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
+                                    Let's Build Your Next Washroom.
+                                </h3>
 
-          <div className="mt-6 h-1 w-12 rounded-full bg-[#142F6C] transition-all duration-300 group-hover:w-20" />
-        </article>
-      ))}
-    </div>
+                                <p className="mt-4 text-sm leading-7 text-white/65">
+                                    From premium toilet cubicles to customized
+                                    urinal partitions and kids washroom solutions,
+                                    we help you create functional and modern
+                                    restroom spaces.
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() => setIsQuoteOpen(true)}
+                                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f5bd24] px-7 py-4 text-xs font-black uppercase tracking-wider text-[#10243f] transition-all duration-300 hover:bg-white"
+                            >
+                                Discuss Your Project
+                                <ArrowRight size={17} />
+                            </button>
+
+                        </div>
+                    </motion.div>
+
 
     
 
-  </div>
-  </section>
+ <WorkingSector city={city} />
       
     
      {/* // Customized Solutions */}
-      <section className="relative overflow-hidden bg-white py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-white py-15 sm:py-17">
         <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#eaf5f0]" />
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
 
           <div className="mx-auto mb-14 max-w-[800px] text-center">
-            <SectionLabel>
-              Made for Your Project
-            </SectionLabel>
+       
 
             <SectionHeading>
               Customized Commercial Toilet Cubicle Partitions
@@ -456,13 +437,13 @@ export default function RestRoom({ city = "Delhi" }) {
                 </p>
               </div>
 
-              <a
-                href="#commercial-contact"
+              <button
+                onClick={() => setIsQuoteOpen(true)}
                 className="relative mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-bold text-[#142F6C] transition hover:bg-[#142F6C] hover:text-white"
               >
                 Discuss Your Project
                 <ArrowUpRight size={18} />
-              </a>
+              </button>
             </div>
 
             <div className="grid content-center gap-3 sm:grid-cols-2">
@@ -489,7 +470,7 @@ export default function RestRoom({ city = "Delhi" }) {
       {/* WHY CHOOSE */}
      <WhyChooseToiletCubiclesC city={city} />
 
-      <WorkingSector city={city} />
+     
 
       <ClientMarquee />
 
@@ -573,9 +554,50 @@ export default function RestRoom({ city = "Delhi" }) {
         <ContactSection />
       </div>
 
+       {/* Our Supply Network  */}
+
+     <section className="w-full bg-[#f5f7fa] py-6 md:py-13">
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    
+            {/* Heading */}
+            <div className="mx-auto mb-6 max-w-3xl text-center">
+              <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[#1f306d]">
+                Our Supply Network
+              </span>
+    
+              <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
+              Commercial Toilet Cubicle Manufacturer Supply Network
+              </h2>
+    
+    
+            </div>
+    
+            {/* Cities */}
+            <div className="w-full">
+              <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
+                {CommercialCities.map((city, index) => (
+                  <div key={`${city.href}-${index}`}>
+                    <Link
+                      href={city.href}
+                      className="transition-colors duration-200 hover:text-[#1f306d]"
+                    >
+                      {city.label}
+                    </Link>
+    
+                    {index !== CommercialCities.length - 1 && (
+                      <span className="mx-2 text-gray-400">|</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+    
+          </div>
+        </section>
+
        <PopupForm
-              isOpen={open}
-              onClose={() => setOpen(false)}
+              isOpen={isQuoteOpen}
+              onClose={() => setIsQuoteOpen(false)}
             />
 
     </main>
