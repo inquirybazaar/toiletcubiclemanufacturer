@@ -39,11 +39,12 @@ export default function Home() {
         <TextMaskScroll />
         <SplitVantage />
         <CertificatesMarquee />
+          <Network/>
         <Testimonials />
         <WashroomCubiclesFAQ />
         <ContactSection />
         <BuyNowBanner />
-          <Network/> 
+         
         {/* <ToiletCubicleSupplyNetwork/> */}
         <StickyContactButtons />
    
