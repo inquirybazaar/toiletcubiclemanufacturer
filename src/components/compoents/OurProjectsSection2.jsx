@@ -3,12 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Phone,
-  X,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, X } from "lucide-react";
 import PopupForm from "./PopupForm";
 import { handleCallClick } from "@/lib/track";
 
@@ -117,9 +112,7 @@ export default function OurProjectsSection2() {
                 </span>
 
                 <h2 className="mb-4 text-[2.15rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-neutral-900 sm:text-4xl md:text-5xl">
-                  <span className="font-light text-neutral-500">
-                    Solutions
-                  </span>{" "}
+                  <span className="font-light text-neutral-500">Solutions</span>{" "}
                   <span>for</span>
                   <br />
                   <span>Every Washroom.</span>
@@ -141,10 +134,7 @@ export default function OurProjectsSection2() {
               <ProjectInfo project={projects[0]} />
 
               {/* Desktop CTA */}
-              <ProjectCTA
-                onClick={openQuote}
-                className="hidden md:flex"
-              />
+              <ProjectCTA onClick={openQuote} className="hidden md:flex" />
             </div>
 
             {/* =====================================================
@@ -168,10 +158,7 @@ export default function OurProjectsSection2() {
               <ProjectInfo project={projects[2]} />
 
               {/* Mobile CTA */}
-              <ProjectCTA
-                onClick={openQuote}
-                className="flex md:hidden"
-              />
+              <ProjectCTA onClick={openQuote} className="flex md:hidden" />
             </div>
           </div>
         </div>
@@ -295,7 +282,6 @@ export default function OurProjectsSection2() {
                       className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0d2461] px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-white transition-all hover:-translate-y-0.5 hover:bg-[#102d7a] hover:shadow-lg sm:text-xs"
                     >
                       Get a Quote
-
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </button>
 
@@ -315,12 +301,7 @@ export default function OurProjectsSection2() {
       </AnimatePresence>
 
       {/* Quote Popup */}
-      {isQuoteOpen && (
-        <PopupForm
-          isOpen={isQuoteOpen}
-          onClose={closeQuote}
-        />
-      )}
+      {isQuoteOpen && <PopupForm isOpen={isQuoteOpen} onClose={closeQuote} />}
     </>
   );
 }
@@ -458,8 +439,8 @@ function ProjectCTA({ onClick, className = "" }) {
 
         <p className="text-[12px] leading-[1.7] text-neutral-400 sm:text-[13px] sm:leading-[1.75]">
           From concept and customization to manufacturing and installation,
-          Megha Systems delivers complete toilet cubicle solutions built
-          around your space, requirements, and vision.
+          Megha Systems delivers complete toilet cubicle solutions built around
+          your space, requirements, and vision.
         </p>
       </div>
 
@@ -470,7 +451,6 @@ function ProjectCTA({ onClick, className = "" }) {
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-400 px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-neutral-900 transition-all duration-300 hover:border-neutral-900 hover:bg-neutral-900 hover:text-white sm:px-6 sm:text-xs"
         >
           Start Your Project
-
           <ArrowRight className="h-3.5 w-3.5" />
         </button>
 
@@ -486,7 +466,9 @@ function ProjectCTA({ onClick, className = "" }) {
 
             <a
               href="tel:+919873735713"
-              onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+              onClick={() =>
+                handleCallClick({ source: "Landing page", obj: "N/A" })
+              }
               className="text-[13px] font-bold text-neutral-900 transition-colors hover:text-neutral-600 sm:text-sm"
             >
               +91 9873735713

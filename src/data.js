@@ -266,7 +266,6 @@ export const allProducts = [
 
         rightImg: "/right/duro2.webp",
 
-
         dimensions: [
           {
             name: "Width of the cubicle",

@@ -14,10 +14,26 @@ const CERTIFICATES = [
   { id: 7, src: "/assets/certificates/7.png", alt: "Quality Certification 7" },
   { id: 8, src: "/assets/certificates/8.png", alt: "Quality Certification 8" },
   { id: 9, src: "/assets/certificates/9.png", alt: "Quality Certification 9" },
-  { id: 10, src: "/assets/certificates/10.png", alt: "Quality Certification 10" },
-  { id: 11, src: "/assets/certificates/11.png", alt: "Quality Certification 11" },
-  { id: 12, src: "/assets/certificates/12.png", alt: "Quality Certification 12" },
-  { id: 13, src: "/assets/certificates/13.png", alt: "Quality Certification 13" },
+  {
+    id: 10,
+    src: "/assets/certificates/10.png",
+    alt: "Quality Certification 10",
+  },
+  {
+    id: 11,
+    src: "/assets/certificates/11.png",
+    alt: "Quality Certification 11",
+  },
+  {
+    id: 12,
+    src: "/assets/certificates/12.png",
+    alt: "Quality Certification 12",
+  },
+  {
+    id: 13,
+    src: "/assets/certificates/13.png",
+    alt: "Quality Certification 13",
+  },
 ];
 
 export default function CertificatesMarquee() {
@@ -85,9 +101,7 @@ export default function CertificatesMarquee() {
 
   return (
     <section className="relative w-full overflow-hidden border-y border-gray-200/80 bg-[#f8f9fa] pt-12 pb-6 font-sans text-[#0d2461] sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10">
-
       <div className="mx-auto flex max-w-[1750px] flex-col-reverse items-center gap-12 px-6 lg:grid lg:grid-cols-12 lg:gap-8">
-
         {/* =========================================
             MARQUEE
         ========================================= */}
@@ -96,7 +110,6 @@ export default function CertificatesMarquee() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-
           {/* LEFT FADE */}
           <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-16 bg-gradient-to-r from-[#f8f9fa] via-[#f8f9fa]/90 to-transparent sm:w-32" />
 
@@ -136,7 +149,6 @@ export default function CertificatesMarquee() {
                 }}
               >
                 <div className="relative flex h-full w-full items-center justify-center">
-
                   <Image
                     src={cert.src}
                     alt={cert.alt}
@@ -150,7 +162,6 @@ export default function CertificatesMarquee() {
                       group-hover/card:scale-105
                     "
                   />
-
                 </div>
               </motion.div>
             ))}
@@ -161,7 +172,6 @@ export default function CertificatesMarquee() {
             CONTENT
         ========================================= */}
         <div className="relative z-20 flex flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left xl:col-span-4">
-
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -205,9 +215,8 @@ export default function CertificatesMarquee() {
             }}
             className="mt-4 max-w-lg text-sm leading-relaxed text-gray-600 sm:text-base"
           >
-            Our restroom cubicles and wall paneling systems conform to
-            rigorous international quality, fire-rating, and ISO standard
-            compliance.
+            Our restroom cubicles and wall paneling systems conform to rigorous
+            international quality, fire-rating, and ISO standard compliance.
           </motion.p>
         </div>
       </div>

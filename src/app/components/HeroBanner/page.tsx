@@ -1,34 +1,22 @@
+"use client";
 
-'use client';
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 
-import React, {
-  memo,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import Image from "next/image";
+import Link from "next/link";
 
-import Image from 'next/image';
-import Link from 'next/link';
+import { ArrowUpRight, X } from "lucide-react";
 
-import { ArrowUpRight, X } from 'lucide-react';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import {
-  Autoplay,
-  EffectFade,
-  Navigation,
-  Pagination,
-} from 'swiper/modules';
+import type { Swiper as SwiperType } from "swiper";
 
-import type { Swiper as SwiperType } from 'swiper';
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/pagination";
 
-import 'swiper/css';
-import 'swiper/css/effect-fade';
-import 'swiper/css/pagination';
-
-import PopupForm from '@/components/PopupForm';
+import PopupForm from "@/components/PopupForm";
 
 /* ============================================================
    HERO DATA
@@ -37,42 +25,42 @@ import PopupForm from '@/components/PopupForm';
 const HERO_SLIDES = [
   {
     id: 1,
-    title: 'Premium Cubicles, Made to Last.',
+    title: "Premium Cubicles, Made to Last.",
     description:
-      'Designed with precision. With 500+ toilet cubicles installed at the Foxconn facility for Apple, our solutions bring together scale, precision, and dependable performance.',
-    src: '/foxconnF.webp',
-    mobileSrc: '/appleMF.webp',
-    alt: 'Apple BKC Architectural Toilet Cubicle Showcase',
+      "Designed with precision. With 500+ toilet cubicles installed at the Foxconn facility for Apple, our solutions bring together scale, precision, and dependable performance.",
+    src: "/foxconnF.webp",
+    mobileSrc: "/appleMF.webp",
+    alt: "Apple BKC Architectural Toilet Cubicle Showcase",
   },
 
   {
     id: 2,
-    title: 'Where Design Meets Performance.',
+    title: "Where Design Meets Performance.",
     description:
-      'Built around performance. Delivered for Maruti Suzuki. With 4,000+ toilet cubicles installed at the Kadkhoda plant, our solutions are made for scale, precision, and demanding environments.',
-    src: '/marutiF.webp',
-    mobileSrc: '/marutiMF.webp',
-    alt: 'Maruti Suzuki  Toilet Cubicle Partition',
+      "Built around performance. Delivered for Maruti Suzuki. With 4,000+ toilet cubicles installed at the Kadkhoda plant, our solutions are made for scale, precision, and demanding environments.",
+    src: "/marutiF.webp",
+    mobileSrc: "/marutiMF.webp",
+    alt: "Maruti Suzuki  Toilet Cubicle Partition",
   },
 
   {
     id: 5,
-    title: 'Custom Cubicles for Every Space.',
+    title: "Custom Cubicles for Every Space.",
     description:
-      'Designed for demanding footfall. Delivered across 50+ MCD & McDonald’s outlets, our toilet cubicles combine durability, hygiene, and consistent performance across every location.',
-    src: '/MCDF.webp',
-    mobileSrc: '/mcdMF.webp',
-    alt: 'McDonald Toilet Cubicle ',
+      "Designed for demanding footfall. Delivered across 50+ MCD & McDonald’s outlets, our toilet cubicles combine durability, hygiene, and consistent performance across every location.",
+    src: "/MCDF.webp",
+    mobileSrc: "/mcdMF.webp",
+    alt: "McDonald Toilet Cubicle ",
   },
 
   {
     id: 4,
-    title: 'Built for Modern Washrooms.',
+    title: "Built for Modern Washrooms.",
     description:
-      'Designed for scale and precision. 650+ toilet cubicles installed at OPPO’s Kasna factory, delivering durability, functionality, and dependable performance.',
-    src: '/OppoF.webp',
-    mobileSrc: '/oppoMF.webp',
-    alt: 'Oppo Toilet Cubicle',
+      "Designed for scale and precision. 650+ toilet cubicles installed at OPPO’s Kasna factory, delivering durability, functionality, and dependable performance.",
+    src: "/OppoF.webp",
+    mobileSrc: "/oppoMF.webp",
+    alt: "Oppo Toilet Cubicle",
   },
 ] as const;
 
@@ -83,50 +71,49 @@ const HERO_SLIDES = [
 const projects = [
   {
     id: 2,
-    image: '/hero2/foxconn.webp',
-    logo: '/assets/clients/Apple (2).webp',
-    title: 'Manufacturing Facility',
-    alt:"Apple Toilet Cubicle Partition",
-    stats: 'Premium Restroom Solutions',
+    image: "/hero2/foxconn.webp",
+    logo: "/assets/clients/Apple (2).webp",
+    title: "Manufacturing Facility",
+    alt: "Apple Toilet Cubicle Partition",
+    stats: "Premium Restroom Solutions",
     description:
-      '500+ toilet cubicles installed at the Foxconn facility for Apple',
-    button: 'View Project',
+      "500+ toilet cubicles installed at the Foxconn facility for Apple",
+    button: "View Project",
   },
 
   {
     id: 1,
-    image: '/hero2/marutiDoor.webp',
-    logo: '/assets/clients/maruti.webp',
-    alt:"Maruti Suzuki Toilet Cubicle Partition",
-    title: 'Kharkhoda Plant',
-    stats: '2,000+ Toilet Cubicles Installed',
-    description:
-      'Built around performance. Delivered for Maruti Suzuki.',
-    button: 'View Project',
+    image: "/hero2/marutiDoor.webp",
+    logo: "/assets/clients/maruti.webp",
+    alt: "Maruti Suzuki Toilet Cubicle Partition",
+    title: "Kharkhoda Plant",
+    stats: "2,000+ Toilet Cubicles Installed",
+    description: "Built around performance. Delivered for Maruti Suzuki.",
+    button: "View Project",
   },
 
   {
     id: 3,
-    image: '/hero2/mcd.webp',
-    logo: '/assets/clients/mag.webp',
-    alt:"McDonald Toilet Cubicle Partition",
-    title: 'Multiple Locations',
-    stats: 'Hygienic. Stylish. Durable.',
+    image: "/hero2/mcd.webp",
+    logo: "/assets/clients/mag.webp",
+    alt: "McDonald Toilet Cubicle Partition",
+    title: "Multiple Locations",
+    stats: "Hygienic. Stylish. Durable.",
     description:
-      'Restroom cubicle solutions across multiple outlets pan India.',
-    button: 'View Project',
+      "Restroom cubicle solutions across multiple outlets pan India.",
+    button: "View Project",
   },
 
   {
     id: 4,
-    image: '/hero2/oppo.webp',
-    logo: '/hero2/oppoLogo.webp',
-    title: 'Corporate Office',
-    alt:"Oppo Toilet Cubicle Partition",
-    stats: '500+ Cubicles Installed',
+    image: "/hero2/oppo.webp",
+    logo: "/hero2/oppoLogo.webp",
+    title: "Corporate Office",
+    alt: "Oppo Toilet Cubicle Partition",
+    stats: "500+ Cubicles Installed",
     description:
-      'Premium restroom partitions designed for modern corporate spaces.',
-    button: 'View Project',
+      "Premium restroom partitions designed for modern corporate spaces.",
+    button: "View Project",
   },
 ] as const;
 
@@ -148,7 +135,7 @@ const TypewriterText = memo(function TypewriterText({
   onComplete,
   className,
 }: TypewriterTextProps) {
-  const [displayedText, setDisplayedText] = useState('');
+  const [displayedText, setDisplayedText] = useState("");
   const completeRef = useRef(onComplete);
 
   useEffect(() => {
@@ -159,7 +146,7 @@ const TypewriterText = memo(function TypewriterText({
     let index = 0;
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    setDisplayedText('');
+    setDisplayedText("");
 
     const typeNext = () => {
       index += 1;
@@ -191,10 +178,7 @@ const TypewriterText = memo(function TypewriterText({
       {displayedText}
 
       {isTyping && (
-        <span
-          className="ml-1 inline-block font-light"
-          aria-hidden="true"
-        >
+        <span className="ml-1 inline-block font-light" aria-hidden="true">
           |
         </span>
       )}
@@ -210,9 +194,7 @@ interface ProjectCardProps {
   project: (typeof projects)[number];
 }
 
-const ProjectCard = memo(function ProjectCard({
-  project,
-}: ProjectCardProps) {
+const ProjectCard = memo(function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article
       className="
@@ -336,8 +318,7 @@ export default function HeroSection() {
   const swiperRef = useRef<SwiperType | null>(null);
   const slideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const currentSlide =
-    HERO_SLIDES[activeSlideIndex] ?? HERO_SLIDES[0];
+  const currentSlide = HERO_SLIDES[activeSlideIndex] ?? HERO_SLIDES[0];
 
   /* ==========================================================
      TYPEWRITER COMPLETE
@@ -451,9 +432,7 @@ export default function HeroSection() {
             >
               <span>Book a Free Consultation</span>
 
-              <span className="text-sm leading-none">
-                →
-              </span>
+              <span className="text-sm leading-none">→</span>
             </button>
 
             <p
@@ -605,7 +584,7 @@ export default function HeroSection() {
                       alt={slide.alt}
                       fill
                       priority={index === 0}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading={index === 0 ? "eager" : "lazy"}
                       sizes="
                         (max-width: 767px) 0px,
                         (max-width: 1199px) 80vw,
@@ -626,7 +605,7 @@ export default function HeroSection() {
                       alt={slide.alt}
                       fill
                       priority={index === 0}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading={index === 0 ? "eager" : "lazy"}
                       sizes="100vw"
                       className="
                         object-cover
@@ -660,10 +639,7 @@ export default function HeroSection() {
           POPUP FORM
       ===================================================== */}
 
-      <PopupForm
-        isOpen={open}
-        onClose={() => setOpen(false)}
-      />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
 
       {/* =====================================================
           VIDEO MODAL
@@ -776,10 +752,7 @@ export default function HeroSection() {
 
           <div className="hidden min-[1200px]:grid grid-cols-4 gap-[18px]">
             {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-              />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
 
@@ -799,8 +772,8 @@ export default function HeroSection() {
                 pauseOnMouseEnter: true,
               }}
               navigation={{
-                prevEl: '.project-prev',
-                nextEl: '.project-next',
+                prevEl: ".project-prev",
+                nextEl: ".project-next",
               }}
               breakpoints={{
                 0: {
@@ -827,4 +800,3 @@ export default function HeroSection() {
     </>
   );
 }
-

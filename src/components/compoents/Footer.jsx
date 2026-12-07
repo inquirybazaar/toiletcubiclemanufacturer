@@ -2,7 +2,14 @@
 
 import React, { useState } from "react";
 import { handleCallClick } from "@/lib/track";
-import { ChevronRight, Share2, Globe, Camera, Send, Building2, } from "lucide-react";
+import {
+  ChevronRight,
+  Share2,
+  Globe,
+  Camera,
+  Send,
+  Building2,
+} from "lucide-react";
 
 export default function FooterSection() {
   const [email, setEmail] = useState("");
@@ -146,7 +153,9 @@ export default function FooterSection() {
                 <p>
                   <a
                     href="tel:+919873735716"
-                    onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+                    onClick={() =>
+                      handleCallClick({ source: "Landing page", obj: "N/A" })
+                    }
                     className="hover:text-white transition-colors font-medium text-white"
                   >
                     +91 9873735716
@@ -156,7 +165,9 @@ export default function FooterSection() {
                 <p>
                   <a
                     href="tel:+919873735713"
-                    onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+                    onClick={() =>
+                      handleCallClick({ source: "Landing page", obj: "N/A" })
+                    }
                     className="hover:text-white transition-colors font-medium text-white"
                   >
                     +91 9873735713

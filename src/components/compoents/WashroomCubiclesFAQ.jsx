@@ -35,8 +35,7 @@ const faqs = [
   },
   {
     id: 5,
-    question:
-      "5. Do you provide professional toilet cubicle installation?",
+    question: "5. Do you provide professional toilet cubicle installation?",
     answer:
       "Yes. Megha Systems provides professional on-site installation to ensure accurate alignment, secure fittings, proper spacing, and a clean final finish.",
   },
@@ -52,11 +51,9 @@ export default function WashroomCubiclesFAQ() {
   return (
     <section className="pt-2 sm:pt-4 lg:pt-6 pb-16 md:pb-20 lg:pb-24 bg-white flex items-center justify-center px-4 sm:px-8 lg:px-16 font-sans text-slate-900 antialiased">
       <div className="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-
         {/* Left Column */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
           <div className="space-y-5">
-
             {/* FAQ Badge */}
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#1E3A8A] text-white text-[12px] font-bold tracking-wider uppercase shadow-sm">
               FAQ

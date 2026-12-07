@@ -33,11 +33,7 @@ const products = [
   "Other",
 ];
 
-export default function PopupForm({
-  isOpen,
-  onClose,
-  isDismissible = true,
-}) {
+export default function PopupForm({ isOpen, onClose, isDismissible = true }) {
   const [formData, setFormData] = useState({
     contactPerson: "",
     phone: "",
@@ -124,10 +120,9 @@ export default function PopupForm({
       setLoading(true);
       const webisteUrl = window.location.hostname + window.location.pathname;
 
-
       const data = {
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
-        platform: webisteUrl||  "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         platformEmail: "contact@meghasystems.com",
 
         name: formData.contactPerson,
@@ -144,10 +139,7 @@ export default function PopupForm({
         return;
       }
 
-      const res = await axios.post(
-        "https://brandbnalo.com/api/form/add",
-        data
-      );
+      const res = await axios.post("https://brandbnalo.com/api/form/add", data);
 
       console.log("Form submitted:", res.data);
 
@@ -203,14 +195,12 @@ export default function PopupForm({
                 LEFT PANEL
             ====================================================== */}
             <div className="relative hidden w-[38%] flex-col justify-between overflow-hidden bg-[#0d2461] p-8 lg:flex xl:p-10">
-
               {/* Decorative circles */}
               <div className="absolute -right-28 -top-28 h-72 w-72 rounded-full border border-white/[0.07]" />
               <div className="absolute -bottom-28 -left-28 h-72 w-72 rounded-full border border-white/[0.06]" />
               <div className="absolute bottom-10 right-[-80px] h-48 w-48 rounded-full bg-[#f5bd24]/10 blur-[70px]" />
 
               <div className="relative z-10">
-
                 {/* Brand */}
                 <div className="flex items-center gap-3">
                   <img
@@ -251,7 +241,9 @@ export default function PopupForm({
                 {/* Phone */}
                 <a
                   href="tel:+919873735713"
-                  onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+                  onClick={() =>
+                    handleCallClick({ source: "Landing page", obj: "N/A" })
+                  }
                   className="group flex items-center gap-3"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#f5bd24] transition-colors group-hover:bg-[#f5bd24] group-hover:text-[#0d2461]">
@@ -283,9 +275,7 @@ export default function PopupForm({
                       contact@meghasystems.com
                     </p>
 
-                    <p className="text-[10px] text-white/50">
-                      Email our team
-                    </p>
+                    <p className="text-[10px] text-white/50">Email our team</p>
                   </div>
                 </a>
               </div>
@@ -295,7 +285,6 @@ export default function PopupForm({
                 RIGHT PANEL
             ====================================================== */}
             <div className="relative flex min-w-0 flex-1 flex-col bg-white">
-
               {/* Close button */}
               {isDismissible && (
                 <button
@@ -309,7 +298,6 @@ export default function PopupForm({
               )}
 
               <div className="overflow-y-auto p-6 sm:p-8">
-
                 {success ? (
                   /* SUCCESS */
                   <motion.div
@@ -334,24 +322,16 @@ export default function PopupForm({
                   <>
                     {/* Form heading */}
                     <div className="mb-4 pr-10 md:mb-8">
-
                       <h3 className="text-xl font-extrabold tracking-tight text-[#0d2461] md:text-2xl">
                         Share Your Requirement & Get the Best Project Deal Today
                       </h3>
-
-                     
                     </div>
 
-                    <form
-                      onSubmit={handleSubmit}
-                      className="space-y-4"
-                    >
-
+                    <form onSubmit={handleSubmit} className="space-y-4">
                       {/* =================================================
                           NAME + PHONE
                       ================================================== */}
                       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
                         <FormInput
                           label="Your Name"
                           name="contactPerson"
@@ -370,14 +350,12 @@ export default function PopupForm({
                           placeholder="+91 XXXXX XXXXX"
                           icon={Phone}
                         />
-
                       </div>
 
                       {/* =================================================
                           EMAIL + PLACE
                       ================================================== */}
                       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
                         <FormInput
                           label="Email Address"
                           name="email"
@@ -397,7 +375,6 @@ export default function PopupForm({
                           placeholder="Enter your city / place"
                           icon={MapPin}
                         />
-
                       </div>
 
                       {/* =================================================
@@ -489,11 +466,9 @@ export default function PopupForm({
                       <p className="text-center text-[10px] text-gray-400">
                         Our team typically responds within one business day.
                       </p>
-
                     </form>
                   </>
                 )}
-
               </div>
             </div>
           </motion.div>

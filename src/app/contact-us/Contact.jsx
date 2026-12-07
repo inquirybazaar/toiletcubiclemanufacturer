@@ -162,7 +162,6 @@ export default function Contact() {
     // Must start with 6, 7, 8 or 9
     // ==========================================
 
-
     // ==========================================
     // EMAIL VALIDATION
     // ==========================================
@@ -180,7 +179,7 @@ export default function Contact() {
       const webisteUrl = window.location.hostname + window.location.pathname;
 
       const data = {
-        platform: webisteUrl||  "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
         platformEmail: "contact@meghasystems.com",
         name: contactPerson,
@@ -195,10 +194,7 @@ export default function Contact() {
       // ==========================================
       // API REQUEST
       // ==========================================
-      const res = await axios.post(
-        "https://brandbnalo.com/api/form/add",
-        data
-      );
+      const res = await axios.post("https://brandbnalo.com/api/form/add", data);
 
       console.log("Form submitted successfully:", res.data);
 
@@ -220,7 +216,7 @@ export default function Contact() {
 
       setError(
         err?.response?.data?.message ||
-        "Unable to submit your enquiry. Please try again."
+          "Unable to submit your enquiry. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -297,9 +293,7 @@ export default function Contact() {
               <Clock3 className="h-5 w-5 text-[#f5bd24]" />
 
               <div>
-                <p className="text-sm font-bold text-white">
-                  Quick Response
-                </p>
+                <p className="text-sm font-bold text-white">Quick Response</p>
 
                 <p className="text-xs text-white/40">
                   Our team is ready to assist
@@ -393,7 +387,9 @@ export default function Contact() {
                       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                         <a
                           href="tel:+919873735716"
-                          onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                          onClick={() =>
+                            handleCallClick({ source: "Website", obj: "N/A" })
+                          }
                           className="text-sm font-bold text-[#0d2461] hover:text-[#f0ad00]"
                         >
                           +91 9873735716
@@ -401,7 +397,9 @@ export default function Contact() {
 
                         <a
                           href="tel:+919873735713"
-                          onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                          onClick={() =>
+                            handleCallClick({ source: "Website", obj: "N/A" })
+                          }
                           className="text-sm font-bold text-[#0d2461] hover:text-[#f0ad00]"
                         >
                           +91 9873735713
@@ -483,10 +481,7 @@ export default function Contact() {
                 {/* ===================================================== */}
                 {/* FORM */}
                 {/* ===================================================== */}
-                <form
-                  onSubmit={handleSubmit}
-                  className="mt-7 space-y-5"
-                >
+                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                   {/* Name + Phone */}
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Name */}
@@ -656,13 +651,11 @@ export default function Contact() {
                             d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
                           />
                         </svg>
-
                         Submitting...
                       </>
                     ) : (
                       <>
                         Send Inquiry
-
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </>
                     )}
@@ -760,8 +753,8 @@ export default function Contact() {
               {/* Bottom */}
               <div className="mt-10 border-t border-white/10 pt-6">
                 <p className="text-xs leading-6 text-white/40">
-                  Looking to visit us or discuss your project in person? Get
-                  in touch with our team before your visit.
+                  Looking to visit us or discuss your project in person? Get in
+                  touch with our team before your visit.
                 </p>
 
                 <a
@@ -771,7 +764,6 @@ export default function Contact() {
                   className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-[#f5bd24]"
                 >
                   Get Directions
-
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </div>

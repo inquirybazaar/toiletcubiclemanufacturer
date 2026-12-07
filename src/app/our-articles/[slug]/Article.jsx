@@ -1,29 +1,24 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
-import {
-  CalendarDays,
-  ArrowLeft,
-  Loader2,
-} from 'lucide-react';
-import Link from 'next/link';
+import React, { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { CalendarDays, ArrowLeft, Loader2 } from "lucide-react";
+import Link from "next/link";
 
 export default function Article({ blog }) {
   const formatDate = (date) => {
-    if (!date) return '';
+    if (!date) return "";
 
-    return new Date(date).toLocaleDateString('en-IN', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
     });
   };
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-white font-sans text-[#0d2461]">
-
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-[10%] -top-[10%] h-[45%] w-[45%] rounded-full bg-gradient-to-br from-[#0d2461]/5 to-transparent blur-[100px]" />
@@ -32,11 +27,10 @@ export default function Article({ blog }) {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-8 sm:px-8 sm:py-12 lg:px-10 lg:py-16">
-
         {/* Back */}
         <Link href={"/our-articles"}>
           <motion.button
-            onClick={() => router.push('/our-articles')}
+            onClick={() => router.push("/our-articles")}
             className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#0d2461]/70 transition hover:text-[#f5bd24]"
             initial={{
               opacity: 0,
@@ -116,30 +110,29 @@ export default function Article({ blog }) {
         )}
 
         {/* Content */}
-       {/* Content */}
-<motion.article
-  className="mx-auto mt-10 max-w-4xl sm:mt-14"
-  initial={{
-    opacity: 0,
-    y: 20,
-  }}
-  animate={{
-    opacity: 1,
-    y: 0,
-  }}
-  transition={{
-    duration: 0.6,
-    delay: 0.2,
-  }}
->
-  <div
-    className="blog-content"
-    dangerouslySetInnerHTML={{
-      __html: blog.content || "<p>No content available.</p>",
-    }}
-  />
-</motion.article>
-
+        {/* Content */}
+        <motion.article
+          className="mx-auto mt-10 max-w-4xl sm:mt-14"
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.6,
+            delay: 0.2,
+          }}
+        >
+          <div
+            className="blog-content"
+            dangerouslySetInnerHTML={{
+              __html: blog.content || "<p>No content available.</p>",
+            }}
+          />
+        </motion.article>
       </div>
     </main>
   );

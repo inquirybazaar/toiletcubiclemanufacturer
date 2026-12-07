@@ -67,7 +67,6 @@ const CUBICLE_LAYERS: LayerData[] = [
     x: "15%",
     y: "53%",
   },
- 
 ];
 
 export default function LightWallSectionScroll() {
@@ -82,7 +81,7 @@ export default function LightWallSectionScroll() {
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const index = Math.min(
       CUBICLE_LAYERS.length - 1,
-      Math.floor(latest * CUBICLE_LAYERS.length)
+      Math.floor(latest * CUBICLE_LAYERS.length),
     );
 
     setActiveLayer(index);
@@ -101,7 +100,6 @@ export default function LightWallSectionScroll() {
         <div className="sticky top-0 h-screen w-full flex items-center ">
           <div className="max-w-[1500px] mx-auto w-full px-5 md:px-7 ">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-
               {/* LEFT CONTENT */}
               <div className="lg:col-span-4 relative">
                 <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0d2461]/5 border border-[#0d2461]/10 text-[10px] md:text-xs font-mono tracking-widest text-[#0d2461] uppercase font-semibold">
@@ -118,8 +116,8 @@ export default function LightWallSectionScroll() {
                 </h2>
 
                 <p className="mt-6 text-[#475569] text-sm md:text-base leading-relaxed max-w-lg">
-                  A complete cubicle system engineered around material
-                  strength, precision detailing, and reliable components.
+                  A complete cubicle system engineered around material strength,
+                  precision detailing, and reliable components.
                 </p>
 
                 {/* ACTIVE COMPONENT */}
@@ -160,11 +158,10 @@ export default function LightWallSectionScroll() {
               {/* IMAGE */}
               <div className="lg:col-span-8">
                 <div className="relative w-full  rounded-3xl border border-[#e2e8f0] bg-white shadow-[0_20px_60px_rgba(13,36,97,0.10)]">
-
                   <Image
-                  height={100}
-                  width={100}
-                  unoptimized
+                    height={100}
+                    width={100}
+                    unoptimized
                     src="/assets/new2.jpeg"
                     alt="Changing Room Cubicle Partition"
                     className="block w-full rounded-2xl md:h-[80vh]"
@@ -191,9 +188,7 @@ export default function LightWallSectionScroll() {
                         {/* Connector */}
                         <motion.div
                           className={`absolute right-full top-1/2 mr-2 h-px origin-right ${
-                            isActive
-                              ? "w-20 bg-[#0d2461]"
-                              : "w-8 bg-white/80"
+                            isActive ? "w-20 bg-[#0d2461]" : "w-8 bg-white/80"
                           }`}
                         />
 
@@ -301,7 +296,6 @@ export default function LightWallSectionScroll() {
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>

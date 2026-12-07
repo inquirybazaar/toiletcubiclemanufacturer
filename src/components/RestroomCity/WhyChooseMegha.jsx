@@ -20,8 +20,7 @@ const reasons = [
   {
     number: "03",
     title: "Professional Installation",
-    description:
-      "Good installation results in efficient performance.",
+    description: "Good installation results in efficient performance.",
   },
   {
     number: "04",
@@ -38,12 +37,11 @@ const reasons = [
 ];
 
 export default function WhyChooseMegha({ city }) {
-      const [open, setOpen] = useState(false);
-    
+  const [open, setOpen] = useState(false);
+
   return (
     <section className="w-full bg-white py-6 md:py-13">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
         {/* HEADER */}
         <div className="max-w-4xl">
           <span className="inline-block rounded-full bg-[#1E3A8A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white">
@@ -99,7 +97,6 @@ export default function WhyChooseMegha({ city }) {
 
         {/* BOTTOM CONTENT */}
         <div className="mt-10 flex flex-col gap-5 rounded-[24px] bg-[#1E3A8A] p-7 text-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
-
           <div className="flex items-start gap-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#1E3A8A]">
               <Check className="h-5 w-5" strokeWidth={3} />
@@ -111,25 +108,23 @@ export default function WhyChooseMegha({ city }) {
               </h3>
 
               <p className="mt-1 max-w-2xl text-sm leading-6 text-blue-100">
-                From material selection to installation, Megha Systems
-                supports your restroom cubicle project in {city}.
+                From material selection to installation, Megha Systems supports
+                your restroom cubicle project in {city}.
               </p>
             </div>
           </div>
 
-          <button onClick={() => setOpen(true)}  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1E3A8A] transition-all duration-300 hover:bg-blue-50">
+          <button
+            onClick={() => setOpen(true)}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1E3A8A] transition-all duration-300 hover:bg-blue-50"
+          >
             Discuss Your Project
             <ArrowUpRight className="h-4 w-4" />
           </button>
-
         </div>
-
       </div>
 
-      <PopupForm
-              isOpen={open}
-              onClose={() => setOpen(false)}
-            />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
     </section>
   );
 }

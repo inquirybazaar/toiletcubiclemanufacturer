@@ -6,7 +6,6 @@ export default function ToiletCubicleSupplyNetwork() {
   return (
     <section className="w-full bg-[#f5f7fa] py-6 md:py-13">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
         {/* Heading */}
         <div className="mx-auto mb-6 max-w-3xl text-center">
           <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[#1f306d]">
@@ -16,8 +15,6 @@ export default function ToiletCubicleSupplyNetwork() {
           <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
             Toilet Cubicle Supply Network
           </h2>
-
-
         </div>
 
         {/* Cities */}
@@ -40,15 +37,10 @@ export default function ToiletCubicleSupplyNetwork() {
           </div>
         </div>
 
-
         <div className="mx-auto mt-6 mb-5 max-w-3xl text-center">
-
-
           <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
             Restroom Cubicle Supply Network
           </h2>
-
-
         </div>
 
         {/* Cities */}
@@ -70,7 +62,6 @@ export default function ToiletCubicleSupplyNetwork() {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

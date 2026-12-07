@@ -8,7 +8,7 @@ const features = [
     id: "01",
     subtitle: "EXPLORE THE FEATURES",
     title: "UNIQUE\nSOLUTIONS",
-    image: "/assets/features-grid/2 (22).webp", 
+    image: "/assets/features-grid/2 (22).webp",
     link: "#",
   },
   {
@@ -62,7 +62,6 @@ export default function FeaturesGrid() {
 
             {/* Content Container (Positioned above background) */}
             <div className="relative z-10 flex flex-col h-full">
-              
               <div className="relative">
                 {/* Giant Background Number */}
                 <span className="absolute -top-6 -left-2 text-8xl font-bold text-gray-50 group-hover:text-white/10 transition-colors duration-500 pointer-events-none select-none z-[-1]">

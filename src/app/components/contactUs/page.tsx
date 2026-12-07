@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -34,7 +33,7 @@ export default function ContactSection() {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
 
@@ -92,14 +91,11 @@ export default function ContactSection() {
       return;
     }
 
-   
-
     try {
       setLoading(true);
-const webisteUrl = window.location.hostname + window.location.pathname;
+      const webisteUrl = window.location.hostname + window.location.pathname;
       const data = {
-        
-        platform: webisteUrl|| "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
         platformEmail: "contact@meghasystems.com",
 
@@ -112,10 +108,7 @@ const webisteUrl = window.location.hostname + window.location.pathname;
         message: formData.message.trim(),
       };
 
-      const res = await axios.post(
-        "https://brandbnalo.com/api/form/add",
-        data
-      );
+      const res = await axios.post("https://brandbnalo.com/api/form/add", data);
 
       console.log("Form submitted:", res.data);
 
@@ -140,7 +133,7 @@ const webisteUrl = window.location.hostname + window.location.pathname;
 
       setError(
         err?.response?.data?.message ||
-          "Unable to submit your enquiry. Please try again."
+          "Unable to submit your enquiry. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -150,26 +143,20 @@ const webisteUrl = window.location.hostname + window.location.pathname;
   return (
     <section className="py-12 bg-slate-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans antialiased text-slate-900">
       <div className="relative w-full max-w-[1400px] bg-white rounded-[16px] border border-slate-100 p-2 sm:p-8 lg:p-12 overflow-hidden">
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative z-10">
-
           {/* =========================================
               LEFT INFORMATION PANEL
           ========================================== */}
           <aside className="lg:col-span-4 bg-[#E5E2E0] rounded-[16px] p-6 sm:p-8 flex flex-col justify-between space-y-6">
-
             <div className="space-y-6">
-
               <h2 className="text-4xl font-bold tracking-tight leading-[1.2] text-black">
                 Let's Talk Beautiful Spaces.
               </h2>
 
               {/* INFO CARDS */}
               <div className="space-y-4 pt-1">
-
                 {/* PHONE */}
                 <div className="bg-[#F0EDED] rounded-[12px] p-2 lg:p-3 xl:p-4  flex items-center xl:gap-3.5">
-
                   <div className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 shrink-0">
                     <Phone className="w-5 h-5 stroke-[1.5]" />
                   </div>
@@ -181,7 +168,9 @@ const webisteUrl = window.location.hostname + window.location.pathname;
 
                     <a
                       href="tel:+919873735713"
-                      onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                      onClick={() =>
+                        handleCallClick({ source: "Website", obj: "N/A" })
+                      }
                       className="text-base font-semibold text-black tracking-tight mt-0.5 block hover:underline"
                     >
                       +91 9873735713
@@ -189,7 +178,9 @@ const webisteUrl = window.location.hostname + window.location.pathname;
 
                     <a
                       href="tel:+919873735716"
-                      onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                      onClick={() =>
+                        handleCallClick({ source: "Website", obj: "N/A" })
+                      }
                       className="text-base font-semibold text-black tracking-tight mt-0.5 block hover:underline"
                     >
                       +91 9873735716
@@ -199,7 +190,6 @@ const webisteUrl = window.location.hostname + window.location.pathname;
 
                 {/* EMAIL */}
                 <div className="bg-[#F0EDED] rounded-[12px] p-2 lg:p-3 xl:p-4 flex items-center xl:gap-3.5">
-
                   <div className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 shrink-0">
                     <Mail className="w-5 h-5 stroke-[1.5]" />
                   </div>
@@ -220,13 +210,11 @@ const webisteUrl = window.location.hostname + window.location.pathname;
 
                 {/* ADDRESS */}
                 <div className="bg-[#F0EDED] rounded-[12px] p-2 lg:p-3 xl:p-4 flex items-start xl:gap-3.5">
-
                   <div className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 shrink-0 mt-0.5">
                     <MapPin className="w-5 h-5 stroke-[1.5]" />
                   </div>
 
                   <div>
-
                     <p className="text-[12px] text-slate-600 leading-tight">
                       Head Office
                     </p>
@@ -244,22 +232,18 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                       Plot No.341/1,2,3 &amp; 4, Safdar Nagar, Borabanda,
                       Hyderabad-500018
                     </p>
-
                   </div>
                 </div>
-
               </div>
             </div>
 
             {/* SOCIAL LINKS */}
             <div className="pt-4 border-t border-black/10 space-y-2.5">
-
               <p className="text-xs font-semibold text-slate-800">
                 Connect with us:
               </p>
 
               <div className="flex items-center gap-3">
-
                 <a
                   href="#facebook"
                   className="text-slate-800 hover:text-black transition-all"
@@ -283,34 +267,25 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                 >
                   <Video className="w-4 h-4" />
                 </a>
-
               </div>
             </div>
-
           </aside>
 
           {/* =========================================
               RIGHT FORM PANEL
           ========================================== */}
           <main className="lg:col-span-8 flex flex-col gap-3 py-2 sm:pr-2">
-
             <header>
               <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-black leading-tight">
                 Send Us a Message
               </h2>
             </header>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5 relative z-10"
-            >
-
+            <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
               {/* NAME + EMAIL */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
                 {/* NAME */}
                 <div className="space-y-2">
-
                   <label className="text-sm font-medium text-slate-850">
                     Name <span className="text-rose-500">*</span>
                   </label>
@@ -324,12 +299,10 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                     onChange={handleChange}
                     className="w-full px-5 py-3.5 bg-[#F8F7F7] border border-slate-100 rounded-[8px] text-base placeholder:text-slate-450 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-300 transition-all"
                   />
-
                 </div>
 
                 {/* EMAIL */}
                 <div className="space-y-2">
-
                   <label className="text-sm font-medium text-slate-850">
                     Email <span className="text-rose-500">*</span>
                   </label>
@@ -343,17 +316,13 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                     onChange={handleChange}
                     className="w-full px-5 py-3.5 bg-[#F8F7F7] border border-slate-100 rounded-[8px] text-base placeholder:text-slate-450 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-300 transition-all"
                   />
-
                 </div>
-
               </div>
 
               {/* PHONE + PRODUCT */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
                 {/* PHONE */}
                 <div className="space-y-2">
-
                   <label className="text-sm font-medium text-slate-850">
                     Phone Number <span className="text-rose-500">*</span>
                   </label>
@@ -369,12 +338,10 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                     onChange={handleChange}
                     className="w-full px-5 py-3.5 bg-[#F8F7F7] border border-slate-100 rounded-[8px] text-base placeholder:text-slate-450 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-300 transition-all"
                   />
-
                 </div>
 
                 {/* PRODUCT */}
                 <div className="space-y-2">
-
                   <label className="text-sm font-medium text-slate-850">
                     Product <span className="text-rose-500">*</span>
                   </label>
@@ -386,34 +353,29 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                     onChange={handleChange}
                     className="w-full px-5 py-3.5 bg-[#F8F7F7] border border-slate-100 rounded-[8px] text-base text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-300 transition-all"
                   >
-                    <option value="">
-                      Select Product
-                    </option>
+                    <option value="">Select Product</option>
 
                     <option value="Black Maxi">Black Maxi</option>
-<option value="Maxi PRO">Maxi PRO</option>
-<option value="Duro">Duro</option>
-<option value="Duro Pro">Duro Pro</option>
-<option value="Cubic Doorz">Cubic Doorz</option>
-<option value="Kiddiez">Kiddiez</option>
-<option value="Kiddiez Pro">Kiddiez Pro</option>
-<option value="Nylon Kiddiez">Nylon Kiddiez</option>
-<option value="Cielo">Cielo</option>
-<option value="Premia">Premia</option>
-<option value="Rove">Rove</option>
-<option value="NEO">NEO</option>
-<option value="Maxi">Maxi</option>
-<option value="Luron">Luron</option>
-<option value="Other">Other</option>
+                    <option value="Maxi PRO">Maxi PRO</option>
+                    <option value="Duro">Duro</option>
+                    <option value="Duro Pro">Duro Pro</option>
+                    <option value="Cubic Doorz">Cubic Doorz</option>
+                    <option value="Kiddiez">Kiddiez</option>
+                    <option value="Kiddiez Pro">Kiddiez Pro</option>
+                    <option value="Nylon Kiddiez">Nylon Kiddiez</option>
+                    <option value="Cielo">Cielo</option>
+                    <option value="Premia">Premia</option>
+                    <option value="Rove">Rove</option>
+                    <option value="NEO">NEO</option>
+                    <option value="Maxi">Maxi</option>
+                    <option value="Luron">Luron</option>
+                    <option value="Other">Other</option>
                   </select>
-
                 </div>
-
               </div>
 
               {/* MESSAGE */}
               <div className="space-y-2">
-
                 <label className="text-sm font-medium text-slate-850">
                   Message <span className="text-rose-500">*</span>
                 </label>
@@ -427,7 +389,6 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                   onChange={handleChange}
                   className="w-full px-5 py-3.5 bg-[#F8F7F7] border border-slate-100 rounded-[8px] text-base placeholder:text-slate-450 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-300 transition-all resize-none"
                 />
-
               </div>
 
               {/* ERROR MESSAGE */}
@@ -441,25 +402,19 @@ const webisteUrl = window.location.hostname + window.location.pathname;
               {success && (
                 <div className="flex items-center gap-2 rounded-[8px] bg-green-50 border border-green-100 px-4 py-3 text-sm text-green-700">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>
-                    Your enquiry has been submitted successfully!
-                  </span>
+                  <span>Your enquiry has been submitted successfully!</span>
                 </div>
               )}
 
               {/* BUTTON */}
               <div className="pt-2">
-
                 <button
                   type="submit"
                   disabled={loading}
                   className={`inline-flex items-center justify-center gap-2 px-8 py-4 bg-black hover:bg-neutral-900 text-white text-sm font-medium tracking-wide rounded-[4px] transition-all active:scale-[0.98] ${
-                    loading
-                      ? "opacity-70 cursor-not-allowed"
-                      : "cursor-pointer"
+                    loading ? "opacity-70 cursor-not-allowed" : "cursor-pointer"
                   }`}
                 >
-
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -468,13 +423,9 @@ const webisteUrl = window.location.hostname + window.location.pathname;
                   ) : (
                     "Send Message"
                   )}
-
                 </button>
-
               </div>
-
             </form>
-
           </main>
         </div>
 
@@ -482,7 +433,6 @@ const webisteUrl = window.location.hostname + window.location.pathname;
             BACKGROUND SVG
         ========================================== */}
         <div className="absolute -bottom-8 -right-8 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] pointer-events-none opacity-[0.14] z-0">
-
           <svg
             viewBox="0 0 500 500"
             fill="none"
@@ -492,7 +442,6 @@ const webisteUrl = window.location.hostname + window.location.pathname;
             strokeLinejoin="round"
             className="w-full h-full"
           >
-
             <path
               d="M250 100 L450 200 L250 300 L50 200 Z"
               strokeDasharray="4 4"
@@ -541,11 +490,8 @@ const webisteUrl = window.location.hostname + window.location.pathname;
             <path d="M260 300 L260 312" />
 
             <path d="M248 260 C248 245, 272 245, 272 260 L272 272 C272 272, 248 272, 248 272 Z" />
-
           </svg>
-
         </div>
-
       </div>
     </section>
   );

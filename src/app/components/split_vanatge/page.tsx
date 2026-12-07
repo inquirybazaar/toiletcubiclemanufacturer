@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useRef, useState } from 'react';
-import { Quote, Play } from 'lucide-react';
+import React, { useRef, useState } from "react";
+import { Quote, Play } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -9,7 +9,7 @@ import {
   useMotionValueEvent,
   useTransform,
   MotionValue,
-} from 'framer-motion';
+} from "framer-motion";
 
 interface VantageItem {
   id: number;
@@ -22,34 +22,33 @@ interface VantageItem {
 const items: VantageItem[] = [
   {
     id: 1,
-    quote: 'Well-designed spaces speak without words.',
-    author: 'Peter Bakar',
-    role: 'Founder of Royal Spaces',
-    imageUrl: '/assets/split_vantage_image/new1.jpeg',
+    quote: "Well-designed spaces speak without words.",
+    author: "Peter Bakar",
+    role: "Founder of Royal Spaces",
+    imageUrl: "/assets/split_vantage_image/new1.jpeg",
   },
   {
     id: 2,
     quote:
-      'Architecture is the learned game, correct and magnificent, of forms assembled in the light.',
-    author: 'Elena Rostova',
-    role: 'Principal Architect',
-    imageUrl: '/assets/split_vantage_image/2.jpeg',
+      "Architecture is the learned game, correct and magnificent, of forms assembled in the light.",
+    author: "Elena Rostova",
+    role: "Principal Architect",
+    imageUrl: "/assets/split_vantage_image/2.jpeg",
   },
   {
     id: 3,
     quote:
-      'Simplicity is about subtracting the obvious and adding the meaningful.',
-    author: 'Marcus Vance',
-    role: 'Head of Interior Design',
-    imageUrl: '/assets/split_vantage_image/3rd3.webp',
+      "Simplicity is about subtracting the obvious and adding the meaningful.",
+    author: "Marcus Vance",
+    role: "Head of Interior Design",
+    imageUrl: "/assets/split_vantage_image/3rd3.webp",
   },
   {
     id: 4,
-    quote:
-      'Precision in detail creates extraordinary architecture.',
-    author: 'Sophia Chen',
-    role: 'Lead Structural Engineer',
-    imageUrl: '/assets/split_vantage_image/44.webp',
+    quote: "Precision in detail creates extraordinary architecture.",
+    author: "Sophia Chen",
+    role: "Lead Structural Engineer",
+    imageUrl: "/assets/split_vantage_image/44.webp",
   },
 ];
 
@@ -59,21 +58,16 @@ export default function SplitVantage() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end end'],
+    offset: ["start start", "end end"],
   });
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const newIndex = Math.min(
       items.length - 1,
-      Math.max(
-        0,
-        Math.round(latest * (items.length - 1))
-      )
+      Math.max(0, Math.round(latest * (items.length - 1))),
     );
 
-    setActiveIndex((current) =>
-      current === newIndex ? current : newIndex
-    );
+    setActiveIndex((current) => (current === newIndex ? current : newIndex));
   });
 
   const active = items[activeIndex];
@@ -208,7 +202,7 @@ export default function SplitVantage() {
                     }}
                     transition={{
                       duration: 0.35,
-                      ease: 'easeOut',
+                      ease: "easeOut",
                     }}
                     className="
                       text-[23px]
@@ -227,7 +221,6 @@ export default function SplitVantage() {
             </div>
 
             {/* Author / Controls */}
-            
           </div>
 
           {/* =========================
@@ -322,32 +315,25 @@ function ProjectImageCard({
 
   const startWipe = (index - 1) * segment;
 
-  const endWipe =
-    startWipe + segment * 0.75;
+  const endWipe = startWipe + segment * 0.75;
 
-  const holdEnd =
-    index * segment;
+  const holdEnd = index * segment;
 
   /*
    * Wipe image from bottom -> top.
    */
   const clipPath = useTransform(
     progress,
+    [startWipe, endWipe, holdEnd, 1],
     [
-      startWipe,
-      endWipe,
-      holdEnd,
-      1,
-    ],
-    [
-      'inset(100% 0% 0% 0%)',
-      'inset(0% 0% 0% 0%)',
-      'inset(0% 0% 0% 0%)',
-      'inset(0% 0% 0% 0%)',
+      "inset(100% 0% 0% 0%)",
+      "inset(0% 0% 0% 0%)",
+      "inset(0% 0% 0% 0%)",
+      "inset(0% 0% 0% 0%)",
     ],
     {
       clamp: true,
-    }
+    },
   );
 
   return (

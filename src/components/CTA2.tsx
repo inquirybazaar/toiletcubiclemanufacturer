@@ -1,10 +1,9 @@
+"use client";
 
-'use client';
-
-import  { useState } from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
-import PopupForm from '@/components/PopupForm';
-import { handleCallClick } from '@/lib/track';
+import { useState } from "react";
+import { ArrowRight, Phone } from "lucide-react";
+import PopupForm from "@/components/PopupForm";
+import { handleCallClick } from "@/lib/track";
 
 interface BuyNowBannerProps {
   heading?: string;
@@ -15,10 +14,10 @@ interface BuyNowBannerProps {
 }
 
 export default function CTA2({
-  heading = 'Transform your commercial space now!',
-  subheading = 'Architectural perfection in every space',
-  description = 'Discover our premium compact laminate cubicle systems and wall paneling, engineered for 100% moisture resistance, unmatched durability, and sleek modern design.',
-  buttonText = 'Get a Quote',
+  heading = "Transform your commercial space now!",
+  subheading = "Architectural perfection in every space",
+  description = "Discover our premium compact laminate cubicle systems and wall paneling, engineered for 100% moisture resistance, unmatched durability, and sleek modern design.",
+  buttonText = "Get a Quote",
 }: BuyNowBannerProps) {
   const [open, setOpen] = useState(false);
 
@@ -34,7 +33,6 @@ export default function CTA2({
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-
             {/* Content */}
             <div className="max-w-3xl">
               <div className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5">
@@ -55,7 +53,6 @@ export default function CTA2({
 
             {/* CTA Buttons */}
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-
               {/* Get Quote */}
               <button
                 type="button"
@@ -72,7 +69,9 @@ export default function CTA2({
               {/* Call Now */}
               <a
                 href="tel:+919873735716"
-                onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                onClick={() =>
+                  handleCallClick({ source: "Website", obj: "N/A" })
+                }
                 className="group inline-flex min-w-[175px] items-center justify-center gap-3 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#0d2461]"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0d2461] transition-transform duration-300 group-hover:scale-110">
@@ -81,7 +80,6 @@ export default function CTA2({
 
                 <span>Call Now</span>
               </a>
-
             </div>
           </div>
 
@@ -95,10 +93,7 @@ export default function CTA2({
         </div>
       </section>
 
-      <PopupForm
-        isOpen={open}
-        onClose={() => setOpen(false)}
-      />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
     </>
   );
 }

@@ -79,10 +79,7 @@ export default function AuthorisedPartners2() {
         >
           {partners.map((partner, index) => (
             <SwiperSlide key={partner.name} className="!h-auto">
-              <PartnerCard
-                partner={partner}
-                priority={index < 2}
-              />
+              <PartnerCard partner={partner} priority={index < 2} />
             </SwiperSlide>
           ))}
         </Swiper>

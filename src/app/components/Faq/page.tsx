@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Plus, X, ChevronRight, Sparkles } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
+import React, { useState } from "react";
+import { Plus, X, ChevronRight, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 interface FAQItem {
   id: number;
@@ -14,29 +14,38 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     id: 1,
-    question: "1. What materials are best for toilet cubicles in high-moisture areas?",
-    answer: "High-pressure compact laminate (HPL) is an excellent choice for washrooms because it offers strong moisture resistance, durability, impact resistance, and easy maintenance—making it suitable for demanding commercial environments."
+    question:
+      "1. What materials are best for toilet cubicles in high-moisture areas?",
+    answer:
+      "High-pressure compact laminate (HPL) is an excellent choice for washrooms because it offers strong moisture resistance, durability, impact resistance, and easy maintenance—making it suitable for demanding commercial environments.",
   },
   {
     id: 2,
-    question: "2. Can toilet cubicle sizes, colours, and hardware be customized?",
-    answer: "Yes. Cubicle dimensions, layouts, colours, finishes, hardware, and accessories can be customized to suit the space, design requirements, and project specifications."
+    question:
+      "2. Can toilet cubicle sizes, colours, and hardware be customized?",
+    answer:
+      "Yes. Cubicle dimensions, layouts, colours, finishes, hardware, and accessories can be customized to suit the space, design requirements, and project specifications.",
   },
   {
     id: 3,
-    question: "3. Are compact laminate cubicles durable enough for high-traffic washrooms?",
-    answer: "Yes. Compact laminate cubicles are designed for frequent use and offer excellent resistance to impact, moisture, and everyday wear, making them suitable for offices, malls, restaurants, institutions, and other high-traffic spaces."
+    question:
+      "3. Are compact laminate cubicles durable enough for high-traffic washrooms?",
+    answer:
+      "Yes. Compact laminate cubicles are designed for frequent use and offer excellent resistance to impact, moisture, and everyday wear, making them suitable for offices, malls, restaurants, institutions, and other high-traffic spaces.",
   },
   {
     id: 4,
-    question: "4. Does Megha Systems provide site measurements and technical drawings?",
-    answer: "Yes. Our team can support projects with site measurements, layout planning, technical detailing, and CAD/shop drawings to ensure accurate manufacturing and installation."
+    question:
+      "4. Does Megha Systems provide site measurements and technical drawings?",
+    answer:
+      "Yes. Our team can support projects with site measurements, layout planning, technical detailing, and CAD/shop drawings to ensure accurate manufacturing and installation.",
   },
   {
     id: 5,
     question: "5. Do you provide professional toilet cubicle installation?",
-    answer: "Yes. Megha Systems provides professional on-site installation to ensure accurate alignment, secure fittings, proper spacing, and a clean final finish."
-  }
+    answer:
+      "Yes. Megha Systems provides professional on-site installation to ensure accurate alignment, secure fittings, proper spacing, and a clean final finish.",
+  },
 ];
 
 export default function WashroomCubiclesFAQ() {
@@ -49,7 +58,6 @@ export default function WashroomCubiclesFAQ() {
   return (
     <section className="pt-2 sm:pt-4 lg:pt-6 pb-16 md:pb-20 lg:pb-15 bg-white flex items-center justify-center px-4 sm:px-8 lg:px-16 font-sans text-slate-900 antialiased">
       <div className="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-
         {/* Left Column: Heading & Showcase Card */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
           <div className="space-y-5">
@@ -67,9 +75,9 @@ export default function WashroomCubiclesFAQ() {
           {/* Media Card */}
           <div className="relative rounded-[28px] overflow-hidden shadow-md border border-neutral-200/80 bg-white">
             <Image
-            height={100}
-            width={100}
-            unoptimized
+              height={100}
+              width={100}
+              unoptimized
               src="/assets/faq.webp"
               alt="Changing Room Cubicle Partition"
               className="w-full h-[270px] sm:h-[340px] object-cover"
@@ -90,8 +98,12 @@ export default function WashroomCubiclesFAQ() {
                 <Sparkles className="w-5 h-5 stroke-[2]" />
               </div>
               <div className="leading-tight">
-                <p className="text-sm font-serif font-bold tracking-wide">Grade A Certified</p>
-                <p className="text-[11px] text-blue-100/80 font-normal">Compact Laminate Cubicles</p>
+                <p className="text-sm font-serif font-bold tracking-wide">
+                  Grade A Certified
+                </p>
+                <p className="text-[11px] text-blue-100/80 font-normal">
+                  Compact Laminate Cubicles
+                </p>
               </div>
             </div>
           </div>
@@ -106,7 +118,7 @@ export default function WashroomCubiclesFAQ() {
               <motion.div
                 key={faq.id}
                 layout
-                transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                transition={{ type: "spring", stiffness: 350, damping: 30 }}
               >
                 {isOpen ? (
                   /* Active Accordion Card */
@@ -115,7 +127,7 @@ export default function WashroomCubiclesFAQ() {
                     initial={{ opacity: 0.8, scale: 0.98 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.8, scale: 0.98 }}
-                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
                     className="bg-white rounded-[24px] shadow-lg border border-neutral-200/80 overflow-hidden"
                   >
                     <div className="p-2 pb-0">
@@ -140,9 +152,12 @@ export default function WashroomCubiclesFAQ() {
                     <AnimatePresence initial={false}>
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
+                        animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
+                        transition={{
+                          duration: 0.3,
+                          ease: [0.04, 0.62, 0.23, 0.98],
+                        }}
                         className="overflow-hidden"
                       >
                         <div className="px-6 py-5 text-sm sm:text-base text-neutral-600 leading-relaxed font-normal">
@@ -175,7 +190,6 @@ export default function WashroomCubiclesFAQ() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
-import PopupForm from '@/components/PopupForm';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import PopupForm from "@/components/PopupForm";
+import Link from "next/link";
+import Image from "next/image";
 
 interface Project {
   id: number;
@@ -25,31 +25,31 @@ interface CardMotionTransform {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'Black Maxi',
-    category: 'CLASSIC RANGE',
+    title: "Black Maxi",
+    category: "CLASSIC RANGE",
     image: "/product/Black Maxi.webp",
-    href: '/products/black-maxi',
+    href: "/products/black-maxi",
   },
   {
     id: 2,
-    title: 'Duro',
-    category: 'CLASSIC RANGE',
+    title: "Duro",
+    category: "CLASSIC RANGE",
     image: "/product/Duro-Toilet-Cubicles.webp",
-    href: '/products/duro',
+    href: "/products/duro",
   },
   {
     id: 3,
-    title: 'Kiddiez',
-    category: 'KIDS RANGE',
+    title: "Kiddiez",
+    category: "KIDS RANGE",
     image: "/product/Kiddiez.webp",
-    href: '/products/kiddiez',
+    href: "/products/kiddiez",
   },
   {
     id: 4,
-    title: 'Luron',
-    category: 'CLASSIC RANGE',
+    title: "Luron",
+    category: "CLASSIC RANGE",
     image: "/product/Luron.webp",
-    href: '/products/luron',
+    href: "/products/luron",
   },
 ];
 
@@ -59,96 +59,32 @@ export default function Hero3() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end end'],
+    offset: ["start start", "end end"],
   });
 
   // =========================================================
   // DESKTOP ANIMATION — LEFT UNCHANGED
   // =========================================================
 
-  const card1Left = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['55%', '0%']
-  );
-  const card1Y = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['16vh', '96vh']
-  );
-  const card1Rotate = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [-5, 0]
-  );
-  const card1Scale = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [0.88, 1]
-  );
+  const card1Left = useTransform(scrollYProgress, [0.08, 0.65], ["55%", "0%"]);
+  const card1Y = useTransform(scrollYProgress, [0.08, 0.65], ["16vh", "96vh"]);
+  const card1Rotate = useTransform(scrollYProgress, [0.08, 0.65], [-5, 0]);
+  const card1Scale = useTransform(scrollYProgress, [0.08, 0.65], [0.88, 1]);
 
-  const card2Left = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['60%', '52%']
-  );
-  const card2Y = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['12vh', '96vh']
-  );
-  const card2Rotate = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [7, 0]
-  );
-  const card2Scale = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [0.82, 1]
-  );
+  const card2Left = useTransform(scrollYProgress, [0.08, 0.65], ["60%", "52%"]);
+  const card2Y = useTransform(scrollYProgress, [0.08, 0.65], ["12vh", "96vh"]);
+  const card2Rotate = useTransform(scrollYProgress, [0.08, 0.65], [7, 0]);
+  const card2Scale = useTransform(scrollYProgress, [0.08, 0.65], [0.82, 1]);
 
-  const card3Left = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['52%', '0%']
-  );
-  const card3Y = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['22vh', '146vh']
-  );
-  const card3Rotate = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [-10, 0]
-  );
-  const card3Scale = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [0.78, 1]
-  );
+  const card3Left = useTransform(scrollYProgress, [0.08, 0.65], ["52%", "0%"]);
+  const card3Y = useTransform(scrollYProgress, [0.08, 0.65], ["22vh", "146vh"]);
+  const card3Rotate = useTransform(scrollYProgress, [0.08, 0.65], [-10, 0]);
+  const card3Scale = useTransform(scrollYProgress, [0.08, 0.65], [0.78, 1]);
 
-  const card4Left = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['57%', '52%']
-  );
-  const card4Y = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    ['26vh', '146vh']
-  );
-  const card4Rotate = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [5, 0]
-  );
-  const card4Scale = useTransform(
-    scrollYProgress,
-    [0.08, 0.65],
-    [0.72, 1]
-  );
+  const card4Left = useTransform(scrollYProgress, [0.08, 0.65], ["57%", "52%"]);
+  const card4Y = useTransform(scrollYProgress, [0.08, 0.65], ["26vh", "146vh"]);
+  const card4Rotate = useTransform(scrollYProgress, [0.08, 0.65], [5, 0]);
+  const card4Scale = useTransform(scrollYProgress, [0.08, 0.65], [0.72, 1]);
 
   const cardMotionTransforms: CardMotionTransform[] = [
     {
@@ -284,9 +220,7 @@ export default function Hero3() {
                 "
               >
                 Made for the <br />
-                <span className="text-[#334155]">
-                  spaces that matter.
-                </span>
+                <span className="text-[#334155]">spaces that matter.</span>
               </h1>
 
               <p
@@ -302,10 +236,9 @@ export default function Hero3() {
                   max-lg:mb-7
                 "
               >
-                From high-traffic commercial environments to premium
-                interiors, Megha Systems manufactures toilet cubicle
-                systems where design, durability, and precision come
-                together.
+                From high-traffic commercial environments to premium interiors,
+                Megha Systems manufactures toilet cubicle systems where design,
+                durability, and precision come together.
               </p>
 
               <button
@@ -331,7 +264,6 @@ export default function Hero3() {
                 <span className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">
                   👤
                 </span>
-
                 Book a call with me
               </button>
             </div>
@@ -449,9 +381,9 @@ export default function Hero3() {
                   >
                     {/* Image */}
                     <Image
-                    height={100}
-                    width={100}
-                    unoptimized
+                      height={100}
+                      width={100}
+                      unoptimized
                       src={project.image}
                       alt={`${project.title} Toilet Cubicle`}
                       className="
@@ -604,7 +536,6 @@ export default function Hero3() {
                           →
                         </span>
                       </Link>
-
                     </div>
                   </div>
                 </motion.div>
@@ -796,10 +727,7 @@ export default function Hero3() {
             POPUP
         ===================================================== */}
 
-        <PopupForm
-          isOpen={open}
-          onClose={() => setOpen(false)}
-        />
+        <PopupForm isOpen={open} onClose={() => setOpen(false)} />
       </div>
     </div>
   );

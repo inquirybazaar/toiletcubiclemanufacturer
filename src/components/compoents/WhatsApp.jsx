@@ -1,5 +1,5 @@
-"use client"
-import React from 'react'
+"use client";
+import React from "react";
 import { Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { handleCallClick, handleWhatsappClick } from "@/lib/track";
@@ -12,14 +12,14 @@ export default function WhatsApp() {
 ===================================================== */}
 
       <div className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-3 sm:bottom-6 sm:right-6">
-
         {/* WhatsApp */}
-
 
         {/* Call */}
         <a
           href="tel:+919873735713"
-          onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+          onClick={() =>
+            handleCallClick({ source: "Landing page", obj: "N/A" })
+          }
           aria-label="Call 98737 35713"
           className="
       group
@@ -69,7 +69,9 @@ export default function WhatsApp() {
         </a>
         <a
           href="https://wa.me/919873735713"
-          onClick={() => handleWhatsappClick({ source: "Landing page", obj: "N/A" })}
+          onClick={() =>
+            handleWhatsappClick({ source: "Landing page", obj: "N/A" })
+          }
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
@@ -119,8 +121,7 @@ export default function WhatsApp() {
             WhatsApp Us
           </span>
         </a>
-
       </div>
     </>
-  )
+  );
 }

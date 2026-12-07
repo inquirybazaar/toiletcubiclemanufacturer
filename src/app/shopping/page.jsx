@@ -1,8 +1,6 @@
-import React from 'react'
-import Shopping from './Shopping'
+import React from "react";
+import Shopping from "./Shopping";
 
 export default function page() {
-  return (
-   <Shopping/>
-  )
+  return <Shopping />;
 }

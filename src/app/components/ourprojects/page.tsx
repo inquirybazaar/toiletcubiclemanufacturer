@@ -2,12 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Phone,
-  X,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { handleCallClick } from "@/lib/track";
@@ -27,8 +22,7 @@ const projects: Project[] = [
     title: "Luxury Toilet Cubicles",
     description:
       "Created for premium environments, our luxury cubicles bring together sophisticated finishes, premium materials, and precision detailing to make every washroom feel considered.",
-    image:
-      "/WhatsApp Image 2026-09-14 at 6.17.59 PM.jpeg",
+    image: "/WhatsApp Image 2026-09-14 at 6.17.59 PM.jpeg",
     details:
       "Our luxury toilet cubicles are designed for premium commercial and hospitality environments where aesthetics, durability, and attention to detail matter. We offer refined finishes and practical configurations that create a sophisticated washroom experience.",
     features: [
@@ -71,8 +65,7 @@ const projects: Project[] = [
 ];
 
 export default function OurProjectsSection() {
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const openProject = (project: Project) => {
     setSelectedProject(project);
@@ -89,18 +82,15 @@ export default function OurProjectsSection() {
       <section
         className="w-full overflow-hidden bg-white px-6 py-6 md:py-12 md:px-12 lg:px-16 xl:px-20"
         style={{
-          fontFamily:
-            "var(--font-jakarta), 'Helvetica Neue', sans-serif",
+          fontFamily: "var(--font-jakarta), 'Helvetica Neue', sans-serif",
         }}
       >
         <div className="mx-auto max-w-[1400px]">
           <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2 xl:gap-x-20">
-
             {/* =====================================================
                 LEFT COLUMN
             ===================================================== */}
             <div className="flex flex-col justify-between gap-5">
-
               {/* Heading */}
               <div className="pt-2">
                 <span className="mb-4 block text-[10px] font-bold uppercase tracking-[0.4em] text-neutral-400">
@@ -108,21 +98,16 @@ export default function OurProjectsSection() {
                 </span>
 
                 <h2 className="mb-5 text-[2.6rem] leading-[1.08] tracking-[-0.02em] text-neutral-900 sm:text-5xl">
-                  <span className="font-light text-neutral-500">
-                    Solutions
-                  </span>{" "}
+                  <span className="font-light text-neutral-500">Solutions</span>{" "}
                   <span className="font-extrabold">for</span>
                   <br />
-                  <span className="font-extrabold">
-                    Every Washroom.
-                  </span>
+                  <span className="font-extrabold">Every Washroom.</span>
                 </h2>
 
                 <p className="max-w-xl text-[15px] font-normal leading-[1.75] text-neutral-500">
-                  Explore a complete range of toilet cubicle systems,
-                  from everyday commercial applications to premium
-                  spaces, kids&apos; washrooms, urinal partitions, and
-                  essential hardware.
+                  Explore a complete range of toilet cubicle systems, from
+                  everyday commercial applications to premium spaces, kids&apos;
+                  washrooms, urinal partitions, and essential hardware.
                 </p>
               </div>
 
@@ -146,10 +131,9 @@ export default function OurProjectsSection() {
                   </h3>
 
                   <p className="text-[13px] font-normal leading-[1.75] text-neutral-400">
-                    From concept and customization to manufacturing
-                    and installation, Megha Systems delivers complete
-                    toilet cubicle solutions built around your space,
-                    requirements, and vision.
+                    From concept and customization to manufacturing and
+                    installation, Megha Systems delivers complete toilet cubicle
+                    solutions built around your space, requirements, and vision.
                   </p>
                 </div>
 
@@ -174,7 +158,9 @@ export default function OurProjectsSection() {
 
                       <a
                         href="tel:+919873735713"
-                        onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                        onClick={() =>
+                          handleCallClick({ source: "Website", obj: "N/A" })
+                        }
                         className="text-sm font-bold text-neutral-900 transition-colors hover:text-neutral-600"
                       >
                         +91 9873735713
@@ -182,7 +168,9 @@ export default function OurProjectsSection() {
                       <br className="md:hidden" />
                       <a
                         href="tel:+919873735716"
-                        onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                        onClick={() =>
+                          handleCallClick({ source: "Website", obj: "N/A" })
+                        }
                         className="text-sm font-bold md:ml-2 text-neutral-900 transition-colors hover:text-neutral-600"
                       >
                         +91 9873735716
@@ -197,7 +185,6 @@ export default function OurProjectsSection() {
                 RIGHT COLUMN
             ===================================================== */}
             <div className="mt-10 flex flex-col gap-10 lg:mt-0">
-
               {/* Project 01 Image */}
               <CategoryImage
                 project={projects[1]}
@@ -267,7 +254,6 @@ export default function OurProjectsSection() {
                 shadow-[0_30px_100px_rgba(0,0,0,0.25)]
               "
             >
-
               {/* Close Button */}
               <button
                 type="button"
@@ -297,12 +283,11 @@ export default function OurProjectsSection() {
               </button>
 
               <div className="grid max-h-[90vh] grid-cols-1 overflow-y-auto lg:grid-cols-2">
-
                 {/* Image */}
                 <div className="relative min-h-[280px] overflow-hidden bg-neutral-100 lg:min-h-[600px]">
                   <Image
-                  height={100}
-                  width={100}
+                    height={100}
+                    width={100}
                     src={selectedProject.image}
                     alt={selectedProject.title}
                     unoptimized
@@ -321,7 +306,6 @@ export default function OurProjectsSection() {
 
                 {/* Content */}
                 <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-
                   <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f0ad00]">
                     Megha Systems
                   </span>
@@ -339,10 +323,7 @@ export default function OurProjectsSection() {
                   {/* Features */}
                   <div className="mt-7 space-y-3">
                     {selectedProject.features.map((feature) => (
-                      <div
-                        key={feature}
-                        className="flex items-center gap-3"
-                      >
+                      <div key={feature} className="flex items-center gap-3">
                         <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f5bd24]/15 text-[#0d2461]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         </div>
@@ -356,7 +337,6 @@ export default function OurProjectsSection() {
 
                   {/* CTA */}
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-
                     <a
                       href="tel:+919873735713"
                       onClick={() => {
@@ -385,7 +365,6 @@ export default function OurProjectsSection() {
                       "
                     >
                       Get a Quote
-
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </a>
 
@@ -444,7 +423,6 @@ function CategoryImage({
       className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl bg-neutral-100 text-left"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
-
         <motion.img
           src={project.image}
           alt={project.title}

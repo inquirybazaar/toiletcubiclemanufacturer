@@ -86,7 +86,9 @@ export default function Header() {
 
           <a
             href="tel:+919873735713"
-            onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+            onClick={() =>
+              handleCallClick({ source: "Landing page", obj: "N/A" })
+            }
             className="inline-flex items-center gap-1.5 text-[#f5bd24] hover:text-white transition-colors font-bold"
           >
             <Phone className="w-3.5 h-3.5" />
@@ -224,10 +226,10 @@ export default function Header() {
                 <ArrowRight className="relative z-10 w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Link> */}
             </div>
-<button
-  type="button"
-  onClick={handleGetInTouch}
-  className="
+            <button
+              type="button"
+              onClick={handleGetInTouch}
+              className="
     md:hidden
     flex
     items-center
@@ -245,9 +247,9 @@ export default function Header() {
     hover:bg-[#0d2461]/5
     transition-colors
   "
->
-  Get Free Quote
-</button>
+            >
+              Get Free Quote
+            </button>
 
             {/* =================================================
                 MOBILE TOGGLE
@@ -296,9 +298,10 @@ export default function Header() {
               duration-300
               ease-out
 
-              ${mobileMenuOpen
-                ? "opacity-100 translate-y-0 visible"
-                : "opacity-0 -translate-y-3 invisible pointer-events-none"
+              ${
+                mobileMenuOpen
+                  ? "opacity-100 translate-y-0 visible"
+                  : "opacity-0 -translate-y-3 invisible pointer-events-none"
               }
             `}
           >

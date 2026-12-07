@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
@@ -49,9 +48,7 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -63,10 +60,7 @@ export default function RootLayout({
           content="bXEnBddglPIVddzJa8y7GaOldMccSPBnInJwbCGg-tY"
         />
 
-        <link
-          rel="canonical"
-          href="https://toiletcubiclemanufacturer.com/"
-        />
+        <link rel="canonical" href="https://toiletcubiclemanufacturer.com/" />
 
         {/* Website Schema */}
         <Script
@@ -84,10 +78,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        <Script
-          id="google-tag-manager-init"
-          strategy="beforeInteractive"
-        >
+        <Script id="google-tag-manager-init" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -96,10 +87,7 @@ export default function RootLayout({
         </Script>
 
         {/* Microsoft Clarity */}
-        <Script
-          id="microsoft-clarity"
-          strategy="afterInteractive"
-        >
+        <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){

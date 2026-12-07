@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -66,19 +65,15 @@ const applications = [
 export default function HPLToiletCubicles({ city = "Delhi" }) {
   return (
     <section className="relative overflow-hidden bg-white py-16 sm:py-10 lg:py-15">
-
       {/* Background decoration */}
-      <div className="pointer-events-none absolute -right-40 top-0 h-[450px] w-[450px] 
-      rounded-full bg-[#0d2461]/[0.035] blur-[100px]" />
+      <div
+        className="pointer-events-none absolute -right-40 top-0 h-[450px] w-[450px] 
+      rounded-full bg-[#0d2461]/[0.035] blur-[100px]"
+      />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-
         {/* Main content */}
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-
-        
-
           {/* RIGHT CONTENT */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -95,19 +90,15 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
             </h3>
 
             <p className="mt-5 text-sm leading-8 text-gray-600 sm:text-base">
-              HPL (High Pressure Laminate) toilet cubicles are a
-              practical choice for commercial washrooms that
-              experience frequent usage.
+              HPL (High Pressure Laminate) toilet cubicles are a practical
+              choice for commercial washrooms that experience frequent usage.
             </p>
 
             <p className="mt-3 text-sm leading-8 text-gray-600 sm:text-base">
-              These compact laminate panels offer a combination
-              of durability, moisture resistance and contemporary
-              appearance, making them suitable for demanding
-              commercial environments.
+              These compact laminate panels offer a combination of durability,
+              moisture resistance and contemporary appearance, making them
+              suitable for demanding commercial environments.
             </p>
-
-          
 
             {/* Benefits grid */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 py-3">
@@ -144,7 +135,7 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
             </div>
           </motion.div>
 
-            {/* LEFT IMAGE */}
+          {/* LEFT IMAGE */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -153,7 +144,6 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
             className="relative"
           >
             <div className="relative min-h-[390px] overflow-hidden rounded-2xl bg-[#0d2461] sm:min-h-[520px]">
-
               <Image
                 src="/pd doors images.jpg"
                 alt={`HPL Commercial Toilet Cubicles in ${city}`}
@@ -188,8 +178,8 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
                 </h3>
 
                 <p className="mt-3 max-w-md text-sm leading-7 text-white/75">
-                  Functional, contemporary and practical cubicle
-                  solutions for everyday commercial requirements.
+                  Functional, contemporary and practical cubicle solutions for
+                  everyday commercial requirements.
                 </p>
               </div>
             </div>
@@ -208,7 +198,6 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
           className="mt-16 overflow-hidden rounded-2xl bg-[#0d2461] sm:mt-20"
         >
           <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:p-12">
-
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5bd24]">
                 Where They Fit Best
@@ -219,10 +208,9 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
               </h3>
 
               <p className="mt-4 text-sm leading-7 text-white/70">
-                HPL toilet cubicles are suitable for a wide range
-                of commercial and institutional spaces where
-                durability, convenient maintenance and functional
-                design matter.
+                HPL toilet cubicles are suitable for a wide range of commercial
+                and institutional spaces where durability, convenient
+                maintenance and functional design matter.
               </p>
             </div>
 
@@ -242,10 +230,8 @@ export default function HPLToiletCubicles({ city = "Delhi" }) {
                 </div>
               ))}
             </div>
-
           </div>
         </motion.div>
-
       </div>
     </section>
   );

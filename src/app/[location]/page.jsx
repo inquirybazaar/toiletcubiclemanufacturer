@@ -126,39 +126,30 @@ function getPageData(location) {
   let citySlug = "";
   let type = "";
 
-if (slug.startsWith("toilet-cubicle-in-")) {
-  citySlug = slug.replace("toilet-cubicle-in-", "");
-  type = "toilet";
-} else if (slug.startsWith("restroom-cubicle-in-")) {
-  citySlug = slug.replace("restroom-cubicle-in-", "");
-  type = "restroom";
-} else if (
-  slug.startsWith("commercial-toilet-cubicle-manufacturer-in-")
-) {
-  citySlug = slug.replace(
-    "commercial-toilet-cubicle-manufacturer-in-",
-    ""
-  );
-  type = "commercial";
-} else if (slug.startsWith("toilet-cubicle-partition-in-")) {
-  citySlug = slug.replace("toilet-cubicle-partition-in-", "");
-  type = "partition";
-} else {
-  return null;
-}
+  if (slug.startsWith("toilet-cubicle-in-")) {
+    citySlug = slug.replace("toilet-cubicle-in-", "");
+    type = "toilet";
+  } else if (slug.startsWith("restroom-cubicle-in-")) {
+    citySlug = slug.replace("restroom-cubicle-in-", "");
+    type = "restroom";
+  } else if (slug.startsWith("commercial-toilet-cubicle-manufacturer-in-")) {
+    citySlug = slug.replace("commercial-toilet-cubicle-manufacturer-in-", "");
+    type = "commercial";
+  } else if (slug.startsWith("toilet-cubicle-partition-in-")) {
+    citySlug = slug.replace("toilet-cubicle-partition-in-", "");
+    type = "partition";
+  } else {
+    return null;
+  }
 
   const city = citySlug
     .split("-")
     .filter(Boolean)
-    .map(
-      (word) =>
-        word.charAt(0).toUpperCase() + word.slice(1)
-    )
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
   const actualCity = cities.find(
-    (allowedCity) =>
-      allowedCity.toLowerCase() === city.toLowerCase()
+    (allowedCity) => allowedCity.toLowerCase() === city.toLowerCase(),
   );
 
   if (!actualCity) {
@@ -182,8 +173,7 @@ export async function generateMetadata({ params }) {
   if (!pageData) {
     return {
       title: "Page Not Found | Megha Systems",
-      description:
-        "The requested page could not be found on Megha Systems.",
+      description: "The requested page could not be found on Megha Systems.",
     };
   }
 
@@ -246,8 +236,8 @@ export default async function Page({ params }) {
   }
 
   if (type === "partition") {
-  return <ToiletCubiclePartition city={city} />;
-}
+    return <ToiletCubiclePartition city={city} />;
+  }
 
   return <RestRoom city={city} />;
 }

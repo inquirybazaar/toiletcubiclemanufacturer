@@ -17,16 +17,13 @@ const advantages = [
 export default function HPLToiletCubicles({ city }) {
   return (
     <section className="relative overflow-hidden bg-[#f5f7f9] py-6 md:py-13">
-
       {/* Background Details */}
       <div className="pointer-events-none absolute -left-32 top-20 h-[350px] w-[350px] rounded-full bg-[#0d2461]/5 blur-[100px]" />
 
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[400px] w-[400px] rounded-full bg-[#f5bd24]/10 blur-[110px]" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-
           {/* LEFT — HPL VISUAL */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -35,10 +32,8 @@ export default function HPLToiletCubicles({ city }) {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-
             {/* Main Image */}
             <div className="relative h-[430px] overflow-hidden rounded-[32px] bg-[#0d2461] sm:h-[520px]">
-
               <Image
                 src="/pd doors images.jpg"
                 alt={`HPL Toilet Cubicles in ${city}`}
@@ -56,16 +51,12 @@ export default function HPLToiletCubicles({ city }) {
                   Material
                 </p>
 
-                <p className="mt-1 text-2xl font-black text-[#0d2461]">
-                  HPL
-                </p>
+                <p className="mt-1 text-2xl font-black text-[#0d2461]">HPL</p>
               </div>
 
               {/* Bottom Content */}
               <div className="absolute bottom-6 left-6 right-6">
-
                 <div className="flex items-end justify-between gap-4">
-
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#f5bd24]">
                       Built for everyday use
@@ -79,9 +70,7 @@ export default function HPLToiletCubicles({ city }) {
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f5bd24] text-[#0d2461]">
                     <ArrowUpRight className="h-5 w-5" />
                   </div>
-
                 </div>
-
               </div>
             </div>
 
@@ -103,7 +92,6 @@ export default function HPLToiletCubicles({ city }) {
               </div>
 
             </div> */}
-
           </motion.div>
 
           {/* RIGHT — CONTENT */}
@@ -116,7 +104,6 @@ export default function HPLToiletCubicles({ city }) {
               delay: 0.1,
             }}
           >
-
             {/* Label */}
             <span className="inline-flex rounded-full border border-[#0d2461]/10 bg-[#0d2461]/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#0d2461]">
               HPL Solutions
@@ -135,14 +122,13 @@ export default function HPLToiletCubicles({ city }) {
                 HPL Toilet Cubicles
               </strong>{" "}
               are ideal options for use in modern washrooms in commercial and
-              institutional spaces. The material used in making the cubicles
-              has properties of being durable and easy to maintain on a
-              day-to-day basis.
+              institutional spaces. The material used in making the cubicles has
+              properties of being durable and easy to maintain on a day-to-day
+              basis.
             </p>
 
             {/* Advantages */}
             <div className="mt-8">
-
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-5 w-5 text-[#0d2461]" />
 
@@ -152,7 +138,6 @@ export default function HPLToiletCubicles({ city }) {
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-
                 {advantages.map((item, index) => (
                   <motion.div
                     key={item}
@@ -174,22 +159,17 @@ export default function HPLToiletCubicles({ city }) {
                     </span>
                   </motion.div>
                 ))}
-
               </div>
             </div>
 
             {/* Applications */}
             <div className="mt-8 rounded-2xl bg-[#0d2461] p-3 sm:p-4">
-
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5bd24]">
                 Ideal Applications
               </p>
 
               <p className="mt-3 text-sm  text-white/75 sm:text-base">
-                The{" "}
-                <strong className="text-white">
-                  HPL toilet cubicles
-                </strong>{" "}
+                The <strong className="text-white">HPL toilet cubicles</strong>{" "}
                 are ideal{" "}
                 <strong className="text-white">
                   for offices, schools, hospitals, hotels, shopping complexes,
@@ -197,11 +177,8 @@ export default function HPLToiletCubicles({ city }) {
                 </strong>
                 .
               </p>
-
             </div>
-
           </motion.div>
-
         </div>
       </div>
     </section>

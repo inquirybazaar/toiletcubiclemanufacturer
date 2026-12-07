@@ -22,7 +22,6 @@ export default function BuyNowBanner({
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            
             {/* Left Side */}
             <div className="flex flex-col items-start space-y-4 sm:space-y-5 lg:col-span-7">
               <h2 className="max-w-2xl bg-gradient-to-r from-[#0d2461] to-[#1e4a9e] bg-clip-text text-3xl font-extrabold leading-[1.12] tracking-tight text-transparent drop-shadow-sm sm:text-4xl lg:text-[46px]">
@@ -60,10 +59,7 @@ export default function BuyNowBanner({
       </section>
 
       {/* Popup */}
-      <PopupForm
-        isOpen={open}
-        onClose={() => setOpen(false)}
-      />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
     </>
   );
 }

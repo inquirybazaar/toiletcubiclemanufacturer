@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,15 +14,12 @@ import {
   MapPin,
   Factory,
   Ruler,
-  ClipboardCheck, 
-
+  ClipboardCheck,
   MoveUpRight,
   Sparkles,
   MessageCircle,
   ArrowRight,
 } from "lucide-react";
-
-
 
 import Faqc from "@/components/CommercialToilet/FAQC";
 import Afforable from "@/components/RestroomCity/Afforable";
@@ -31,7 +28,6 @@ import ContactSection from "../components/contactUs/page";
 import ClientMarquee from "../components/ClientMarquee/page";
 import HeroC from "../../components/CommercialToilet/HeroC";
 import WhyChooseToiletCubiclesC from "../../components/CommercialToilet/WhyChooseToiletCubicles";
-
 
 import HPLToiletCubiclesC from "../../components/CommercialToilet/HPLToiletCubiclesC";
 import PopupForm from "@/components/PopupForm";
@@ -69,8 +65,6 @@ const products = [
   },
 ];
 
-
-
 const customization = [
   "Available restroom dimensions",
   "Number of required cubicles",
@@ -81,7 +75,7 @@ const customization = [
   "Site-specific installation requirements",
 ];
 
- const industries = [
+const industries = [
   {
     title: "Corporate Offices & IT Parks",
     description:
@@ -132,30 +126,33 @@ const locations = [
   "Bawana Industrial Area",
 ];
 
-
-
 const SectionLabel = ({ children, light = false }) => (
-  <div className={`mb-5 flex !items-center gap-3 text-[11px] !text-center font-bold uppercase tracking-[3px] ${
-    light ? "text-[#F5BD24]" : "text-[#142F6C]"
-  }`}>
-    <span className={`h-[2px] w-8 ${light ? "bg-[#F5BD24]" : "bg-[#142F6C]"}`} />
+  <div
+    className={`mb-5 flex !items-center gap-3 text-[11px] !text-center font-bold uppercase tracking-[3px] ${
+      light ? "text-[#F5BD24]" : "text-[#142F6C]"
+    }`}
+  >
+    <span
+      className={`h-[2px] w-8 ${light ? "bg-[#F5BD24]" : "bg-[#142F6C]"}`}
+    />
     {children}
   </div>
 );
 
 const SectionHeading = ({ children, light = false, className = "" }) => (
-  <h2 className={`text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-[46px] ${
-    light ? "text-white" : "text-[#142b3a]"
-  } ${className}`}>
+  <h2
+    className={`text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl lg:text-[46px] ${
+      light ? "text-white" : "text-[#142b3a]"
+    } ${className}`}
+  >
     {children}
   </h2>
 );
 
 export default function RestRoom({ city = "Delhi" }) {
-    const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   return (
     <main className="w-full overflow-hidden bg-[#fafbf9] text-[#142b3a]">
-
       {/* HERO */}
       <HeroC city={city} />
 
@@ -166,7 +163,6 @@ export default function RestRoom({ city = "Delhi" }) {
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
-
             <div>
               <SectionLabel>Commercial Restroom Solutions</SectionLabel>
 
@@ -179,18 +175,17 @@ export default function RestRoom({ city = "Delhi" }) {
               </h2>
 
               <p className="mt-8 max-w-[620px] text-base leading-8 text-[#68747b]">
-                Megha Systems offers commercial toilet cubicle solutions
-                for offices, shopping complexes, hotels, hospitals,
-                educational institutions and industrial facilities.
-                We focus on durable materials, functional layouts and
-                professional finishing for modern commercial washrooms.
+                Megha Systems offers commercial toilet cubicle solutions for
+                offices, shopping complexes, hotels, hospitals, educational
+                institutions and industrial facilities. We focus on durable
+                materials, functional layouts and professional finishing for
+                modern commercial washrooms.
               </p>
 
               <p className="mt-4 max-w-[620px] text-base leading-8 text-[#68747b]">
-                From individual restroom enclosures to large-scale
-                commercial projects, our solutions can be planned
-                according to your space, usage requirements and
-                architectural specifications.
+                From individual restroom enclosures to large-scale commercial
+                projects, our solutions can be planned according to your space,
+                usage requirements and architectural specifications.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
@@ -200,13 +195,15 @@ export default function RestRoom({ city = "Delhi" }) {
                   text-sm font-bold text-white  transition-all duration-300 hover:bg-[#142b3a]"
                 >
                   Explore Solutions
-                  <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <ArrowUpRight
+                    size={18}
+                    className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
                 </a>
 
                 <button
                   onClick={() => setIsQuoteOpen(true)}
                   className="inline-flex items-center gap-3 rounded-full border border-[#cbd6d9] px-7 py-4 text-sm font-bold text-[#142b3a] transition hover:border-[#142F6C] hover:bg-white hover:text-[#142F6C]"
-                
                 >
                   Get a Quotation
                   <ArrowUpRight size={17} />
@@ -227,7 +224,9 @@ export default function RestRoom({ city = "Delhi" }) {
                 </div>
                 <p className="text-xs font-semibold leading-6 text-[#68747b]">
                   Commercial Spaces <br />
-                  <span className="text-[#142b3a]">Functional Restroom Solutions</span>
+                  <span className="text-[#142b3a]">
+                    Functional Restroom Solutions
+                  </span>
                 </p>
               </div>
             </div>
@@ -257,8 +256,8 @@ export default function RestRoom({ city = "Delhi" }) {
                   Designed for Modern Restrooms
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-gray-300">
-                  Functional partition systems for commercial and
-                  institutional environments.
+                  Functional partition systems for commercial and institutional
+                  environments.
                 </p>
               </div>
 
@@ -266,17 +265,13 @@ export default function RestRoom({ city = "Delhi" }) {
                 <ArrowUpRight size={30} />
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-     
-
       {/* PRODUCTS */}
       <section id="commercial-solutions" className="bg-white py-12 sm:py-15">
         <div className="mx-auto max-w-[1320px] px-6 lg:px-10">
-
           <div className="mb-14 grid gap-6 lg:grid-cols-[1fr_0.6fr] lg:items-end">
             <div>
               <SectionLabel>Our Product Range</SectionLabel>
@@ -286,13 +281,13 @@ export default function RestRoom({ city = "Delhi" }) {
             </div>
 
             <p className="max-w-[430px] text-sm leading-8 text-[#68747b] lg:justify-self-end">
-              Explore our range of restroom partition products designed
-              for different commercial spaces, layouts and usage needs.
+              Explore our range of restroom partition products designed for
+              different commercial spaces, layouts and usage needs.
             </p>
           </div>
 
-<div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-              {products.map((product) => (
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {products.map((product) => (
               <Link
                 href={product.href}
                 key={product.number}
@@ -333,7 +328,10 @@ export default function RestRoom({ city = "Delhi" }) {
                       Explore Product
                     </p>
                   </div>
-                  <MoveUpRight className="shrink-0 text-[#142F6C] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" size={21} />
+                  <MoveUpRight
+                    className="shrink-0 text-[#142F6C] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
+                    size={21}
+                  />
                 </div>
               </Link>
             ))}
@@ -341,62 +339,54 @@ export default function RestRoom({ city = "Delhi" }) {
         </div>
       </section>
 
-       {/* <ProjectSectionC city={city} /> */}
+      {/* <ProjectSectionC city={city} /> */}
 
-        <Afforable city={city} />
+      <Afforable city={city} />
 
-         <AuthorisedPartners />
+      <AuthorisedPartners />
 
       {/* HPL SECTION */}
-     {/* <HPLToiletCubiclesC city={city} /> */}
+      {/* <HPLToiletCubiclesC city={city} /> */}
 
-       
-                    {/* BOTTOM CTA */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 25 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="mt-14 rounded-2xl bg-[#10243f] p-7 sm:p-10 lg:p-12 w-7x1"
-                    >
-                        <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+      {/* BOTTOM CTA */}
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mt-14 rounded-2xl bg-[#10243f] p-7 sm:p-10 lg:p-12 w-7x1"
+      >
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl border-l-4 border-[#f5bd24] pl-5">
+            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5bd24]">
+              Megha Systems
+            </span>
 
-                            <div className="max-w-2xl border-l-4 border-[#f5bd24] pl-5">
-                                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5bd24]">
-                                    Megha Systems
-                                </span>
+            <h3 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
+              Let's Build Your Next Washroom.
+            </h3>
 
-                                <h3 className="mt-3 text-2xl font-black leading-tight text-white sm:text-3xl">
-                                    Let's Build Your Next Washroom.
-                                </h3>
+            <p className="mt-4 text-sm leading-7 text-white/65">
+              From premium toilet cubicles to customized urinal partitions and
+              kids washroom solutions, we help you create functional and modern
+              restroom spaces.
+            </p>
+          </div>
 
-                                <p className="mt-4 text-sm leading-7 text-white/65">
-                                    From premium toilet cubicles to customized
-                                    urinal partitions and kids washroom solutions,
-                                    we help you create functional and modern
-                                    restroom spaces.
-                                </p>
-                            </div>
+          <button
+            type="button"
+            onClick={() => setIsQuoteOpen(true)}
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f5bd24] px-7 py-4 text-xs font-black uppercase tracking-wider text-[#10243f] transition-all duration-300 hover:bg-white"
+          >
+            Discuss Your Project
+            <ArrowRight size={17} />
+          </button>
+        </div>
+      </motion.div>
 
-                            <button
-                                type="button"
-                                onClick={() => setIsQuoteOpen(true)}
-                                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f5bd24] px-7 py-4 text-xs font-black uppercase tracking-wider text-[#10243f] transition-all duration-300 hover:bg-white"
-                            >
-                                Discuss Your Project
-                                <ArrowRight size={17} />
-                            </button>
+      <WorkingSector city={city} />
 
-                        </div>
-                    </motion.div>
-
-
-    
-
- <WorkingSector city={city} />
-      
-    
-     {/* // Customized Solutions */}
+      {/* // Customized Solutions */}
       {/* <section className="relative overflow-hidden bg-white py-15 sm:py-17">
         <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#eaf5f0]" />
 
@@ -470,9 +460,7 @@ export default function RestRoom({ city = "Delhi" }) {
       </section>  */}
 
       {/* WHY CHOOSE */}
-     <WhyChooseToiletCubiclesC city={city} />
-
-     
+      <WhyChooseToiletCubiclesC city={city} />
 
       <ClientMarquee />
 
@@ -481,9 +469,7 @@ export default function RestRoom({ city = "Delhi" }) {
         <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full border border-white/[0.06]" />
 
         <div className="relative mx-auto max-w-[1320px] px-6 lg:px-10">
-
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-
             <div>
               <SectionLabel light>Our Project Reach</SectionLabel>
 
@@ -492,16 +478,14 @@ export default function RestRoom({ city = "Delhi" }) {
               </SectionHeading>
 
               <p className="mt-7 text-base leading-8 text-gray-300">
-                Megha Systems provides commercial restroom cubicle
-                solutions for projects across {city} and surrounding
-                commercial areas.
+                Megha Systems provides commercial restroom cubicle solutions for
+                projects across {city} and surrounding commercial areas.
               </p>
 
               <p className="mt-4 text-base leading-8 text-gray-300">
-                Whether your project involves a corporate office,
-                retail complex, institutional building or industrial
-                facility, we can help plan a suitable commercial
-                toilet cubicle solution.
+                Whether your project involves a corporate office, retail
+                complex, institutional building or industrial facility, we can
+                help plan a suitable commercial toilet cubicle solution.
               </p>
 
               <div className="mt-9 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
@@ -517,13 +501,13 @@ export default function RestRoom({ city = "Delhi" }) {
             <div className="rounded-[26px] border border-white/10 bg-white/[0.055] p-7 sm:p-10">
               <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase 
-                  tracking-[3px] text-[#F5BD24]">
+                  <span
+                    className="text-[10px] font-bold uppercase 
+                  tracking-[3px] text-[#F5BD24]"
+                  >
                     Location Coverage
                   </span>
-                  <h3 className="mt-3 text-2xl font-bold">
-                    Areas We Serve
-                  </h3>
+                  <h3 className="mt-3 text-2xl font-bold">Areas We Serve</h3>
                 </div>
 
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#142F6C]">
@@ -543,7 +527,6 @@ export default function RestRoom({ city = "Delhi" }) {
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -556,52 +539,44 @@ export default function RestRoom({ city = "Delhi" }) {
         <ContactSection />
       </div>
 
-       {/* Our Supply Network  */}
+      {/* Our Supply Network  */}
 
-     <section className="w-full bg-[#f5f7fa] py-6 md:py-13">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-    
-            {/* Heading */}
-            <div className="mx-auto mb-6 max-w-3xl text-center">
-              <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[#1f306d]">
-                Our Supply Network
-              </span>
-    
-              <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
+      <section className="w-full bg-[#f5f7fa] py-6 md:py-13">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          {/* Heading */}
+          <div className="mx-auto mb-6 max-w-3xl text-center">
+            <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.2em] text-[#1f306d]">
+              Our Supply Network
+            </span>
+
+            <h2 className="text-3xl font-bold leading-tight text-[#1f1f1f] sm:text-4xl ">
               Commercial Toilet Cubicle Manufacturer Supply Network
-              </h2>
-    
-    
-            </div>
-    
-            {/* Cities */}
-            <div className="w-full">
-              <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
-                {CommercialCities.map((city, index) => (
-                  <div key={`${city.href}-${index}`}>
-                    <Link
-                      href={city.href}
-                      className="transition-colors duration-200 hover:text-[#1f306d]"
-                    >
-                      {city.label}
-                    </Link>
-    
-                    {index !== CommercialCities.length - 1 && (
-                      <span className="mx-2 text-gray-400">|</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-    
+            </h2>
           </div>
-        </section>
 
-       <PopupForm
-              isOpen={isQuoteOpen}
-              onClose={() => setIsQuoteOpen(false)}
-            />
+          {/* Cities */}
+          <div className="w-full">
+            <div className="flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium text-gray-600">
+              {CommercialCities.map((city, index) => (
+                <div key={`${city.href}-${index}`}>
+                  <Link
+                    href={city.href}
+                    className="transition-colors duration-200 hover:text-[#1f306d]"
+                  >
+                    {city.label}
+                  </Link>
 
+                  {index !== CommercialCities.length - 1 && (
+                    <span className="mx-2 text-gray-400">|</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PopupForm isOpen={isQuoteOpen} onClose={() => setIsQuoteOpen(false)} />
     </main>
   );
 }

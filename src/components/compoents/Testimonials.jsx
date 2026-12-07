@@ -14,31 +14,36 @@ const testimonials = [
     text: "We were looking for a reliable toilet cubicle manufacturer who could understand our requirements and deliver quality work. Megha Systems handled the project smoothly from start to finish.",
     name: "Rahul Sharma",
     role: "Project Manager",
-    image: "https://ui-avatars.com/api/?name=Rahul+Sharma&background=0d2461&color=fff&size=100",
+    image:
+      "https://ui-avatars.com/api/?name=Rahul+Sharma&background=0d2461&color=fff&size=100",
   },
   {
     text: "The cubicles are well-finished, sturdy, and easy to maintain. The team was professional throughout the process and made sure everything was installed properly.",
     name: "Priya Mehta",
     role: "Facility Manager",
-    image: "https://ui-avatars.com/api/?name=Priya+Mehta&background=0d2461&color=fff&size=100",
+    image:
+      "https://ui-avatars.com/api/?name=Priya+Mehta&background=0d2461&color=fff&size=100",
   },
   {
     text: "What impressed us most was the quality of the materials and attention to detail. The finished washroom looks modern, clean, and built to handle regular use.",
     name: "Amit Verma",
     role: "Architect",
-    image: "https://ui-avatars.com/api/?name=Amit+Verma&background=0d2461&color=fff&size=100",
+    image:
+      "https://ui-avatars.com/api/?name=Amit+Verma&background=0d2461&color=fff&size=100",
   },
   {
     text: "Megha Systems offered exactly the kind of customized toilet cubicle solution our project required. Their team was responsive, technically sound, and easy to work with.",
     name: "Rohit Kapoor",
     role: "Project Consultant",
-    image: "https://ui-avatars.com/api/?name=Rohit+Kapoor&background=0d2461&color=fff&size=100",
+    image:
+      "https://ui-avatars.com/api/?name=Rohit+Kapoor&background=0d2461&color=fff&size=100",
   },
   {
     text: "From choosing the right material to the final installation, the entire process was well managed. We received a practical washroom solution without compromising on the overall design.",
     name: "Neha Gupta",
     role: "Commercial Client",
-    image: "https://ui-avatars.com/api/?name=Neha+Gupta&background=0d2461&color=fff&size=100",
+    image:
+      "https://ui-avatars.com/api/?name=Neha+Gupta&background=0d2461&color=fff&size=100",
   },
 ];
 
@@ -195,7 +200,6 @@ export default function Testimonials() {
             </Swiper>
 
             {/* ================= SLIDER CONTROLS ================= */}
-
           </div>
         </div>
       </div>

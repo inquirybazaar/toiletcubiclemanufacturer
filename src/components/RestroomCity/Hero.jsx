@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 export default function Hero({ city }) {
   return (
     <section className="relative min-h-[520px] overflow-hidden bg-[#0d2461]">
-
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -27,14 +26,12 @@ export default function Hero({ city }) {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[1536px] items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-12 xl:px-16">
-
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="flex max-w-6xl flex-col items-center"
         >
-
           {/* Label */}
           <div className="mb-5">
             <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
@@ -45,16 +42,11 @@ export default function Hero({ city }) {
           {/* Heading */}
           <h1 className="text-3xl flex font-extrabold flex-wrap justify-center text-nowrap  leading-[0.9]  text-white sm:text-6xl">
             Restroom Cubicle
-            
-            <span className="text-[#f5bd24] ml-4">
-               in {city}
-            </span>
+            <span className="text-[#f5bd24] ml-4">in {city}</span>
           </h1>
-
 
           {/* Hero Stats */}
           <div className="mt-8 flex flex-wrap justify-center gap-8 border-t border-white/15 pt-5">
-
             {/* Experience */}
             <div className="min-w-[120px]">
               <div className="text-3xl font-extrabold text-white">
@@ -87,14 +79,12 @@ export default function Hero({ city }) {
                 Service Coverage
               </div>
             </div>
-
           </div>
         </motion.div>
       </div>
 
       {/* Bottom Shape */}
       <div className="absolute bottom-0 left-0 right-0 h-8 bg-white [clip-path:polygon(0_100%,100%_100%,100%_0,70%_65%,35%_20%,0_70%)]" />
-
     </section>
   );
 }

@@ -1,6 +1,6 @@
-import React from 'react';
-import ProjectDetail from './Product';
-import { allProducts } from '@/data';
+import React from "react";
+import ProjectDetail from "./Product";
+import { allProducts } from "@/data";
 
 export async function generateMetadata({ params }) {
   const { productName } = await params;
@@ -11,8 +11,8 @@ export async function generateMetadata({ params }) {
 
   if (!project) {
     return {
-      title: 'Product Not Found',
-      description: 'The requested product could not be found.',
+      title: "Product Not Found",
+      description: "The requested product could not be found.",
     };
   }
 
@@ -31,11 +31,11 @@ export async function generateMetadata({ params }) {
         `Explore ${project.name} from our premium restroom partition collection.`,
       images: project.image
         ? [
-          {
-            url: project.image,
-            alt: project.name,
-          },
-        ]
+            {
+              url: project.image,
+              alt: project.name,
+            },
+          ]
         : [],
     },
   };

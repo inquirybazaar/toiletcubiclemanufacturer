@@ -1,9 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import Lenis from 'lenis';
+import { useEffect } from "react";
+import Lenis from "lenis";
 
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+export default function SmoothScroll({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   useEffect(() => {
     window.scrollTo(0, 0);
 
@@ -31,14 +35,14 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
 
     const handleResize = () => lenis.resize();
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('load', handleResize);
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("load", handleResize);
 
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('load', handleResize);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("load", handleResize);
       lenis.destroy();
     };
   }, []);

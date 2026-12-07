@@ -1,12 +1,6 @@
 "use client";
 
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  memo,
-} from "react";
+import React, { useState, useEffect, useRef, useCallback, memo } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Pagination } from "swiper/modules";
@@ -17,11 +11,8 @@ import "swiper/css/pagination";
 
 import PopupForm from "./PopupForm";
 
-
-
 const NAVY = "#0B2A66";
 const GOLD = "#D9A83A";
-
 
 const HERO_SLIDES = [
   {
@@ -32,11 +23,32 @@ const HERO_SLIDES = [
       "Designed with precision. With 500+ toilet cubicles installed at the Foxconn facility for Apple, our solutions bring together scale, precision, and dependable performance.",
     alt: "Apple BKC Architectural Showcase",
     tiles: [
-      { label: "Classic Range", sub: "8 Products", icon: "door", src: "https://toiletcubiclemanufacturer.com/product/Black%20Maxi.webp" },
-      { label: "Black Maxi", icon: "factory", src: "https://toiletcubiclemanufacturer.com/product/Maxi%20Pro.webp" },
-      { label: "Maxi PRO", icon: "layers", src: "https://toiletcubiclemanufacturer.com/product/Duro-Toilet-Cubicles.webp" },
-      { label: "Duro", icon: "shield", src: "https://toiletcubiclemanufacturer.com/product/duro%20pro%20toilet%20cubicles.webp" },
-      { label: "NEO", icon: "clock", src: "https://toiletcubiclemanufacturer.com/product/Neo.webp" },
+      {
+        label: "Classic Range",
+        sub: "8 Products",
+        icon: "door",
+        src: "https://toiletcubiclemanufacturer.com/product/Black%20Maxi.webp",
+      },
+      {
+        label: "Black Maxi",
+        icon: "factory",
+        src: "https://toiletcubiclemanufacturer.com/product/Maxi%20Pro.webp",
+      },
+      {
+        label: "Maxi PRO",
+        icon: "layers",
+        src: "https://toiletcubiclemanufacturer.com/product/Duro-Toilet-Cubicles.webp",
+      },
+      {
+        label: "Duro",
+        icon: "shield",
+        src: "https://toiletcubiclemanufacturer.com/product/duro%20pro%20toilet%20cubicles.webp",
+      },
+      {
+        label: "NEO",
+        icon: "clock",
+        src: "https://toiletcubiclemanufacturer.com/product/Neo.webp",
+      },
     ],
   },
   {
@@ -47,11 +59,32 @@ const HERO_SLIDES = [
       "Built around performance. Delivered for Maruti Suzuki. With 4,000+ toilet cubicles installed at the Kadkhoda plant, our solutions are made for scale, precision, and demanding environments.",
     alt: "Maruti Suzuki",
     tiles: [
-      { label: "Luxe Range", sub: "3 Products", icon: "door", src: "https://toiletcubiclemanufacturer.com/product/Cielo.webp" },
-      { label: "Cielo", icon: "factory", src: "https://toiletcubiclemanufacturer.com/product/Premia.webp" },
-      { label: "Premia", icon: "layers", src: "https://toiletcubiclemanufacturer.com/product/Rove.webp" },
-      { label: "Rove", icon: "shield", src: "https://toiletcubiclemanufacturer.com/product/Maxi.webp" },
-      { label: "Luron", icon: "clock", src: "https://toiletcubiclemanufacturer.com/product/Luron.webp" },
+      {
+        label: "Luxe Range",
+        sub: "3 Products",
+        icon: "door",
+        src: "https://toiletcubiclemanufacturer.com/product/Cielo.webp",
+      },
+      {
+        label: "Cielo",
+        icon: "factory",
+        src: "https://toiletcubiclemanufacturer.com/product/Premia.webp",
+      },
+      {
+        label: "Premia",
+        icon: "layers",
+        src: "https://toiletcubiclemanufacturer.com/product/Rove.webp",
+      },
+      {
+        label: "Rove",
+        icon: "shield",
+        src: "https://toiletcubiclemanufacturer.com/product/Maxi.webp",
+      },
+      {
+        label: "Luron",
+        icon: "clock",
+        src: "https://toiletcubiclemanufacturer.com/product/Luron.webp",
+      },
     ],
   },
   {
@@ -62,11 +95,32 @@ const HERO_SLIDES = [
       "Designed for demanding footfall. Delivered across 50+ MCD & McDonald's outlets, our toilet cubicles combine durability, hygiene, and consistent performance across every location.",
     alt: "McDonald's",
     tiles: [
-      { label: "Kids Range", sub: "3 Products", icon: "door", src: "https://toiletcubiclemanufacturer.com/product/Kiddiez.webp" },
-      { label: "Kiddiez", icon: "factory", src: "https://toiletcubiclemanufacturer.com/product/Kiddiez%20Pro.webp" },
-      { label: "Kiddiez Pro", icon: "layers", src: "https://toiletcubiclemanufacturer.com/product/kids2.webp" },
-      { label: "Nylon Kiddiez", icon: "shield", src: "https://toiletcubiclemanufacturer.com/product/Cubi%20Doorz.webp" },
-      { label: "Cubic Doorz", icon: "clock", src: "https://toiletcubiclemanufacturer.com/product/Duro-Toilet-Cubicles.webp" },
+      {
+        label: "Kids Range",
+        sub: "3 Products",
+        icon: "door",
+        src: "https://toiletcubiclemanufacturer.com/product/Kiddiez.webp",
+      },
+      {
+        label: "Kiddiez",
+        icon: "factory",
+        src: "https://toiletcubiclemanufacturer.com/product/Kiddiez%20Pro.webp",
+      },
+      {
+        label: "Kiddiez Pro",
+        icon: "layers",
+        src: "https://toiletcubiclemanufacturer.com/product/kids2.webp",
+      },
+      {
+        label: "Nylon Kiddiez",
+        icon: "shield",
+        src: "https://toiletcubiclemanufacturer.com/product/Cubi%20Doorz.webp",
+      },
+      {
+        label: "Cubic Doorz",
+        icon: "clock",
+        src: "https://toiletcubiclemanufacturer.com/product/Duro-Toilet-Cubicles.webp",
+      },
     ],
   },
   {
@@ -77,11 +131,32 @@ const HERO_SLIDES = [
       "Made for high-traffic environments. Our toilet cubicle solutions across KFC outlets are built for everyday performance, easy maintenance, and lasting durability.",
     alt: "KFC",
     tiles: [
-      { label: "Urinal Partitions", sub: "Modesty Panels", icon: "door", src: "https://toiletcubiclemanufacturer.com/product/Commercial%20Urinal%20Partitions.webp" },
-      { label: "Maxi", icon: "factory", src: "https://toiletcubiclemanufacturer.com/product/Maxi.webp" },
-      { label: "Duro Pro", icon: "layers", src: "https://toiletcubiclemanufacturer.com/product/duro%20pro%20toilet%20cubicles.webp" },
-      { label: "Black Maxi", icon: "shield", src: "https://toiletcubiclemanufacturer.com/product/Black%20Maxi.webp" },
-      { label: "Premia", icon: "clock", src: "https://toiletcubiclemanufacturer.com/product/Premia.webp" },
+      {
+        label: "Urinal Partitions",
+        sub: "Modesty Panels",
+        icon: "door",
+        src: "https://toiletcubiclemanufacturer.com/product/Commercial%20Urinal%20Partitions.webp",
+      },
+      {
+        label: "Maxi",
+        icon: "factory",
+        src: "https://toiletcubiclemanufacturer.com/product/Maxi.webp",
+      },
+      {
+        label: "Duro Pro",
+        icon: "layers",
+        src: "https://toiletcubiclemanufacturer.com/product/duro%20pro%20toilet%20cubicles.webp",
+      },
+      {
+        label: "Black Maxi",
+        icon: "shield",
+        src: "https://toiletcubiclemanufacturer.com/product/Black%20Maxi.webp",
+      },
+      {
+        label: "Premia",
+        icon: "clock",
+        src: "https://toiletcubiclemanufacturer.com/product/Premia.webp",
+      },
     ],
   },
 ];
@@ -194,7 +269,7 @@ const TypewriterText = memo(function TypewriterText({
 
         indexRef.current = Math.min(
           indexRef.current + charactersToAdd,
-          text.length
+          text.length,
         );
 
         setDisplayedText(text.slice(0, indexRef.current));
@@ -225,8 +300,7 @@ const TypewriterText = memo(function TypewriterText({
   }, [text, speed, onComplete]);
 
   const hlStart = highlight ? text.lastIndexOf(highlight) : -1;
-  const before =
-    hlStart >= 0 ? displayedText.slice(0, hlStart) : displayedText;
+  const before = hlStart >= 0 ? displayedText.slice(0, hlStart) : displayedText;
   const hl = hlStart >= 0 ? displayedText.slice(hlStart) : "";
 
   return (
@@ -327,7 +401,6 @@ const ConsultButton = memo(function ConsultButton({ onClick }) {
   );
 });
 
-
 function FeatureTile({ tile, priority }) {
   return (
     <div
@@ -345,7 +418,6 @@ function FeatureTile({ tile, priority }) {
           <h3 className="truncate text-lg font-bold text-white sm:text-2xl lg:text-3xl">
             {tile.label}
           </h3>
-         
         </div>
 
         <ArrowCircle
@@ -355,17 +427,17 @@ function FeatureTile({ tile, priority }) {
         />
       </div>
 
-     <div className="relative z-10 mx-3 mb-3 mt-4 h-[200px] flex-none overflow-hidden rounded-xl bg-white/5 sm:mx-4 sm:mb-4 sm:mt-6 sm:h-[320px] md:h-auto md:min-h-0 md:flex-1">
-  <Image
-    src={tile.src}
-    alt={tile.label}
-    fill
-    priority={priority}
-    sizes="(max-width: 768px) 100vw, 900px"
-    quality={75}
-    className="object-cover"
-  />
-</div>
+      <div className="relative z-10 mx-3 mb-3 mt-4 h-[200px] flex-none overflow-hidden rounded-xl bg-white/5 sm:mx-4 sm:mb-4 sm:mt-6 sm:h-[320px] md:h-auto md:min-h-0 md:flex-1">
+        <Image
+          src={tile.src}
+          alt={tile.label}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 900px"
+          quality={75}
+          className="object-cover"
+        />
+      </div>
     </div>
   );
 }
@@ -394,11 +466,7 @@ function SmallTile({ tile }) {
           />
         </div>
 
-        <ArrowCircle
-          bg={NAVY}
-          fg="#fff"
-          className="h-7 w-7 sm:h-10 sm:w-10"
-        />
+        <ArrowCircle bg={NAVY} fg="#fff" className="h-7 w-7 sm:h-10 sm:w-10" />
       </div>
 
       <div className="relative mt-2 min-h-[85px] flex-1 overflow-hidden rounded-lg sm:mt-3 sm:min-h-[220px] sm:rounded-xl">
@@ -474,7 +542,7 @@ export default function Hero2() {
       clearSlideTimer();
       setActiveSlideIndex(swiper.realIndex);
     },
-    [clearSlideTimer]
+    [clearSlideTimer],
   );
 
   const handleConsultation = useCallback(() => {
@@ -517,8 +585,7 @@ export default function Hero2() {
                 md:min-h-[860px]
               "
               style={{
-                background:
-                  "linear-gradient(180deg,#FFFFFF 0%,#F6F8FC 100%)",
+                background: "linear-gradient(180deg,#FFFFFF 0%,#F6F8FC 100%)",
               }}
             >
               {/* decorative diagonal stripes */}
@@ -579,11 +646,9 @@ export default function Hero2() {
                   /> */}
                 </div>
 
-                <div className="mr-[26rem] mt-4 hidden lg:block">
-                 
-                </div>
+                <div className="mr-[26rem] mt-4 hidden lg:block"></div>
               </div>
-    
+
               {/* SWIPER */}
               <Swiper
                 modules={[EffectFade, Pagination]}

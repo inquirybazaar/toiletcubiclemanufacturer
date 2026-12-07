@@ -1,15 +1,15 @@
-"use client"
-import React, { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import Image from 'next/image'
-import PopupForm from '../PopupForm'
+"use client";
+import React, { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import PopupForm from "../PopupForm";
 
-export default function Afforable({city}) {
-        const [open, setOpen] = useState(false);
+export default function Afforable({ city }) {
+  const [open, setOpen] = useState(false);
 
   return (
     <>
-        <section className="w-full overflow-hidden bg-[#f7f8fa] py-6 md:py-12">
+      <section className="w-full overflow-hidden bg-[#f7f8fa] py-6 md:py-12">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
             {/* IMAGE SIDE */}
@@ -89,7 +89,10 @@ export default function Afforable({city}) {
 
               {/* CTA */}
               <div className="mt-8">
-                <button onClick={() => setOpen(true)} className="inline-flex items-center gap-3 rounded-full bg-[#1E3A8A] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#172554] hover:shadow-lg">
+                <button
+                  onClick={() => setOpen(true)}
+                  className="inline-flex items-center gap-3 rounded-full bg-[#1E3A8A] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#172554] hover:shadow-lg"
+                >
                   Get a Project Quote
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
@@ -99,10 +102,7 @@ export default function Afforable({city}) {
         </div>
       </section>
 
-       <PopupForm
-        isOpen={open}
-        onClose={() => setOpen(false)}
-      />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
     </>
-  )
+  );
 }

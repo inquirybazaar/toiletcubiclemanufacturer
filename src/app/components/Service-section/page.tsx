@@ -1,17 +1,16 @@
+"use client";
 
-'use client';
-
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import {
   ChevronRight,
   Layers,
   ShieldCheck,
   DoorClosed,
   LayoutGrid,
-} from 'lucide-react';
-import Link from 'next/link';
-import Image from 'next/image';
+} from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 interface ServiceItem {
   id: number;
@@ -26,38 +25,38 @@ const services: ServiceItem[] = [
   {
     id: 1,
     icon: Layers,
-    title: 'Premium Restroom Partitions',
+    title: "Premium Restroom Partitions",
     description:
-      'Built with high-pressure compact laminates, our toilet cubicle combines structural strength with a clean, contemporary finish made for demanding spaces.',
+      "Built with high-pressure compact laminates, our toilet cubicle combines structural strength with a clean, contemporary finish made for demanding spaces.",
     isImageCard: false,
-    bgImage: '/assets/moving_down_images/image1.jpeg',
+    bgImage: "/assets/moving_down_images/image1.jpeg",
   },
   {
     id: 2,
     icon: ShieldCheck,
-    title: 'Waterproof Laminate Surfaces',
+    title: "Waterproof Laminate Surfaces",
     description:
-      'Made to handle moisture and everyday use, our surfaces stay easy to maintain while keeping the washroom clean, fresh, and refined.',
+      "Made to handle moisture and everyday use, our surfaces stay easy to maintain while keeping the washroom clean, fresh, and refined.",
     isImageCard: true,
-    bgImage: '/assets/moving_down_images/image2.jpeg',
+    bgImage: "/assets/moving_down_images/image2.jpeg",
   },
   {
     id: 3,
     icon: DoorClosed,
-    title: 'Heavy-Duty Hardware Fittings',
+    title: "Heavy-Duty Hardware Fittings",
     description:
-      'From hinges and locks to adjustable legs and privacy indicators, every fitting is chosen for dependable performance and a seamless finish.',
+      "From hinges and locks to adjustable legs and privacy indicators, every fitting is chosen for dependable performance and a seamless finish.",
     isImageCard: false,
-    bgImage: '/assets/moving_down_images/image3.jpeg',
+    bgImage: "/assets/moving_down_images/image3.jpeg",
   },
   {
     id: 4,
     icon: LayoutGrid,
-    title: 'Hygienic Space Planning',
+    title: "Hygienic Space Planning",
     description:
-      'Every layout is thoughtfully considered to create the right balance of privacy, movement, functionality, and visual harmony.',
+      "Every layout is thoughtfully considered to create the right balance of privacy, movement, functionality, and visual harmony.",
     isImageCard: false,
-    bgImage: '/6.jpeg',
+    bgImage: "/6.jpeg",
   },
 ];
 
@@ -81,10 +80,10 @@ export default function ServicesSection(): React.ReactElement {
           </p>
 
           <h2 className="mb-2 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#111111] sm:text-5xl lg:text-6xl">
-            What{' '}
+            What{" "}
             <span className="bg-gradient-to-r from-gray-400 to-gray-600 bg-clip-text font-medium text-transparent">
               Goes
-            </span>{' '}
+            </span>{" "}
             Into
             <br className="hidden sm:block" /> A Better Cubicle.
           </h2>
@@ -106,16 +105,14 @@ export default function ServicesSection(): React.ReactElement {
               <div
                 key={service.id}
                 className={`transition-transform duration-700 ease-out ${
-                  isStaggered
-                    ? 'lg:translate-y-16'
-                    : 'lg:-translate-y-8'
+                  isStaggered ? "lg:translate-y-16" : "lg:-translate-y-8"
                 }`}
               >
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   whileHover={{ y: -12, scale: 1.02 }}
-                  viewport={{ once: true, margin: '-50px' }}
+                  viewport={{ once: true, margin: "-50px" }}
                   transition={{
                     duration: 0.6,
                     delay: index * 0.1,
@@ -124,8 +121,8 @@ export default function ServicesSection(): React.ReactElement {
                   onClick={() => handleCardClick(service.id)}
                   className={`group relative flex min-h-[380px] cursor-pointer flex-col justify-between overflow-hidden rounded-[32px] p-6 transition-all duration-500 sm:min-h-[420px] sm:p-6 ${
                     service.isImageCard
-                      ? 'border border-transparent shadow-2xl'
-                      : 'border border-[#e5e7eb] bg-gradient-to-b from-white to-[#f4f5f7] shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)]'
+                      ? "border border-transparent shadow-2xl"
+                      : "border border-[#e5e7eb] bg-gradient-to-b from-white to-[#f4f5f7] shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
                   }`}
                 >
                   {/* Background Image */}
@@ -140,7 +137,7 @@ export default function ServicesSection(): React.ReactElement {
 
                       ${
                         service.isImageCard
-                          ? 'opacity-100'
+                          ? "opacity-100"
                           : `
                             max-lg:opacity-100
                             lg:opacity-0
@@ -148,11 +145,7 @@ export default function ServicesSection(): React.ReactElement {
                           `
                       }
 
-                      ${
-                        activeCard === service.id
-                          ? 'max-lg:opacity-100'
-                          : ''
-                      }
+                      ${activeCard === service.id ? "max-lg:opacity-100" : ""}
                     `}
                   >
                     <Image
@@ -181,7 +174,7 @@ export default function ServicesSection(): React.ReactElement {
                     <div
                       className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500 ${
                         service.isImageCard
-                          ? 'border border-white/30 bg-white/20 text-white shadow-lg backdrop-blur-md'
+                          ? "border border-white/30 bg-white/20 text-white shadow-lg backdrop-blur-md"
                           : `
                             border
                             border-gray-100
@@ -220,7 +213,7 @@ export default function ServicesSection(): React.ReactElement {
 
                           ${
                             service.isImageCard
-                              ? 'text-white'
+                              ? "text-white"
                               : `
                                 max-lg:text-white
                                 lg:text-[#111111]
@@ -241,7 +234,7 @@ export default function ServicesSection(): React.ReactElement {
 
                           ${
                             service.isImageCard
-                              ? 'text-white'
+                              ? "text-white"
                               : `
                                 max-lg:text-gray-300
                                 lg:text-[#111111]
@@ -274,7 +267,7 @@ export default function ServicesSection(): React.ReactElement {
 
                         ${
                           service.isImageCard
-                            ? 'bg-white text-[#111111] shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-110'
+                            ? "bg-white text-[#111111] shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-110"
                             : `
                               border
                               border-gray-200
@@ -301,4 +294,3 @@ export default function ServicesSection(): React.ReactElement {
     </section>
   );
 }
-

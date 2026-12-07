@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -60,20 +59,16 @@ export default function FAQ({ city = "Delhi" }) {
 
   return (
     <section className="relative overflow-hidden bg-[#f8faf9] px-4 py-16 font-sans text-[#142b3a] antialiased sm:px-8 sm:py-24">
-
       {/* Decorative background */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#F5BD24]/[0.035]" />
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#F5BD24]/[0.035]" />
 
       <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-
         {/* LEFT COLUMN */}
         <div className="lg:col-span-5">
           <div className="flex flex-col space-y-8 lg:sticky lg:top-24">
-
             {/* Heading */}
             <div className="space-y-5">
-
               <span className="inline-flex items-center gap-2 rounded-full bg-[#dcefed] px-4 py-2 text-[11px] font-bold uppercase tracking-[2px] text-[#F5BD24]">
                 <Sparkles size={14} />
                 Frequently Asked Questions
@@ -85,17 +80,14 @@ export default function FAQ({ city = "Delhi" }) {
               </h2>
 
               <p className="max-w-[490px] text-sm leading-8 text-[#68747b] sm:text-base">
-                Find answers to common questions about commercial
-                toilet cubicles, materials, customization and projects.
-                Learn more about restroom partition solutions from
-                Megha Systems.
+                Find answers to common questions about commercial toilet
+                cubicles, materials, customization and projects. Learn more
+                about restroom partition solutions from Megha Systems.
               </p>
-
             </div>
 
             {/* Image Card */}
             <div className="group relative overflow-hidden rounded-[28px] border border-[#e4eaea] bg-white shadow-[0_15px_45px_rgba(20,43,58,0.08)]">
-
               <Image
                 src="/assets/faq.webp"
                 alt={`Commercial Toilet Cubicles in ${city}`}
@@ -115,7 +107,6 @@ export default function FAQ({ city = "Delhi" }) {
 
               {/* Bottom Badge */}
               <div className="absolute bottom-4 left-4 flex max-w-[90%] items-center gap-3 rounded-2xl bg-[#142b3a] p-3.5 pr-5 text-white shadow-xl sm:bottom-5 sm:left-5">
-
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5BD24] text-white">
                   <Sparkles className="h-5 w-5" />
                 </div>
@@ -129,7 +120,6 @@ export default function FAQ({ city = "Delhi" }) {
                     Durable Cubicle Partitions
                   </p>
                 </div>
-
               </div>
             </div>
 
@@ -144,18 +134,16 @@ export default function FAQ({ city = "Delhi" }) {
                   Need Help With Your Project?
                 </h3>
                 <p className="mt-1 text-xs leading-5 text-[#68747b]">
-                  Get in touch with Megha Systems for commercial
-                  restroom requirements.
+                  Get in touch with Megha Systems for commercial restroom
+                  requirements.
                 </p>
               </div>
             </div>
-
           </div>
         </div>
 
         {/* RIGHT COLUMN - FAQ ACCORDION */}
         <div className="flex flex-col space-y-4 pt-1 lg:col-span-7">
-
           {faqs.map((faq, index) => {
             const isOpen = openId === faq.id;
 
@@ -169,9 +157,7 @@ export default function FAQ({ city = "Delhi" }) {
                   damping: 30,
                 }}
               >
-
                 {isOpen ? (
-
                   /* OPEN FAQ */
                   <motion.div
                     layout
@@ -189,16 +175,13 @@ export default function FAQ({ city = "Delhi" }) {
                     }}
                     className="overflow-hidden rounded-[22px] border border-[#F5BD24]/20 bg-white shadow-[0_12px_35px_rgba(20,43,58,0.08)] sm:rounded-[24px]"
                   >
-
                     <div className="p-2 pb-0">
-
                       <button
                         type="button"
                         onClick={() => toggleFAQ(faq.id)}
                         aria-expanded="true"
                         className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[16px] bg-[#142b3a] px-5 py-5 text-left text-white transition-colors hover:bg-[#F5BD24] sm:px-6 sm:py-6"
                       >
-
                         <span className="flex items-start gap-3 text-sm font-semibold leading-6 tracking-tight sm:gap-4 sm:text-base lg:text-lg">
                           <span className="shrink-0 text-xs font-bold text-[#80d4c9] sm:text-sm">
                             {String(index + 1).padStart(2, "0")}
@@ -215,9 +198,7 @@ export default function FAQ({ city = "Delhi" }) {
                         >
                           <X className="h-4 w-4 stroke-[2.5]" />
                         </motion.div>
-
                       </button>
-
                     </div>
 
                     <AnimatePresence initial={false}>
@@ -240,7 +221,6 @@ export default function FAQ({ city = "Delhi" }) {
                         }}
                         className="overflow-hidden"
                       >
-
                         <div className="px-5 py-6 sm:px-7 sm:py-7">
                           <div className="mb-4 h-[2px] w-12 rounded-full bg-[#F5BD24]" />
 
@@ -248,14 +228,10 @@ export default function FAQ({ city = "Delhi" }) {
                             {faq.answer}
                           </p>
                         </div>
-
                       </motion.div>
                     </AnimatePresence>
-
                   </motion.div>
-
                 ) : (
-
                   /* CLOSED FAQ */
                   <motion.button
                     layout
@@ -264,7 +240,6 @@ export default function FAQ({ city = "Delhi" }) {
                     aria-expanded="false"
                     className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-[20px] border border-[#e5ebea] bg-white px-5 py-5 text-left text-[#142b3a] shadow-[0_3px_12px_rgba(20,43,58,0.025)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5BD24]/40 hover:shadow-[0_10px_25px_rgba(20,43,58,0.07)] sm:rounded-[22px] sm:px-6 sm:py-6"
                   >
-
                     <span className="flex items-start gap-3 text-sm font-semibold leading-6 tracking-tight transition-colors group-hover:text-[#F5BD24] sm:gap-4 sm:text-base lg:text-lg">
                       <span className="shrink-0 text-xs font-bold text-[#a4b7b1] transition-colors group-hover:text-[#F5BD24] sm:text-sm">
                         {String(index + 1).padStart(2, "0")}
@@ -281,17 +256,12 @@ export default function FAQ({ city = "Delhi" }) {
                     >
                       <Plus className="h-4 w-4 stroke-[2.5]" />
                     </motion.div>
-
                   </motion.button>
-
                 )}
-
               </motion.div>
             );
           })}
-
         </div>
-
       </div>
     </section>
   );

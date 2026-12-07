@@ -6,8 +6,10 @@ import { Award, Building2 } from "lucide-react";
 
 export default function AboutUs() {
   return (
-    <section id="about" className="relative w-full overflow-hidden border border-gray-200 bg-white py-8 font-sans text-[#0d2461] md:py-12">
-
+    <section
+      id="about"
+      className="relative w-full overflow-hidden border border-gray-200 bg-white py-8 font-sans text-[#0d2461] md:py-12"
+    >
       {/* Background Decorative Ambient Blobs */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -right-[5%] -top-[10%] h-[40%] w-[40%] rounded-full bg-gradient-to-br from-[#0d2461]/5 to-transparent blur-[90px]" />
@@ -17,7 +19,6 @@ export default function AboutUs() {
 
       <div className="relative z-10 mx-auto max-w-[1750px] px-6 sm:px-10 lg:px-16 xl:px-24">
         <div className="grid grid-cols-1 items-start gap-5 md:gap-8  lg:grid-cols-12 ">
-
           {/* ================= LEFT COLUMN ================= */}
           <motion.div
             className="space-y-4 lg:col-span-5"
@@ -46,12 +47,10 @@ export default function AboutUs() {
 
             {/* Heading */}
             <h2 className="text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[55px]">
-             
-             Toilet Cubicle Partition,
+              Toilet Cubicle Partition,
               <span className="font-medium text-[#0d2461]/40">
                 Built to Perform.
               </span>{" "}
-              
             </h2>
           </motion.div>
 
@@ -69,28 +68,25 @@ export default function AboutUs() {
           >
             {/* Content */}
             <div className="max-w-2xl space-y-4 text-sm font-normal leading-relaxed text-[#0d2461]/80 sm:text-base">
-
               <p>
-                Established in 2012, Megha Systems has grown into a trusted
-                name in toilet cubicle and restroom partition solutions. With
+                Established in 2012, Megha Systems has grown into a trusted name
+                in toilet cubicle and restroom partition solutions. With
                 expertise spanning design, manufacturing, and installation, we
-                deliver complete washroom solutions built for modern
-                commercial and institutional spaces.
+                deliver complete washroom solutions built for modern commercial
+                and institutional spaces.
               </p>
 
               <p>
                 Led by Mr. Rakesh Talwar, with over 25 years of industry
                 experience, our approach combines technical expertise, premium
-                materials, innovative design, and meticulous execution. From
-                the first concept to final installation, every project is
-                delivered with a focus on quality, precision, and lasting
-                performance.
+                materials, innovative design, and meticulous execution. From the
+                first concept to final installation, every project is delivered
+                with a focus on quality, precision, and lasting performance.
               </p>
             </div>
 
             {/* ================= STATS ================= */}
             <div className="grid grid-cols-1 gap-4 border-t border-[#0d2461]/10 pt-4 sm:grid-cols-3">
-
               {/* Years */}
               <motion.div
                 className="group rounded-2xl border border-[#0d2461]/5 bg-[#0d2461]/[0.02] p-5 transition-all duration-300 hover:border-[#0d2461]/15 hover:bg-[#0d2461]/[0.05] hover:shadow-lg"
@@ -103,7 +99,6 @@ export default function AboutUs() {
                 }}
               >
                 <div className="flex items-center justify-between gap-3">
-
                   <div>
                     <h3 className="text-3xl font-extrabold tracking-tight text-[#0d2461] sm:text-4xl">
                       25
@@ -118,7 +113,6 @@ export default function AboutUs() {
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0d2461]/10 bg-white text-[#0d2461] shadow-sm transition-transform group-hover:scale-110">
                     <Award className="h-5 w-5 stroke-[1.5]" />
                   </div>
-
                 </div>
               </motion.div>
 
@@ -134,7 +128,6 @@ export default function AboutUs() {
                 }}
               >
                 <div className="flex items-center justify-between gap-3">
-
                   <div>
                     <h3 className="text-3xl font-extrabold tracking-tight text-[#0d2461] sm:text-4xl">
                       5,000
@@ -149,7 +142,6 @@ export default function AboutUs() {
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0d2461]/10 bg-white text-[#0d2461] shadow-sm transition-transform group-hover:scale-110">
                     <Building2 className="h-5 w-5 stroke-[1.5]" />
                   </div>
-
                 </div>
               </motion.div>
 
@@ -165,7 +157,6 @@ export default function AboutUs() {
                 }}
               >
                 <div className="flex items-center justify-between gap-3">
-
                   <div>
                     <h3 className="text-3xl font-extrabold tracking-tight text-[#0d2461] sm:text-4xl">
                       1 Lakh
@@ -180,10 +171,8 @@ export default function AboutUs() {
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0d2461]/10 bg-white text-[#0d2461] shadow-sm transition-transform group-hover:scale-110">
                     <Building2 className="h-5 w-5 stroke-[1.5]" />
                   </div>
-
                 </div>
               </motion.div>
-
             </div>
           </motion.div>
         </div>

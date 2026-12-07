@@ -34,8 +34,7 @@ const projects = [
     title: "Kharkhoda Plant",
     alt: "Maruti Suzuki Toilet Cubicle Partition",
     stats: "2,000+ Toilet Cubicles Installed",
-    description:
-      "Built around performance. Delivered for Maruti Suzuki.",
+    description: "Built around performance. Delivered for Maruti Suzuki.",
   },
 
   {
@@ -81,7 +80,6 @@ const ProjectCard = memo(function ProjectCard({ project }) {
       "
     >
       <div className="flex h-full">
-
         {/* IMAGE */}
         <div className="relative h-full w-[43%] shrink-0 overflow-hidden">
           <Image
@@ -104,9 +102,7 @@ const ProjectCard = memo(function ProjectCard({ project }) {
 
         {/* CONTENT */}
         <div className="flex min-w-0 flex-1 flex-col justify-between px-4 py-4">
-
           <div>
-
             {/* LOGO */}
             <div className="mb-3 flex h-[38px] items-center">
               <Image
@@ -139,7 +135,6 @@ const ProjectCard = memo(function ProjectCard({ project }) {
             <p className="mt-2 line-clamp-3 text-[10px] leading-[1.5] text-[#777]">
               {project.description}
             </p>
-
           </div>
 
           {/* CTA */}
@@ -162,7 +157,6 @@ const ProjectCard = memo(function ProjectCard({ project }) {
             "
           >
             View Project
-
             <ArrowUpRight
               size={11}
               strokeWidth={1.8}
@@ -174,7 +168,6 @@ const ProjectCard = memo(function ProjectCard({ project }) {
               "
             />
           </Link>
-
         </div>
       </div>
     </article>
@@ -188,12 +181,9 @@ const ProjectCard = memo(function ProjectCard({ project }) {
 export default function ProjectSection() {
   return (
     <section className="w-full bg-white py-10 md:py-14">
-
       <div className="mx-auto max-w-[1750px] px-5 md:px-8">
-
         {/* HEADER */}
         <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-
           <div>
             <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0d2461]">
               Our Projects
@@ -215,7 +205,6 @@ export default function ProjectSection() {
             "
           >
             View All Projects
-
             <ArrowUpRight
               size={15}
               className="
@@ -225,7 +214,6 @@ export default function ProjectSection() {
               "
             />
           </Link>
-
         </div>
 
         {/* =====================================================
@@ -234,10 +222,7 @@ export default function ProjectSection() {
 
         <div className="hidden min-[1200px]:grid grid-cols-4 gap-[18px]">
           {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-            />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
 
@@ -246,7 +231,6 @@ export default function ProjectSection() {
         ===================================================== */}
 
         <div className="block min-[1200px]:hidden">
-
           <Swiper
             modules={[Autoplay, Navigation]}
             speed={800}
@@ -284,9 +268,7 @@ export default function ProjectSection() {
               </SwiperSlide>
             ))}
           </Swiper>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,10 +1,5 @@
-import {
-  
-  toiletCubicleCities,
-  restroomCities,
-} from "@/CityData";
+import { toiletCubicleCities, restroomCities } from "@/CityData";
 import { allProducts } from "./../../data";
-
 
 const BASE_URL = "https://toiletcubiclemanufacturer.com";
 
@@ -39,7 +34,7 @@ export async function GET() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
-    }))
+    })),
   );
 
   // ============================================================
@@ -90,7 +85,7 @@ ${urls
     <lastmod>${item.lastModified.toISOString()}</lastmod>
     <changefreq>${item.changeFrequency}</changefreq>
     <priority>${item.priority}</priority>
-  </url>`
+  </url>`,
   )
   .join("\n")}
 </urlset>`;

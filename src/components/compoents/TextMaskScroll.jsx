@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 
 const SVG_MASK = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 200' preserveAspectRatio='xMidYMid meet'><text x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='900' font-size='110' fill='black'>MEGHA SYSTEMS</text></svg>")`;
 
@@ -19,31 +19,21 @@ export default function TextMaskScroll() {
     let rafId = 0;
 
     const animate = () => {
-      if (
-        stickyMask.current &&
-        container.current &&
-        innerMedia.current
-      ) {
-        const containerRect =
-          container.current.getBoundingClientRect();
+      if (stickyMask.current && container.current && innerMedia.current) {
+        const containerRect = container.current.getBoundingClientRect();
 
-        const totalScrollHeight =
-          containerRect.height - window.innerHeight;
+        const totalScrollHeight = containerRect.height - window.innerHeight;
 
         const scrollProgress =
           totalScrollHeight > 0
             ? Math.max(0, -containerRect.top / totalScrollHeight)
             : 0;
 
-        const delta =
-          scrollProgress - easedScrollProgress;
+        const delta = scrollProgress - easedScrollProgress;
 
         easedScrollProgress += delta * easing;
 
-        const progress = Math.max(
-          0,
-          Math.min(1, easedScrollProgress)
-        );
+        const progress = Math.max(0, Math.min(1, easedScrollProgress));
 
         const isMobile = window.innerWidth < 640;
 
@@ -53,7 +43,7 @@ export default function TextMaskScroll() {
         if (headerText.current) {
           headerText.current.style.opacity = `${Math.max(
             0,
-            1 - scrollProgress * 8
+            1 - scrollProgress * 8,
           )}`;
         }
 
@@ -63,35 +53,26 @@ export default function TextMaskScroll() {
          * =========================
          */
 
-        const zoomProgress = Math.min(
-          1,
-          progress / 0.6
-        );
+        const zoomProgress = Math.min(1, progress / 0.6);
 
         const mobileTargetSize = 32;
 
-        const currentTargetSize = isMobile
-          ? mobileTargetSize
-          : targetMaskSize;
+        const currentTargetSize = isMobile ? mobileTargetSize : targetMaskSize;
 
         const maskSize =
-          (initialMaskSize +
-            currentTargetSize *
-            Math.pow(zoomProgress, 3)) *
+          (initialMaskSize + currentTargetSize * Math.pow(zoomProgress, 3)) *
           100;
 
         if (zoomProgress > 0.99) {
-          stickyMask.current.style.maskImage = 'none';
-          stickyMask.current.style.webkitMaskImage = 'none';
+          stickyMask.current.style.maskImage = "none";
+          stickyMask.current.style.webkitMaskImage = "none";
         } else {
           stickyMask.current.style.maskImage = SVG_MASK;
           stickyMask.current.style.webkitMaskImage = SVG_MASK;
 
-          stickyMask.current.style.maskSize =
-            `${maskSize}%`;
+          stickyMask.current.style.maskSize = `${maskSize}%`;
 
-          stickyMask.current.style.webkitMaskSize =
-            `${maskSize}%`;
+          stickyMask.current.style.webkitMaskSize = `${maskSize}%`;
         }
 
         /*
@@ -100,10 +81,7 @@ export default function TextMaskScroll() {
          * =========================
          */
 
-        const shrinkProgress = Math.max(
-          0,
-          (progress - 0.6) / 0.4
-        );
+        const shrinkProgress = Math.max(0, (progress - 0.6) / 0.4);
 
         /*
          * Desktop:
@@ -122,9 +100,7 @@ export default function TextMaskScroll() {
         /*
          * Smaller movement on mobile
          */
-        const translateY = isMobile
-          ? shrinkProgress * 25
-          : shrinkProgress * 50;
+        const translateY = isMobile ? shrinkProgress * 25 : shrinkProgress * 50;
 
         /*
          * Smaller radius on mobile
@@ -133,11 +109,9 @@ export default function TextMaskScroll() {
           ? shrinkProgress * 20
           : shrinkProgress * 32;
 
-        innerMedia.current.style.transform =
-          `scale(${scale}) translateY(${translateY}px)`;
+        innerMedia.current.style.transform = `scale(${scale}) translateY(${translateY}px)`;
 
-        innerMedia.current.style.borderRadius =
-          `${borderRadius}px`;
+        innerMedia.current.style.borderRadius = `${borderRadius}px`;
       }
 
       rafId = requestAnimationFrame(animate);
@@ -152,12 +126,8 @@ export default function TextMaskScroll() {
 
   return (
     <main className="relative bg-[#0f0f11]">
-      <div
-        ref={container}
-        className="relative h-[220vh] sm:h-[250vh]"
-      >
+      <div ref={container} className="relative h-[220vh] sm:h-[250vh]">
         <div className="sticky top-0 h-[100svh] min-h-[600px] w-full overflow-hidden flex items-center justify-center bg-[#0f0f11]">
-
           {/* =========================
               HEADER
           ========================= */}
@@ -218,17 +188,17 @@ export default function TextMaskScroll() {
                * Slightly higher on mobile.
                * Desktop keeps your original position.
                */
-              maskPosition: '50% 57%',
-              WebkitMaskPosition: '50% 57%',
+              maskPosition: "50% 57%",
+              WebkitMaskPosition: "50% 57%",
 
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
 
               /*
                * Responsive starting size
                */
-              maskSize: '80%',
-              WebkitMaskSize: '80%',
+              maskSize: "80%",
+              WebkitMaskSize: "80%",
             }}
           >
             {/* =========================

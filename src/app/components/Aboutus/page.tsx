@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Award, Building2 } from 'lucide-react';
-import Link from 'next/link';
+import React from "react";
+import { motion } from "framer-motion";
+import { Award, Building2 } from "lucide-react";
+import Link from "next/link";
 
 export default function AboutUs() {
   return (
@@ -16,13 +16,12 @@ export default function AboutUs() {
 
       <div className="relative z-10 mx-auto max-w-[1750px] px-6 sm:px-10 lg:px-16 xl:px-24">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-1">
-
           {/* Left Column */}
           <motion.div
             className="space-y-4 lg:col-span-5"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{
               duration: 0.7,
               ease: [0.21, 0.47, 0.32, 0.98],
@@ -45,9 +44,11 @@ export default function AboutUs() {
 
             {/* Heading */}
             <h1 className="text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[55px]">
-              Toilet Cubicle Partition,{' '}
-              <span className="font-medium text-[#0d2461]/40"> Built to Perform.</span>{' '}
-             
+              Toilet Cubicle Partition,{" "}
+              <span className="font-medium text-[#0d2461]/40">
+                {" "}
+                Built to Perform.
+              </span>{" "}
             </h1>
           </motion.div>
 
@@ -56,7 +57,7 @@ export default function AboutUs() {
             className="space-y-6 lg:col-span-7 lg:pt-2 sm:space-y-8"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
+            viewport={{ once: true, margin: "-50px" }}
             transition={{
               duration: 0.7,
               ease: [0.21, 0.47, 0.32, 0.98],
@@ -66,18 +67,39 @@ export default function AboutUs() {
             {/* Content */}
             <div className="max-w-2xl space-y-4 text-sm font-normal leading-relaxed text-[#0d2461]/80 sm:text-base">
               <p>
-                Established in 2012, Megha Systems has grown into a trusted name in toilet cubicle and restroom partition solutions. With expertise spanning design, manufacturing, and installation, we deliver complete washroom solutions built for modern commercial and institutional spaces.
+                Established in 2012, Megha Systems has grown into a trusted name
+                in toilet cubicle and restroom partition solutions. With
+                expertise spanning design, manufacturing, and installation, we
+                deliver complete washroom solutions built for modern commercial
+                and institutional spaces.
               </p>
 
               <p>
-                Led by Mr. Rakesh Talwar, with over 25 years of industry experience, our approach combines technical expertise, premium materials, innovative design, and meticulous execution. From the first concept to final installation, every project is delivered with a focus on quality, precision, and lasting performance.
-                Learn more <Link href="/about" className="font-medium text-[#0d2461] hover:text-[#f5bd24]">about our journey</Link>, or <Link href="/contact" className="font-medium text-[#0d2461] hover:text-[#f5bd24] ">Contact Us</Link> to discuss your restroom partition requirements.
+                Led by Mr. Rakesh Talwar, with over 25 years of industry
+                experience, our approach combines technical expertise, premium
+                materials, innovative design, and meticulous execution. From the
+                first concept to final installation, every project is delivered
+                with a focus on quality, precision, and lasting performance.
+                Learn more{" "}
+                <Link
+                  href="/about"
+                  className="font-medium text-[#0d2461] hover:text-[#f5bd24]"
+                >
+                  about our journey
+                </Link>
+                , or{" "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-[#0d2461] hover:text-[#f5bd24] "
+                >
+                  Contact Us
+                </Link>{" "}
+                to discuss your restroom partition requirements.
               </p>
             </div>
 
             {/* Stats */}
             <div className="grid grid-cols-1 gap-1 border-t border-[#0d2461]/10 pt-4 sm:grid-cols-3">
-
               {/* Years */}
               <motion.div
                 className="group rounded-2xl border border-[#0d2461]/5 bg-[#0d2461]/[0.02] p-5 transition-all duration-300 hover:border-[#0d2461]/15 hover:bg-[#0d2461]/[0.05] hover:shadow-lg"
@@ -152,7 +174,6 @@ export default function AboutUs() {
                   </div>
                 </div>
               </motion.div>
-
             </div>
           </motion.div>
         </div>

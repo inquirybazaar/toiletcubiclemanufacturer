@@ -126,7 +126,7 @@ export default function ContactSection() {
 
       const data = {
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
-        platform: webisteUrl||  "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         platformEmail: "contact@meghasystems.com",
 
         name: formData.name.trim(),
@@ -251,20 +251,28 @@ ${formData.message.trim() || "No additional message provided."}
                     <div>
                       <a
                         href="tel:+919873735713"
-                        onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+                        onClick={() =>
+                          handleCallClick({
+                            source: "Landing page",
+                            obj: "N/A",
+                          })
+                        }
                         className="text-sm font-semibold tracking-tight text-black sm:mt-0.5 sm:block sm:text-base"
                       >
                         +91 98737 35713
                       </a>
 
                       {/* Separator only on mobile (numbers sit on one line) */}
-                      <span className="mx-1.5 text-slate-400 sm:hidden">
-                        |
-                      </span>
+                      <span className="mx-1.5 text-slate-400 sm:hidden">|</span>
 
                       <a
                         href="tel:+919873735716"
-                        onClick={() => handleCallClick({ source: "Landing page", obj: "N/A" })}
+                        onClick={() =>
+                          handleCallClick({
+                            source: "Landing page",
+                            obj: "N/A",
+                          })
+                        }
                         className="text-sm font-semibold text-black sm:block sm:font-medium sm:text-slate-700"
                       >
                         +91 98737 35716
@@ -274,7 +282,12 @@ ${formData.message.trim() || "No additional message provided."}
                     {/* Mobile-only WhatsApp link (separate card on larger screens) */}
                     <a
                       href="https://wa.me/919873735713"
-                      onClick={() => handleWhatsappClick({ source: "Landing page", obj: "N/A" })}
+                      onClick={() =>
+                        handleWhatsappClick({
+                          source: "Landing page",
+                          obj: "N/A",
+                        })
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-slate-700 sm:hidden"
@@ -314,7 +327,12 @@ ${formData.message.trim() || "No additional message provided."}
 
                     <a
                       href="https://wa.me/919873735713"
-                      onClick={() => handleWhatsappClick({ source: "Landing page", obj: "N/A" })}
+                      onClick={() =>
+                        handleWhatsappClick({
+                          source: "Landing page",
+                          obj: "N/A",
+                        })
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-0.5 block text-base font-semibold tracking-tight text-black"

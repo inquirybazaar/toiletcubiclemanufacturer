@@ -99,9 +99,8 @@ export default function PopupForm({ isOpen, onClose }) {
       setLoading(true);
       const webisteUrl = window.location.hostname + window.location.pathname;
 
-
       const data = {
-        platform: webisteUrl||  "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
         platformEmail: "contact@meghasystems.com",
         name: formData.contactPerson,
@@ -175,7 +174,7 @@ export default function PopupForm({ isOpen, onClose }) {
                 {/* Brand */}
                 <div className="flex items-center gap-3">
                   <img
-                     src="/assets/logo/1logo.webp"
+                    src="/assets/logo/1logo.webp"
                     alt="logo"
                     className="rounded-lg"
                   />
@@ -212,7 +211,9 @@ export default function PopupForm({ isOpen, onClose }) {
                 {/* Phone */}
                 <a
                   href="tel:+919873735713"
-                  onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                  onClick={() =>
+                    handleCallClick({ source: "Website", obj: "N/A" })
+                  }
                   className="group flex items-center gap-3"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#f5bd24] transition-colors group-hover:bg-[#f5bd24] group-hover:text-[#0d2461]">

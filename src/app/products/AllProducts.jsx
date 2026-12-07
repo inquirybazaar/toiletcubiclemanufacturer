@@ -1,29 +1,22 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import Navbar from '../components/Navabar/page';
-import FooterSection from '../components/Footer/page';
-import {
-  ArrowRight,
-  Sparkles,
-  Layers,
-  ShieldCheck,
-  Award,
-} from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import Navbar from "../components/Navabar/page";
+import FooterSection from "../components/Footer/page";
+import { ArrowRight, Sparkles, Layers, ShieldCheck, Award } from "lucide-react";
 
-import { allProducts } from './../../data.js';
-import StickyContactButtons from '@/components/StickyContactButtons';
+import { allProducts } from "./../../data.js";
+import StickyContactButtons from "@/components/StickyContactButtons";
 
 export default function AllProductsPage() {
   const totalProducts = allProducts.reduce(
     (total, category) => total + category.products.length,
-    0
+    0,
   );
 
   return (
     <div className="min-h-screen bg-[#faf9f6] text-blue-950 font-sans flex flex-col">
-
       {/* Hero */}
       <header className="relative bg-gradient-to-b from-[#0d2461] to-[#08173d] text-white py-16 sm:py-20 px-6 overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
@@ -31,7 +24,7 @@ export default function AllProductsPage() {
         <div className="max-w-7xl mx-auto text-center relative z-10 space-y-4">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-[8px] md:text-xs font-semibold tracking-widest text-[#f5bd24] uppercase">
             <Sparkles className="w-3.5 h-3.5" />
-            <span className=''>Product Catalog & Architectural Systems</span>
+            <span className="">Product Catalog & Architectural Systems</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
@@ -39,16 +32,15 @@ export default function AllProductsPage() {
           </h1>
 
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-blue-100/80 leading-relaxed">
-            Explore our complete range of premium restroom partitions,
-            washroom cubicles, kids restroom systems, urinal partitions,
-            and luxury partition systems.
+            Explore our complete range of premium restroom partitions, washroom
+            cubicles, kids restroom systems, urinal partitions, and luxury
+            partition systems.
           </p>
         </div>
       </header>
 
       {/* Main */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-6 sm:py-12">
-
         {/* Header */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-blue-900/10 pb-6">
           <div>
@@ -57,7 +49,8 @@ export default function AllProductsPage() {
             </h2>
 
             <p className="text-sm text-blue-900/60 mt-1">
-              Showing {allProducts.length} categories and {totalProducts} products
+              Showing {allProducts.length} categories and {totalProducts}{" "}
+              products
             </p>
           </div>
 
@@ -82,8 +75,11 @@ export default function AllProductsPage() {
         {/* Categories + Products */}
         <div className="space-y-16">
           {allProducts.map((category) => (
-            <section id={category.slug} key={category.slug} className="scroll-mt-28">
-
+            <section
+              id={category.slug}
+              key={category.slug}
+              className="scroll-mt-28"
+            >
               {/* Category Name */}
               <div className="mb-7">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0d2461]/60">
@@ -101,8 +97,8 @@ export default function AllProductsPage() {
                 </h2>
 
                 <p className="mt-1 text-sm text-blue-900/60">
-                  {category.products.length}{' '}
-                  {category.products.length === 1 ? 'product' : 'products'}
+                  {category.products.length}{" "}
+                  {category.products.length === 1 ? "product" : "products"}
                 </p>
               </div>
 

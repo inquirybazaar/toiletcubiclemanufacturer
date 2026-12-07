@@ -381,7 +381,6 @@ body {
 }
 
 @media (max-width: 1023px) {
-
   .testimonial-prev,
   .testimonial-next {
     display: none;

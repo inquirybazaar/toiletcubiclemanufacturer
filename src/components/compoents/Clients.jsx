@@ -1,31 +1,26 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import React from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 const CLIENT_LOGOS = [
-  { id: 1, src: '/assets/clients/client5.webp', alt: 'McDonalds' },
-  { id: 2, src: '/assets/clients/client6.png', alt: 'Delhi Metro Text' },
-  { id: 3, src: '/assets/clients/client6.webp', alt: 'Mercedes' },
-  { id: 4, src: '/assets/clients/client7.png', alt: 'Yamaha' },
-  { id: 5, src: '/assets/clients/Apple (2).webp', alt: 'Apple' },
-  { id: 6, src: '/assets/clients/kfc.webp', alt: 'KFC' },
-  { id: 7, src: '/assets/clients/mag.webp', alt: 'MAC' },
-  { id: 8, src: '/assets/clients/maruti.webp', alt: 'Maruti' },
+  { id: 1, src: "/assets/clients/client5.webp", alt: "McDonalds" },
+  { id: 2, src: "/assets/clients/client6.png", alt: "Delhi Metro Text" },
+  { id: 3, src: "/assets/clients/client6.webp", alt: "Mercedes" },
+  { id: 4, src: "/assets/clients/client7.png", alt: "Yamaha" },
+  { id: 5, src: "/assets/clients/Apple (2).webp", alt: "Apple" },
+  { id: 6, src: "/assets/clients/kfc.webp", alt: "KFC" },
+  { id: 7, src: "/assets/clients/mag.webp", alt: "MAC" },
+  { id: 8, src: "/assets/clients/maruti.webp", alt: "Maruti" },
 ];
 
 export default function ClientMarquee() {
   // Repeat enough times to guarantee seamless scrolling
-  const marqueeLogos = [
-    ...CLIENT_LOGOS,
-    ...CLIENT_LOGOS,
-    ...CLIENT_LOGOS,
-  ];
+  const marqueeLogos = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
     <section className="relative w-full overflow-hidden border-y border-gray-100 bg-white py-10 font-sans">
-
       {/* Section Header */}
       <div className="mx-auto mb-8 max-w-[1750px] px-6 text-center">
         <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-gray-400 sm:text-sm">
@@ -35,7 +30,6 @@ export default function ClientMarquee() {
 
       {/* Marquee */}
       <div className="relative flex w-full items-center overflow-hidden">
-
         {/* Left Fade */}
         <div
           className="
@@ -60,17 +54,17 @@ export default function ClientMarquee() {
         <motion.div
           className="flex w-max items-center gap-14 sm:gap-20 lg:gap-24"
           initial={{ x: 0 }}
-          animate={{ x: ['0%', '-33.333333%'] }}
+          animate={{ x: ["0%", "-33.333333%"] }}
           transition={{
             x: {
               duration: 25,
               repeat: Infinity,
-              repeatType: 'loop',
-              ease: 'linear',
+              repeatType: "loop",
+              ease: "linear",
             },
           }}
           whileHover={{
-            animationPlayState: 'paused',
+            animationPlayState: "paused",
           }}
         >
           {marqueeLogos.map((client, index) => (
@@ -89,7 +83,7 @@ export default function ClientMarquee() {
                 y: -4,
               }}
               transition={{
-                type: 'spring',
+                type: "spring",
                 stiffness: 300,
                 damping: 20,
               }}
@@ -103,7 +97,7 @@ export default function ClientMarquee() {
                 }}
                 transition={{
                   duration: 0.3,
-                  ease: 'easeOut',
+                  ease: "easeOut",
                 }}
               >
                 <Image

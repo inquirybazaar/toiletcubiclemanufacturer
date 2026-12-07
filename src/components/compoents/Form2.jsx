@@ -70,10 +70,9 @@ export default function Form2() {
       setLoading(true);
       const webisteUrl = window.location.hostname + window.location.pathname;
 
-
       const data = {
         supplierToken: "6a9fb2bdd936bdc2bb1d6df7",
-        platform: webisteUrl||  "Megha System Contact Form",
+        platform: webisteUrl || "Megha System Contact Form",
         platformEmail: "contact@meghasystems.com",
         name: formData.contactPerson,
         email: formData.email,
@@ -89,10 +88,7 @@ export default function Form2() {
         return;
       }
 
-      const res = await axios.post(
-        "https://brandbnalo.com/api/form/add",
-        data
-      );
+      const res = await axios.post("https://brandbnalo.com/api/form/add", data);
 
       console.log("Form submitted:", res.data);
 
@@ -121,7 +117,6 @@ export default function Form2() {
   return (
     <section className="w-full bg-white py-2 md:py-5">
       <div className="mx-auto w-full max-w-7xl px-5">
-
         {/* HEADING */}
         <div className="mb-7 text-center md:mb-5">
           <h2
@@ -139,15 +134,15 @@ export default function Form2() {
           </h2>
 
           <p className="mx-auto hidden md:block mt-3 max-w-2xl text-sm leading-6 text-slate-500 md:text-base">
-            Tell us what you need and our team will help you find the
-            perfect restroom partition solution.
+            Tell us what you need and our team will help you find the perfect
+            restroom partition solution.
           </p>
         </div>
 
         {/* FORM */}
-      <form
-  onSubmit={handleSubmit}
-  className="
+        <form
+          onSubmit={handleSubmit}
+          className="
     relative w-full
     rounded-2xl
     border-2 border-[#042555]
@@ -157,53 +152,57 @@ export default function Form2() {
     transition-all duration-300
     hover:shadow-[0_12px_40px_rgba(4,37,85,0.22)]
   "
->
-  {/* TOP HIGHLIGHT */}
-  <div className="mb-4 flex items-center justify-between gap-3">
-    <div>
-      <h3 className="text-base font-bold text-[#042555] md:text-lg">
-        Get a Quick Quote
-      </h3>
-      <p className="mt-1 text-xs text-slate-500">
-        Share your requirements and our team will contact you.
-      </p>
-    </div>
+        >
+          {/* TOP HIGHLIGHT */}
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base font-bold text-[#042555] md:text-lg">
+                Get a Quick Quote
+              </h3>
+              <p className="mt-1 text-xs text-slate-500">
+                Share your requirements and our team will contact you.
+              </p>
+            </div>
 
-    <div className="
+            <div
+              className="
       flex h-10 w-10 shrink-0 items-center justify-center
       rounded-xl bg-[#042555]
       text-white shadow-md
-    ">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={1.8}
-        stroke="currentColor"
-        className="h-5 w-5"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M21.75 6.75v10.5A2.25 2.25 0 0 1 19.5 19.5h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0-9.25 6.25a.9.9 0 0 1-1 0L2.25 6.75"
-        />
-      </svg>
-    </div>
-  </div>
+    "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.8}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21.75 6.75v10.5A2.25 2.25 0 0 1 19.5 19.5h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0-9.25 6.25a.9.9 0 0 1-1 0L2.25 6.75"
+                />
+              </svg>
+            </div>
+          </div>
 
-  {/* FORM FIELDS */}
-  <div className="
+          {/* FORM FIELDS */}
+          <div
+            className="
     flex w-full flex-col gap-3
     lg:flex-row lg:items-center
-  ">
-    <input
-      type="text"
-      name="contactPerson"
-      value={formData.contactPerson}
-      onChange={handleChange}
-      placeholder="Your Name"
-      autoComplete="name"
-      className="
+  "
+          >
+            <input
+              type="text"
+              name="contactPerson"
+              value={formData.contactPerson}
+              onChange={handleChange}
+              placeholder="Your Name"
+              autoComplete="name"
+              className="
         h-14 w-full rounded-xl
         border border-slate-200
         bg-slate-50 px-4
@@ -216,16 +215,16 @@ export default function Form2() {
         focus:ring-4 focus:ring-[#042555]/10
         lg:flex-1
       "
-    />
+            />
 
-    <input
-      type="email"
-      name="email"
-      value={formData.email}
-      onChange={handleChange}
-      placeholder="Email Address"
-      autoComplete="email"
-      className="
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Email Address"
+              autoComplete="email"
+              className="
         h-14 w-full rounded-xl
         border border-slate-200
         bg-slate-50 px-4
@@ -238,16 +237,16 @@ export default function Form2() {
         focus:ring-4 focus:ring-[#042555]/10
         lg:flex-1
       "
-    />
+            />
 
-    <input
-      name="phone"
-      type="tel"
-      value={formData.phone}
-      onChange={handleChange}
-      placeholder="+91 XXXXX XXXXX"
-      autoComplete="tel"
-      className="
+            <input
+              name="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="+91 XXXXX XXXXX"
+              autoComplete="tel"
+              className="
         h-14 w-full rounded-xl
         border border-slate-200
         bg-slate-50 px-4
@@ -260,13 +259,13 @@ export default function Form2() {
         focus:ring-4 focus:ring-[#042555]/10
         lg:flex-1
       "
-    />
+            />
 
-    <select
-      name="product"
-      value={formData.product}
-      onChange={handleChange}
-      className="
+            <select
+              name="product"
+              value={formData.product}
+              onChange={handleChange}
+              className="
         h-14 w-full rounded-xl
         border border-slate-200
         bg-slate-50 px-4
@@ -278,20 +277,20 @@ export default function Form2() {
         focus:ring-4 focus:ring-[#042555]/10
         lg:flex-1
       "
-    >
-      <option value="">Select Product</option>
+            >
+              <option value="">Select Product</option>
 
-      {products.map((product) => (
-        <option key={product} value={product}>
-          {product}
-        </option>
-      ))}
-    </select>
+              {products.map((product) => (
+                <option key={product} value={product}>
+                  {product}
+                </option>
+              ))}
+            </select>
 
-    <button
-      type="submit"
-      disabled={loading}
-      className="
+            <button
+              type="submit"
+              disabled={loading}
+              className="
         group relative h-14 w-full shrink-0
         overflow-hidden rounded-xl
         bg-[#042555] px-7
@@ -305,66 +304,68 @@ export default function Form2() {
         disabled:opacity-60
         lg:w-auto lg:min-w-[130px]
       "
-    >
-      <span className="relative z-10 flex items-center justify-center gap-2">
-        {loading ? "Sending..." : "Send Enquiry"}
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {loading ? "Sending..." : "Send Enquiry"}
 
-        {!loading && (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-            />
-          </svg>
-        )}
-      </span>
-    </button>
-  </div>
+                {!loading && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                    />
+                  </svg>
+                )}
+              </span>
+            </button>
+          </div>
 
-  {/* ERROR */}
-  {error && (
-    <p className="mt-3 text-center text-sm font-medium text-red-500">
-      {error}
-    </p>
-  )}
+          {/* ERROR */}
+          {error && (
+            <p className="mt-3 text-center text-sm font-medium text-red-500">
+              {error}
+            </p>
+          )}
 
-  {/* SUCCESS */}
-  {success && (
-    <p className="mt-3 text-center text-sm font-medium text-green-600">
-      Thank you! Your enquiry has been submitted successfully.
-    </p>
-  )}
+          {/* SUCCESS */}
+          {success && (
+            <p className="mt-3 text-center text-sm font-medium text-green-600">
+              Thank you! Your enquiry has been submitted successfully.
+            </p>
+          )}
 
-  {/* BOTTOM TRUST TEXT */}
-  <div className="
+          {/* BOTTOM TRUST TEXT */}
+          <div
+            className="
     mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2
     border-t border-slate-100 pt-3
     text-xs text-slate-500
-  ">
-    <span className="flex items-center font-bold gap-1.5">
-      <span className="text-green-600">✓</span>
-      Quick Response
-    </span>
+  "
+          >
+            <span className="flex items-center font-bold gap-1.5">
+              <span className="text-green-600">✓</span>
+              Quick Response
+            </span>
 
-    <span className="flex items-center font-bold gap-1.5">
-      <span className="text-green-600 font-bold">✓</span>
-      Expert Assistance
-    </span>
+            <span className="flex items-center font-bold gap-1.5">
+              <span className="text-green-600 font-bold">✓</span>
+              Expert Assistance
+            </span>
 
-    <span className="flex items-center font-bold gap-1.5">
-      <span className="text-green-600">✓</span>
-      Secure Enquiry
-    </span>
-  </div>
-</form>
+            <span className="flex items-center font-bold gap-1.5">
+              <span className="text-green-600">✓</span>
+              Secure Enquiry
+            </span>
+          </div>
+        </form>
       </div>
     </section>
   );

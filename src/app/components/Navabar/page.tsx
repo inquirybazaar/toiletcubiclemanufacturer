@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   ChevronDown,
   ArrowRight,
@@ -9,13 +9,13 @@ import {
   ArrowUpRight,
   Phone,
   ShoppingCart,
-} from 'lucide-react';
-import Link from 'next/link';
-import { allProducts } from '@/data';
-import PopupForm from '@/components/PopupForm';
-import CartSidebar from '@/components/CartSidebar';
-import Image from 'next/image';
-import { handleCallClick } from '@/lib/track';
+} from "lucide-react";
+import Link from "next/link";
+import { allProducts } from "@/data";
+import PopupForm from "@/components/PopupForm";
+import CartSidebar from "@/components/CartSidebar";
+import Image from "next/image";
+import { handleCallClick } from "@/lib/track";
 
 type CartItem = {
   id: string | number;
@@ -45,7 +45,6 @@ export default function Navbar() {
           queueMicrotask(() => setCartItems(parsed as CartItem[]));
         }
       }
-
     } catch (error) {
       console.error("Failed to load cart:", error);
     } finally {
@@ -99,14 +98,14 @@ export default function Navbar() {
       items.map((item) =>
         String(item.id) === String(id)
           ? { ...item, quantity: Math.max(1, quantity) }
-          : item
-      )
+          : item,
+      ),
     );
   };
 
   const removeItem = (id: CartItem["id"]) => {
     setCartItems((items) =>
-      items.filter((item) => String(item.id) !== String(id))
+      items.filter((item) => String(item.id) !== String(id)),
     );
   };
 
@@ -122,9 +121,9 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -139,13 +138,13 @@ export default function Navbar() {
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     }
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
@@ -173,9 +172,7 @@ export default function Navbar() {
 
         <span className="text-[#f5bd24]">✦</span>
 
-        <span className="opacity-85 ml-1">
-          Where Hygiene Meets Design
-        </span>
+        <span className="opacity-85 ml-1">Where Hygiene Meets Design</span>
 
         <span className="opacity-30">|</span>
 
@@ -192,7 +189,6 @@ export default function Navbar() {
           onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
           className="inline-flex items-center gap-1.5 text-[#f5bd24] hover:text-white transition-colors font-bold"
         >
-
           +91 98737 35713
         </a>
       </div>
@@ -202,10 +198,11 @@ export default function Navbar() {
       ===================================================== */}
 
       <header
-        className={`relative z-50 w-full transition-all duration-500 sticky top-0 md:top-[32px] font-sans ${scrolled
-          ? 'bg-white/97 backdrop-blur-2xl shadow-[0_4px_30px_rgba(13,36,97,0.12)] border-b border-[#0d2461]/10'
-          : 'bg-white border-b border-[#0d2461]/8'
-          }`}
+        className={`relative z-50 w-full transition-all duration-500 sticky top-0 md:top-[32px] font-sans ${
+          scrolled
+            ? "bg-white/97 backdrop-blur-2xl shadow-[0_4px_30px_rgba(13,36,97,0.12)] border-b border-[#0d2461]/10"
+            : "bg-white border-b border-[#0d2461]/8"
+        }`}
       >
         {/* Gold accent line */}
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#f5bd24] to-transparent opacity-80" />
@@ -273,7 +270,6 @@ export default function Navbar() {
               className="px-3 sm:px-3.5 py-1.5 rounded-lg hover:bg-[#0d2461]/6 transition-all duration-200 relative group"
             >
               Home
-
               <span className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#f5bd24] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full" />
             </Link>
 
@@ -355,7 +351,6 @@ export default function Navbar() {
               className="px-3 sm:px-3.5 py-1.5 rounded-lg text-nowrap hover:bg-[#0d2461]/6 transition-all duration-200 relative group"
             >
               Contact Us
-
               <span className="absolute bottom-0.5 left-3 right-3 h-[2px] bg-[#f5bd24] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 rounded-full" />
             </Link>
 
@@ -396,7 +391,8 @@ export default function Navbar() {
               Get in Touch
             </button>
 
-            <button onClick={() => setCartOpen(true)}
+            <button
+              onClick={() => setCartOpen(true)}
               className="group relative inline-flex items-center gap-2 bg-[#0d2461] text-white px-2 py-2 text-[14px] font-bold rounded-lg transition-all duration-300 hover:shadow-[0_8px_30px_rgba(13,36,97,0.35)] hover:-translate-y-0.5 active:translate-y-0"
             >
               {/* <span className="et-0 bg-gradient-to-r from-transparent via-[#f5bd24]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" /> */}
@@ -439,7 +435,8 @@ export default function Navbar() {
               Get a Quote
             </button>
 
-            <button onClick={() => setCartOpen(true)}
+            <button
+              onClick={() => setCartOpen(true)}
               className="group relative inline-flex items-center gap-2 bg-[#0d2461] text-white px-2 py-2 text-[14px] font-bold rounded-lg transition-all duration-300 hover:shadow-[0_8px_30px_rgba(13,36,97,0.35)] hover:-translate-y-0.5 active:translate-y-0"
             >
               {/* <span className="et-0 bg-gradient-to-r from-transparent via-[#f5bd24]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" /> */}
@@ -498,9 +495,10 @@ export default function Navbar() {
             duration-300
             ease-out
 
-            ${mobileMenuOpen
-              ? 'opacity-100 translate-y-0 visible'
-              : 'opacity-0 -translate-y-3 invisible pointer-events-none'
+            ${
+              mobileMenuOpen
+                ? "opacity-100 translate-y-0 visible"
+                : "opacity-0 -translate-y-3 invisible pointer-events-none"
             }
           `}
         >
@@ -718,10 +716,7 @@ export default function Navbar() {
         clearCart={clearCart}
       />
 
-      <PopupForm
-        isOpen={open}
-        onClose={() => setOpen(false)}
-      />
+      <PopupForm isOpen={open} onClose={() => setOpen(false)} />
     </>
   );
 }

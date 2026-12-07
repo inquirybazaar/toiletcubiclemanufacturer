@@ -8,21 +8,15 @@ export async function GET() {
   try {
     await connect();
 
-    const blogs = await Blog
-      .find()
-      .sort({ createdAt: -1 });
+    const blogs = await Blog.find().sort({ createdAt: -1 });
 
     return Response.json(blogs);
   } catch (error) {
     console.error("GET /api/blog:", error);
 
-    return Response.json(
-      { error: "Failed to fetch blogs" },
-      { status: 500 }
-    );
+    return Response.json({ error: "Failed to fetch blogs" }, { status: 500 });
   }
 }
-
 
 // POST /api/blog
 export async function POST(req) {
@@ -46,7 +40,7 @@ export async function POST(req) {
         {
           error: "Title, permalink and date are required",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -92,7 +86,6 @@ export async function POST(req) {
     return Response.json(blog, {
       status: 201,
     });
-
   } catch (error) {
     console.error("POST /api/blog error:", error);
 
@@ -108,7 +101,7 @@ export async function POST(req) {
       },
       {
         status: 500,
-      }
+      },
     );
   }
 }

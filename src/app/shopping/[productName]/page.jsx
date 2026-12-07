@@ -1,22 +1,20 @@
-import React from 'react';
-import ProjectDetail from './Product';
-import { shoppingProducts } from '../../../shopping.js';
-
+import React from "react";
+import ProjectDetail from "./Product";
+import { shoppingProducts } from "../../../shopping.js";
 
 export async function generateMetadata({ params }) {
   const { productName } = await params;
-  console.log(productName)
-  console.log(shoppingProducts)
+  console.log(productName);
+  console.log(shoppingProducts);
 
-
-const project = shoppingProducts.find(
-  (product) => product.slug === productName
-);
+  const project = shoppingProducts.find(
+    (product) => product.slug === productName,
+  );
 
   if (!project) {
     return {
-      title: 'Product Not Found',
-      description: 'The requested product could not be found.',
+      title: "Product Not Found",
+      description: "The requested product could not be found.",
     };
   }
 
@@ -35,11 +33,11 @@ const project = shoppingProducts.find(
         `Explore ${project.name} from our premium restroom partition collection.`,
       images: project.image
         ? [
-          {
-            url: project.image,
-            alt: project.name,
-          },
-        ]
+            {
+              url: project.image,
+              alt: project.name,
+            },
+          ]
         : [],
     },
   };

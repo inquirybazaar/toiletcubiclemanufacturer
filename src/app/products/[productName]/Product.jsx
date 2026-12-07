@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Phone, Plus, Minus, Quote, FileText, } from "lucide-react";
+import { ArrowRight, Phone, Plus, Minus, Quote, FileText } from "lucide-react";
 import Navbar from "@/app/components/Navabar/page";
 import FooterSection from "@/app/components/Footer/page";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -44,7 +44,6 @@ export default function ProjectDetail() {
     ["100%", "70%", "15%", "0%"],
   );
 
-
   const addToCart = (product) => {
     try {
       const saved = localStorage.getItem("megha-cart");
@@ -62,21 +61,18 @@ export default function ProjectDetail() {
       };
 
       const existing = cart.find(
-        (item) => String(item.id) === String(productId)
+        (item) => String(item.id) === String(productId),
       );
 
       const updatedCart = existing
         ? cart.map((item) =>
-          String(item.id) === String(productId)
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        )
+            String(item.id) === String(productId)
+              ? { ...item, quantity: item.quantity + 1 }
+              : item,
+          )
         : [...cart, cartProduct];
 
-      localStorage.setItem(
-        "megha-cart",
-        JSON.stringify(updatedCart)
-      );
+      localStorage.setItem("megha-cart", JSON.stringify(updatedCart));
 
       // Notify the checkout page and navbar immediately.
       window.dispatchEvent(new Event("megha-cart-updated"));
@@ -99,21 +95,21 @@ export default function ProjectDetail() {
       const productId = project.id ?? project.slug;
 
       const existingProduct = cart.find(
-        (item) => String(item.id) === String(productId)
+        (item) => String(item.id) === String(productId),
       );
 
       const checkoutItems = existingProduct
         ? cart
         : [
-          ...cart,
-          {
-            id: productId,
-            name: project.name,
-            price: Number(project.price ?? 0),
-            image: project.image || "",
-            quantity: 1,
-          },
-        ];
+            ...cart,
+            {
+              id: productId,
+              name: project.name,
+              price: Number(project.price ?? 0),
+              image: project.image || "",
+              quantity: 1,
+            },
+          ];
 
       setCartItems(checkoutItems);
       setCheckoutOpen(true);
@@ -133,7 +129,6 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen bg-[#faf9f6] text-blue-900 font-sans flex flex-col">
-
         <main className="flex-1 flex items-center justify-center px-6 py-20">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-blue-950 mb-4">
@@ -253,10 +248,11 @@ export default function ProjectDetail() {
                     <Link
                       key={category.slug}
                       href={`/products#${category.slug}`}
-                      className={`px-5 py-4 text-sm font-semibold flex justify-between items-center rounded-xl transition-all ${isActiveCategory
-                        ? "bg-[#0d2461] text-white shadow-md"
-                        : "bg-white border border-blue-100 text-blue-950 hover:bg-blue-50/60"
-                        }`}
+                      className={`px-5 py-4 text-sm font-semibold flex justify-between items-center rounded-xl transition-all ${
+                        isActiveCategory
+                          ? "bg-[#0d2461] text-white shadow-md"
+                          : "bg-white border border-blue-100 text-blue-950 hover:bg-blue-50/60"
+                      }`}
                     >
                       <span>{category.categoryName}</span>
 
@@ -306,7 +302,9 @@ export default function ProjectDetail() {
 
                     <a
                       href="tel:+919873735716"
-                      onClick={() => handleCallClick({ source: "Website", obj: "N/A" })}
+                      onClick={() =>
+                        handleCallClick({ source: "Website", obj: "N/A" })
+                      }
                       className="hover:text-white transition-colors font-medium text-white"
                     >
                       +91 9873735716
@@ -510,10 +508,11 @@ export default function ProjectDetail() {
                       <button
                         type="button"
                         onClick={() => setDimensionType("regular")}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${dimensionType === "regular"
-                          ? "bg-[#0d2461] text-white"
-                          : "text-blue-900 hover:bg-blue-50"
-                          }`}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+                          dimensionType === "regular"
+                            ? "bg-[#0d2461] text-white"
+                            : "text-blue-900 hover:bg-blue-50"
+                        }`}
                       >
                         Regular
                       </button>
@@ -521,10 +520,11 @@ export default function ProjectDetail() {
                       <button
                         type="button"
                         onClick={() => setDimensionType("speciallyAbled")}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${dimensionType === "speciallyAbled"
-                          ? "bg-[#0d2461] text-white"
-                          : "text-blue-900 hover:bg-blue-50"
-                          }`}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
+                          dimensionType === "speciallyAbled"
+                            ? "bg-[#0d2461] text-white"
+                            : "text-blue-900 hover:bg-blue-50"
+                        }`}
                       >
                         Specially Abled
                       </button>
@@ -559,10 +559,11 @@ export default function ProjectDetail() {
                   {project.keyFeatures?.map((feature, index) => (
                     <div
                       key={index}
-                      className={`rounded-xl transition-all duration-300 overflow-hidden ${openAccordion === index
-                        ? "bg-blue-50/90 border border-blue-200 shadow-sm"
-                        : "bg-white border border-blue-100 hover:border-blue-300"
-                        }`}
+                      className={`rounded-xl transition-all duration-300 overflow-hidden ${
+                        openAccordion === index
+                          ? "bg-blue-50/90 border border-blue-200 shadow-sm"
+                          : "bg-white border border-blue-100 hover:border-blue-300"
+                      }`}
                     >
                       <button
                         onClick={() =>
@@ -571,10 +572,11 @@ export default function ProjectDetail() {
                         className="w-full px-5 py-4 flex justify-between items-center text-left"
                       >
                         <span
-                          className={`font-semibold text-sm sm:text-[15px] ${openAccordion === index
-                            ? "text-[#0d2461] font-bold"
-                            : "text-blue-950"
-                            }`}
+                          className={`font-semibold text-sm sm:text-[15px] ${
+                            openAccordion === index
+                              ? "text-[#0d2461] font-bold"
+                              : "text-blue-950"
+                          }`}
                         >
                           {feature.name}
                         </span>
@@ -593,10 +595,11 @@ export default function ProjectDetail() {
                       </button>
 
                       <div
-                        className={`px-5 overflow-hidden transition-all duration-300 ease-in-out ${openAccordion === index
-                          ? "max-h-40 pb-4 opacity-100"
-                          : "max-h-0 opacity-0"
-                          }`}
+                        className={`px-5 overflow-hidden transition-all duration-300 ease-in-out ${
+                          openAccordion === index
+                            ? "max-h-40 pb-4 opacity-100"
+                            : "max-h-0 opacity-0"
+                        }`}
                       >
                         <p className="text-blue-900/80 text-xs sm:text-sm leading-relaxed">
                           {feature.description}
@@ -671,9 +674,11 @@ export default function ProjectDetail() {
           </div>
         )}
 
-        {project?.shapes && (<h2 className="font-bold text-center text-blue-950 text-2xl md:text-4xl mt-5 mb-4">
-          Differnt Types Of Shape
-        </h2>)}
+        {project?.shapes && (
+          <h2 className="font-bold text-center text-blue-950 text-2xl md:text-4xl mt-5 mb-4">
+            Differnt Types Of Shape
+          </h2>
+        )}
 
         {project?.shapes && (
           <div className="w-full md:h-[500px] flex items-center justify-center bg- rounded-2xl overflow-hidden">

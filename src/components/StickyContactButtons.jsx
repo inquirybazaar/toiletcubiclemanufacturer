@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -36,13 +35,10 @@ const StickyContactButtons = () => {
       bg: "#2563eb",
       hoverBg: "#1d4ed8",
     },
-    
   ];
 
   // Hide the last call button on shopping pages
-  const visibleButtons = isShoppingPage
-    ? buttons.slice(0, 2)
-    : buttons;
+  const visibleButtons = isShoppingPage ? buttons.slice(0, 2) : buttons;
 
   return (
     <div className="fixed bottom-6 right-5 z-[9999] flex flex-col items-end gap-3">
