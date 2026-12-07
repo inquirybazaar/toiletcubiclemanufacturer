@@ -58,12 +58,12 @@ export default function FAQ({ city = "Delhi" }) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#f8faf9] px-4 py-16 font-sans text-[#142b3a] antialiased sm:px-8 sm:py-24">
+    <section className="relative overflow-hidden bg-[#f8faf9] px-4 py-6 font-sans text-[#142b3a] antialiased sm:px-8 sm:py-12">
       {/* Decorative background */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#F5BD24]/[0.035]" />
       <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#F5BD24]/[0.035]" />
 
-      <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-6 md:gap-10 lg:grid-cols-12 lg:gap-14">
         {/* LEFT COLUMN */}
         <div className="lg:col-span-5">
           <div className="flex flex-col space-y-8 lg:sticky lg:top-24">
@@ -74,12 +74,12 @@ export default function FAQ({ city = "Delhi" }) {
                 Frequently Asked Questions
               </span>
 
-              <h2 className="text-[34px] font-bold leading-[1.15] tracking-tight text-[#142b3a] sm:text-[43px] lg:text-[48px]">
+              <h2 className="text-3xl font-bold leading-[1.15] tracking-tight text-[#142b3a] sm:text-[43px] lg:text-[48px]">
                 Everything You Need to Know About Commercial Toilet Cubicles in{" "}
                 <span className="text-[#F5BD24]">{city}</span>
               </h2>
 
-              <p className="max-w-[490px] text-sm leading-8 text-[#68747b] sm:text-base">
+              <p className="max-w-[490px] text-sm leading-6 text-[#68747b] sm:text-base">
                 Find answers to common questions about commercial toilet
                 cubicles, materials, customization and projects. Learn more
                 about restroom partition solutions from Megha Systems.
@@ -124,7 +124,7 @@ export default function FAQ({ city = "Delhi" }) {
             </div>
 
             {/* Small information card */}
-            <div className="flex items-center gap-4 rounded-2xl border border-[#e5ece8] bg-white p-5">
+            <div className="flex items-center gap-4 rounded-2xl border border-[#e5ece8] bg-white p-3 md:p-5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#dcefed] text-[#F5BD24]">
                 <Sparkles size={22} />
               </div>
@@ -143,7 +143,7 @@ export default function FAQ({ city = "Delhi" }) {
         </div>
 
         {/* RIGHT COLUMN - FAQ ACCORDION */}
-        <div className="flex flex-col space-y-4 pt-1 lg:col-span-7">
+        <div className="flex flex-col space-y-3 md:space-y-4 pt-1 lg:col-span-7">
           {faqs.map((faq, index) => {
             const isOpen = openId === faq.id;
 
@@ -180,10 +180,10 @@ export default function FAQ({ city = "Delhi" }) {
                         type="button"
                         onClick={() => toggleFAQ(faq.id)}
                         aria-expanded="true"
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[16px] bg-[#142b3a] px-5 py-5 text-left text-white transition-colors hover:bg-[#F5BD24] sm:px-6 sm:py-6"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[16px] bg-[#142b3a] p-4 text-left text-white transition-colors hover:bg-[#F5BD24] sm:px-6 sm:py-6"
                       >
                         <span className="flex items-start gap-3 text-sm font-semibold leading-6 tracking-tight sm:gap-4 sm:text-base lg:text-lg">
-                          <span className="shrink-0 text-xs font-bold text-[#80d4c9] sm:text-sm">
+                          <span className="shrink-0 mt-1 md:mt-0 text-xs font-bold text-[#80d4c9] sm:text-sm">
                             {String(index + 1).padStart(2, "0")}
                           </span>
 
@@ -221,10 +221,10 @@ export default function FAQ({ city = "Delhi" }) {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 py-6 sm:px-7 sm:py-7">
+                        <div className="p-5 sm:px-7 sm:py-7">
                           <div className="mb-4 h-[2px] w-12 rounded-full bg-[#F5BD24]" />
 
-                          <p className="text-sm font-normal leading-8 text-[#68747b] sm:text-[15px]">
+                          <p className="text-sm font-normal leading-6 text-[#68747b] sm:text-[15px]">
                             {faq.answer}
                           </p>
                         </div>

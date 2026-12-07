@@ -69,7 +69,7 @@ export default function Afforable({ city }) {
               </p>
 
               {/* Paragraph */}
-              <p className="mt-5 text-base  text-[#555] sm:text-lg">
+              <p className="mt-3 md:mt-5 text-base  text-[#555] sm:text-lg">
                 Every job is not the same. That is why we plan the cubicles
                 based on what you actually need. We look at the space on site,
                 how many compartments you want, what material you prefer, and
@@ -77,7 +77,7 @@ export default function Afforable({ city }) {
               </p>
 
               {/* Remaining Content */}
-              <p className="mt-7 text-base  text-[#555] sm:text-lg">
+              <p className="mt-3 md:mt-5 text-base  text-[#555] sm:text-lg">
                 These cubicles fit many places. You can use them in{" "}
                 <strong className="font-semibold text-[#222]">
                   offices, schools, hospitals, hotels, shopping malls,

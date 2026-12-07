@@ -25,7 +25,7 @@ export default function HeroC({ city }) {
       <div className="absolute bottom-0 left-0 h-[280px] w-[280px] rounded-full bg-[#f5bd24]/10 blur-[100px]" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[1536px] items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto flex min-h-[520px] max-w-[1536px] items-center justify-center md:px-5 py-20 text-center sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
@@ -40,7 +40,7 @@ export default function HeroC({ city }) {
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl flex font-extrabold flex-wrap justify-center text-nowrap  leading-[0.9]  text-white sm:text-6xl">
+          <h1 className="text-3xl flex font-extrabold flex-wrap justify-center  leading-[0.9]  text-white sm:text-6xl">
             Commercial Toilet Cubicle
             <span className="text-[#f5bd24] ml-4">Manufacturer in {city}</span>
           </h1>

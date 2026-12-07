@@ -98,7 +98,7 @@ export default function WorkingSector({ city }) {
         </div>
 
         {/* SWIPER */}
-        <div className="mt-10">
+        <div className="mt-5 md:mt-10">
           <Swiper
             modules={[Autoplay]}
             spaceBetween={16}
