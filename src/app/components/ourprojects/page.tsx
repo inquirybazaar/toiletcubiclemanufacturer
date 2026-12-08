@@ -1,8 +1,14 @@
+
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Phone, X } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Phone,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { handleCallClick } from "@/lib/track";
@@ -64,60 +70,85 @@ const projects: Project[] = [
   },
 ];
 
+const imageSizes =
+  "(max-width: 1023px) 100vw, (max-width: 1400px) 45vw, 548px";
+
 export default function OurProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<Project | null>(null);
 
   const openProject = (project: Project) => {
     setSelectedProject(project);
-    document.body.style.overflow = "hidden";
   };
 
   const closeProject = () => {
     setSelectedProject(null);
-    document.body.style.overflow = "";
   };
+
+  // Handle modal scroll lock and Escape key
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <>
       <section
-        className="w-full overflow-hidden bg-white px-6 py-6 md:py-12 md:px-12 lg:px-16 xl:px-20"
+        className="w-full overflow-hidden bg-white px-6 py-6 md:px-12 md:py-12 lg:px-16 xl:px-20"
         style={{
           fontFamily: "var(--font-jakarta), 'Helvetica Neue', sans-serif",
         }}
       >
         <div className="mx-auto max-w-[1400px]">
           <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2 xl:gap-x-20">
-            {/* =====================================================
-                LEFT COLUMN
-            ===================================================== */}
+
+            {/* LEFT COLUMN */}
             <div className="flex flex-col justify-between gap-5">
-              {/* Heading */}
               <div className="pt-2">
                 <span className="mb-4 block text-[10px] font-bold uppercase tracking-[0.4em] text-neutral-400">
                   OUR CATEGORIES
                 </span>
 
                 <h2 className="mb-5 text-[2.6rem] leading-[1.08] tracking-[-0.02em] text-neutral-900 sm:text-5xl">
-                  <span className="font-light text-neutral-500">Solutions</span>{" "}
+                  <span className="font-light text-neutral-500">
+                    Solutions
+                  </span>{" "}
                   <span className="font-extrabold">for</span>
                   <br />
-                  <span className="font-extrabold">Every Washroom.</span>
+                  <span className="font-extrabold">
+                    Every Washroom.
+                  </span>
                 </h2>
 
-                <p className="max-w-xl text-[15px] font-normal leading-[1.75] text-neutral-500">
-                  Explore a complete range of toilet cubicle systems, from
-                  everyday commercial applications to premium spaces, kids&apos;
-                  washrooms, urinal partitions, and essential hardware.
+                <p className="max-w-xl text-[15px] leading-[1.75] text-neutral-500">
+                  Explore a complete range of toilet cubicle systems,
+                  from everyday commercial applications to premium spaces,
+                  kids&apos; washrooms, urinal partitions, and essential
+                  hardware.
                 </p>
               </div>
 
-              {/* Project 02 Image */}
               <CategoryImage
                 project={projects[0]}
                 onClick={() => openProject(projects[0])}
               />
 
-              {/* Project 01 Info */}
               <ProjectInfo project={projects[0]} />
 
               {/* CTA */}
@@ -130,17 +161,18 @@ export default function OurProjectsSection() {
                     Let&apos;s Build Your Next Washroom.
                   </h3>
 
-                  <p className="text-[13px] font-normal leading-[1.75] text-neutral-400">
+                  <p className="text-[13px] leading-[1.75] text-neutral-500">
                     From concept and customization to manufacturing and
-                    installation, Megha Systems delivers complete toilet cubicle
-                    solutions built around your space, requirements, and vision.
+                    installation, Megha Systems delivers complete toilet
+                    cubicle solutions built around your space, requirements,
+                    and vision.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 border-t border-neutral-300/60 pt-5">
                   <Link
                     href="/contact-us"
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-400 px-6 py-3 text-xs font-bold uppercase tracking-widest text-neutral-900 transition-all duration-300 hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-full border border-neutral-400 px-6 py-3 text-xs font-bold uppercase tracking-widest text-neutral-900 transition-colors duration-300 hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
                   >
                     Start Your Project
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -152,26 +184,34 @@ export default function OurProjectsSection() {
                     </div>
 
                     <div>
-                      <span className="block text-[10px] uppercase tracking-widest text-neutral-400">
+                      <span className="block text-[10px] uppercase tracking-widest text-neutral-500">
                         Talk to Our Experts
                       </span>
 
                       <a
                         href="tel:+919873735713"
                         onClick={() =>
-                          handleCallClick({ source: "Website", obj: "N/A" })
+                          handleCallClick({
+                            source: "Website",
+                            obj: "N/A",
+                          })
                         }
-                        className="text-sm font-bold text-neutral-900 transition-colors hover:text-neutral-600"
+                        className="text-sm font-bold text-neutral-900 hover:text-neutral-600"
                       >
                         +91 9873735713
                       </a>
+
                       <br className="md:hidden" />
+
                       <a
                         href="tel:+919873735716"
                         onClick={() =>
-                          handleCallClick({ source: "Website", obj: "N/A" })
+                          handleCallClick({
+                            source: "Website",
+                            obj: "N/A",
+                          })
                         }
-                        className="text-sm font-bold md:ml-2 text-neutral-900 transition-colors hover:text-neutral-600"
+                        className="text-sm font-bold text-neutral-900 hover:text-neutral-600 md:ml-2"
                       >
                         +91 9873735716
                       </a>
@@ -181,35 +221,28 @@ export default function OurProjectsSection() {
               </div>
             </div>
 
-            {/* =====================================================
-                RIGHT COLUMN
-            ===================================================== */}
+            {/* RIGHT COLUMN */}
             <div className="mt-10 flex flex-col gap-10 lg:mt-0">
-              {/* Project 01 Image */}
               <CategoryImage
                 project={projects[1]}
                 onClick={() => openProject(projects[1])}
               />
 
-              {/* Project 02 Info */}
               <ProjectInfo project={projects[1]} />
 
-              {/* Project 03 Image */}
               <CategoryImage
                 project={projects[2]}
                 onClick={() => openProject(projects[2])}
               />
 
-              {/* Project 03 Info */}
               <ProjectInfo project={projects[2]} />
             </div>
+
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          CATEGORY POPUP
-      ========================================================= */}
+      {/* CATEGORY MODAL */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -224,77 +257,37 @@ export default function OurProjectsSection() {
             }}
           >
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 30,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-                scale: 0.96,
-              }}
-              transition={{
-                duration: 0.3,
-                ease: [0.21, 0.47, 0.32, 0.98],
-              }}
-              className="
-                relative
-                max-h-[90vh]
-                w-full
-                max-w-[1000px]
-                overflow-hidden
-                rounded-[24px]
-                bg-white
-                shadow-[0_30px_100px_rgba(0,0,0,0.25)]
-              "
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 15, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              className="relative max-h-[90vh] w-full max-w-[1000px] overflow-hidden rounded-[24px] bg-white shadow-[0_30px_100px_rgba(0,0,0,0.25)]"
             >
-              {/* Close Button */}
               <button
                 type="button"
                 onClick={closeProject}
-                aria-label="Close"
-                className="
-                  absolute
-                  right-4
-                  top-4
-                  z-20
-                  flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-white/90
-                  text-neutral-900
-                  shadow-lg
-                  backdrop-blur
-                  transition-all
-                  hover:scale-105
-                  hover:bg-white
-                "
+                aria-label="Close project details"
+                className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-lg transition-colors hover:bg-white"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <div className="grid max-h-[90vh] grid-cols-1 overflow-y-auto lg:grid-cols-2">
-                {/* Image */}
-                <div className="relative min-h-[280px] overflow-hidden bg-neutral-100 lg:min-h-[600px]">
+
+                {/* MODAL IMAGE */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100 lg:aspect-auto lg:min-h-[600px]">
                   <Image
-                    height={100}
-                    width={100}
                     src={selectedProject.image}
                     alt={selectedProject.title}
-                    unoptimized
-                    className="absolute inset-0 h-full w-full object-cover"
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 500px"
+                    quality={75}
+                    className="object-cover"
                   />
 
-                  {/* Image Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
                   <div className="absolute bottom-6 left-6">
@@ -304,13 +297,16 @@ export default function OurProjectsSection() {
                   </div>
                 </div>
 
-                {/* Content */}
+                {/* MODAL CONTENT */}
                 <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
                   <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#f0ad00]">
                     Megha Systems
                   </span>
 
-                  <h2 className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0d2461] sm:text-4xl">
+                  <h2
+                    id="project-modal-title"
+                    className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0d2461] sm:text-4xl"
+                  >
                     {selectedProject.title}
                   </h2>
 
@@ -320,10 +316,12 @@ export default function OurProjectsSection() {
                     {selectedProject.details}
                   </p>
 
-                  {/* Features */}
                   <div className="mt-7 space-y-3">
                     {selectedProject.features.map((feature) => (
-                      <div key={feature} className="flex items-center gap-3">
+                      <div
+                        key={feature}
+                        className="flex items-center gap-3"
+                      >
                         <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f5bd24]/15 text-[#0d2461]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                         </div>
@@ -335,34 +333,17 @@ export default function OurProjectsSection() {
                     ))}
                   </div>
 
-                  {/* CTA */}
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <a
                       href="tel:+919873735713"
                       onClick={() => {
-                        handleCallClick({ source: "Website", obj: "N/A" });
+                        handleCallClick({
+                          source: "Website",
+                          obj: "N/A",
+                        });
                         closeProject();
                       }}
-                      className="
-                        group
-                        inline-flex
-                        items-center
-                        justify-center
-                        gap-2
-                        rounded-full
-                        bg-[#0d2461]
-                        px-6
-                        py-3.5
-                        text-xs
-                        font-bold
-                        uppercase
-                        tracking-widest
-                        text-white
-                        transition-all
-                        hover:-translate-y-0.5
-                        hover:bg-[#102d7a]
-                        hover:shadow-lg
-                      "
+                      className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0d2461] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#102d7a]"
                     >
                       Get a Quote
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -371,24 +352,7 @@ export default function OurProjectsSection() {
                     <button
                       type="button"
                       onClick={closeProject}
-                      className="
-                        inline-flex
-                        items-center
-                        justify-center
-                        rounded-full
-                        border
-                        border-neutral-200
-                        px-6
-                        py-3.5
-                        text-xs
-                        font-bold
-                        uppercase
-                        tracking-widest
-                        text-neutral-700
-                        transition-all
-                        hover:border-neutral-900
-                        hover:bg-neutral-50
-                      "
+                      className="inline-flex items-center justify-center rounded-full border border-neutral-200 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-neutral-700 transition-colors hover:border-neutral-900 hover:bg-neutral-50"
                     >
                       Close
                     </button>
@@ -403,9 +367,7 @@ export default function OurProjectsSection() {
   );
 }
 
-/* =============================================================
-   CATEGORY IMAGE
-============================================================= */
+/* CATEGORY IMAGE */
 
 function CategoryImage({
   project,
@@ -415,72 +377,36 @@ function CategoryImage({
   onClick: () => void;
 }) {
   return (
-    <motion.button
+    <button
       type="button"
       onClick={onClick}
-      whileHover="hover"
-      initial="rest"
-      className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl bg-neutral-100 text-left"
+      aria-label={`View details about ${project.title}`}
+      className="group block w-full cursor-pointer overflow-hidden rounded-3xl bg-neutral-100 text-left"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
-        <motion.img
+        <Image
           src={project.image}
           alt={project.title}
-          variants={{
-            rest: {
-              scale: 1,
-            },
-            hover: {
-              scale: 1.05,
-            },
-          }}
-          transition={{
-            duration: 0.7,
-            ease: [0.21, 0.47, 0.32, 0.98],
-          }}
-          className="h-full w-full object-cover"
+          fill
+          sizes={imageSizes}
+          quality={75}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
 
-        {/* Dark overlay */}
-        <motion.div
-          variants={{
-            rest: {
-              opacity: 0,
-            },
-            hover: {
-              opacity: 1,
-            },
-          }}
-          transition={{ duration: 0.3 }}
-          className="absolute inset-0 bg-[#0d2461]/35"
-        />
+        {/* OVERLAY */}
+        <div className="absolute inset-0 bg-[#0d2461]/0 transition-colors duration-300 group-hover:bg-[#0d2461]/35" />
 
-        {/* Center View Button */}
-        <motion.div
-          variants={{
-            rest: {
-              opacity: 0,
-              scale: 0.85,
-              y: 10,
-            },
-            hover: {
-              opacity: 1,
-              scale: 1,
-              y: 0,
-            },
-          }}
-          transition={{ duration: 0.3 }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          <div className="rounded-full bg-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0d2461] shadow-xl">
+        {/* VIEW BUTTON */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
+          <span className="rounded-full bg-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#0d2461] shadow-xl">
             View Details
-          </div>
-        </motion.div>
+          </span>
+        </div>
 
-        {/* Bottom Category Name */}
+        {/* CATEGORY NAME */}
         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70">
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/80">
               Category {project.number}
             </span>
 
@@ -489,18 +415,16 @@ function CategoryImage({
             </h3>
           </div>
 
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0d2461]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0d2461]">
             <ArrowRight className="h-4 w-4" />
           </div>
         </div>
       </div>
-    </motion.button>
+    </button>
   );
 }
 
-/* =============================================================
-   PROJECT INFO
-============================================================= */
+/* PROJECT INFO */
 
 function ProjectInfo({ project }: { project: Project }) {
   return (

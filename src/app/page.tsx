@@ -14,7 +14,10 @@ const AuthorisedPartners = dynamic(
 );
 
 const OurProjectsSection = dynamic(
-  () => import("@/app/components/ourprojects/page")
+  () => import("@/app/components/ourprojects/page"),
+  {
+    loading: () => <div className="min-h-[500px]" />,
+  }
 );
 
 const AboutUs = dynamic(

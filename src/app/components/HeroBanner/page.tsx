@@ -453,17 +453,19 @@ export default function HeroSection() {
 
           <div
             className="
-              mt-5
-              grid
-              grid-cols-1
-              items-stretch
-              gap-4
-              md:gap-6
-              sm:mt-8
-              lg:h-[440px]
-              xl:h-[480px]
-              lg:grid-cols-[20%_minmax(0,1fr)]
-            "
+    mt-5
+    grid
+    grid-cols-1
+    items-stretch
+    gap-4
+    md:gap-6
+    sm:mt-8
+    lg:h-[440px]
+    lg:min-h-[440px]
+    xl:h-[480px]
+    xl:min-h-[480px]
+    lg:grid-cols-[20%_minmax(0,1fr)]
+  "
           >
             {/* =================================================
                 DESKTOP VIDEO
@@ -589,7 +591,6 @@ export default function HeroSection() {
                         alt={slide.alt}
                         fill
                         priority={index === 0}
-                        loading={index === 0 ? "eager" : "lazy"}
                         sizes="(max-width: 767px) 100vw, 80vw"
                         className="object-cover object-center"
                       />

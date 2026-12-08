@@ -1,10 +1,13 @@
+
 "use client";
+
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, FreeMode } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/free-mode";
+
 import Link from "next/link";
 import Image from "next/image";
 
@@ -39,6 +42,8 @@ export default function AuthorisedPartners() {
   return (
     <section className="overflow-hidden bg-[#f4f3ef] py-10 md:py-15">
       <div className="mx-auto w-full px-4 sm:px-6 md:px-10 lg:px-15">
+
+        {/* Heading */}
         <div className="mx-auto mb-5 max-w-[760px] text-center md:mb-8">
           <span className="mb-4 inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-neutral-500 md:text-xs">
             Authorised Channel Partner
@@ -58,14 +63,14 @@ export default function AuthorisedPartners() {
           </p>
         </div>
 
-        {/* ================= DESKTOP GRID ================= */}
+        {/* Desktop Grid */}
         <div className="hidden gap-4 md:grid md:grid-cols-3 xl:grid-cols-6">
           {partners.map((partner) => (
             <PartnerCard key={partner.name} partner={partner} />
           ))}
         </div>
 
-        {/* ================= MOBILE SWIPER ================= */}
+        {/* Mobile Slider */}
         <div className="md:hidden">
           <Swiper
             modules={[FreeMode, Autoplay]}
@@ -81,7 +86,7 @@ export default function AuthorisedPartners() {
               pauseOnMouseEnter: false,
             }}
             speed={700}
-            loop={true}
+            loop
             grabCursor
             className="!overflow-visible"
           >
@@ -92,6 +97,7 @@ export default function AuthorisedPartners() {
             ))}
           </Swiper>
         </div>
+
       </div>
     </section>
   );
@@ -101,73 +107,55 @@ function PartnerCard({ partner }) {
   return (
     <div
       className="
-                group relative
-                flex h-[240px]
-                lg:h-[300px]
-                flex-col
-                overflow-hidden
-                border border-[#deddd7]
-                bg-white
-                p-2
-                transition-all
-                duration-500
-
-                hover:-translate-y-1
-                hover:border-[#20201e]
-                hover:shadow-[0_15px_40px_rgba(0,0,0,0.07)]
-
-                md:h-[270px]
-                md:p-4
-            "
+        group relative flex h-[240px] flex-col
+        overflow-hidden border border-[#deddd7] bg-white p-2
+        transition-all duration-500
+        hover:-translate-y-1 hover:border-[#20201e]
+        hover:shadow-[0_15px_40px_rgba(0,0,0,0.07)]
+        md:h-[270px] md:p-4
+        lg:h-[300px]
+      "
     >
       {/* Top */}
-      <div className="flex items-center justify-between">
+      <div className="flex shrink-0 items-center justify-between">
         <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
           Authorised
         </span>
 
         <Link
-          href={"/projects"}
+          href="/projects"
+          aria-label={`View ${partner.name} projects`}
           className="
-                        flex h-7 w-7
-                        shrink-0
-                        items-center justify-center
-                        rounded-full
-                        border border-neutral-200
-                        text-xs text-neutral-400
-                        transition-all
-                        duration-500
-                        group-hover:rotate-45
-                        group-hover:border-neutral-800
-                        group-hover:text-neutral-800
-                    "
+            flex h-7 w-7 shrink-0 items-center justify-center
+            rounded-full border border-neutral-200
+            text-xs text-neutral-400 transition-all duration-500
+            group-hover:rotate-45 group-hover:border-neutral-800
+            group-hover:text-neutral-800
+          "
         >
           ↗
         </Link>
       </div>
 
       {/* Logo */}
-      <div className="flex flex-1 items-center justify-center py-6">
+      <div className="flex min-h-0 flex-1 items-center justify-center px-3 py-5">
         <Image
-          width={100}
-          height={100}
           src={partner.logo}
-          alt={`${partner.name}`}
+          alt={`${partner.name} logo`}
+          width={180}
+          height={100}
+          sizes="(max-width: 767px) 40vw, (max-width: 1279px) 25vw, 15vw"
           loading="lazy"
           className="
-                        block
-                       h-full w-full
-                        w-auto
-                        object-contain
-                        transition-all
-                        duration-500
-                        group-hover:scale-105
-                    "
+            h-[85px] w-full max-w-[170px] object-contain
+            transition-transform duration-500
+            group-hover:scale-105
+          "
         />
       </div>
 
       {/* Bottom */}
-      <div className="border-t border-neutral-100 pt-4">
+      <div className="shrink-0 border-t border-neutral-100 pt-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-medium tracking-tight text-[#181818] md:text-base">
             {partner.name}
@@ -179,19 +167,13 @@ function PartnerCard({ partner }) {
         </div>
       </div>
 
-      {/* Bottom Hover Line */}
+      {/* Hover Line */}
       <span
         className="
-                    absolute
-                    bottom-0
-                    left-0
-                    h-[2px]
-                    w-0
-                    bg-[#181818]
-                    transition-all
-                    duration-500
-                    group-hover:w-full
-                "
+          absolute bottom-0 left-0 h-[2px] w-0
+          bg-[#181818] transition-all duration-500
+          group-hover:w-full
+        "
       />
     </div>
   );
