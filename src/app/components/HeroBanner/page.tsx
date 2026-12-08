@@ -487,7 +487,22 @@ export default function HeroSection() {
                 lg:flex
               "
             >
+
               <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/poster.webp"
+                className="h-full w-full object-cover"
+              >
+                <source
+                  src="/assets/video/meg (1).mp4"
+                  type="video/mp4"
+                />
+              </video>
+              {/* <video
                 src="/assets/video/meg (1).mp4"
                 autoPlay
                 muted
@@ -496,7 +511,7 @@ export default function HeroSection() {
                 preload="metadata"
                 className="h-full w-full object-cover"
                 aria-hidden="true"
-              />
+              /> */}
             </div>
 
             {/* =================================================
@@ -579,40 +594,22 @@ export default function HeroSection() {
                   >
                     {/* DESKTOP IMAGE */}
 
-                    <Image
-                      src={slide.src}
-                      alt={slide.alt}
-                      fill
-                      priority={index === 0}
-                      loading={index === 0 ? "eager" : "lazy"}
-                      sizes="
-                        (max-width: 767px) 0px,
-                        (max-width: 1199px) 80vw,
-                        80vw
-                      "
-                      className="
-                        hidden
-                        object-cover
-                        object-center
-                        md:block
-                      "
-                    />
+                    <picture className="absolute inset-0 block h-full w-full">
+                      <source
+                        media="(max-width: 767px)"
+                        srcSet={slide.mobileSrc}
+                      />
 
-                    {/* MOBILE IMAGE */}
-
-                    <Image
-                      src={slide.mobileSrc}
-                      alt={slide.alt}
-                      fill
-                      priority={index === 0}
-                      loading={index === 0 ? "eager" : "lazy"}
-                      sizes="100vw"
-                      className="
-                        object-cover
-                        object-center
-                        md:hidden
-                      "
-                    />
+                      <Image
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        priority={index === 0}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        sizes="(max-width: 767px) 100vw, 80vw"
+                        className="object-cover object-center"
+                      />
+                    </picture>
 
                     {/* OVERLAY */}
 
