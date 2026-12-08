@@ -17,9 +17,7 @@ const geistMono = Geist_Mono({
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  preload: true,
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -77,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script
           id="google-tag-manager"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-TX2VFRKX"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
 
         <Script id="google-tag-manager-init" strategy="beforeInteractive">
@@ -89,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
 
         {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="lazyOnload">
+        <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){
