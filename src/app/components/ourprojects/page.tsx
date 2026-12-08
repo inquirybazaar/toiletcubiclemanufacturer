@@ -22,7 +22,7 @@ const projects: Project[] = [
     title: "Luxury Toilet Cubicles",
     description:
       "Created for premium environments, our luxury cubicles bring together sophisticated finishes, premium materials, and precision detailing to make every washroom feel considered.",
-    image: "/WhatsApp Image 2026-09-14 at 6.17.59 PM.jpeg",
+    image: "/prod.webp",
     details:
       "Our luxury toilet cubicles are designed for premium commercial and hospitality environments where aesthetics, durability, and attention to detail matter. We offer refined finishes and practical configurations that create a sophisticated washroom experience.",
     features: [
@@ -37,7 +37,7 @@ const projects: Project[] = [
     title: "Urinal Modesty Panels",
     description:
       "Our urinal cubicle solutions are designed for busy washrooms, combining smart space utilization, durable construction, and easy maintenance.",
-    image: "/uniNew.jpeg",
+    image: "/uniNew.webp",
     details:
       "Megha Systems urinal partitions provide privacy and efficient space utilization for commercial, institutional, and high-traffic washrooms. Our systems are manufactured using durable materials designed for regular use and easy maintenance.",
     features: [

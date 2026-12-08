@@ -531,7 +531,7 @@ export default function HeroSection() {
                 lg:hidden
               "
             >
-              <video
+              {/* <video
                 src="/assets/video/CLIP 4 COMPRESSED.mp4"
                 autoPlay
                 muted
@@ -540,7 +540,22 @@ export default function HeroSection() {
                 preload="metadata"
                 className="h-full w-full object-cover"
                 aria-hidden="true"
-              />
+              /> */}
+
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster="/poster-2.webp"
+                className="h-full w-full object-cover"
+              >
+                <source
+                  src="/assets/video/CLIP 4 COMPRESSED.mp4"
+                  type="video/mp4"
+                />
+              </video>
             </div>
 
             {/* =================================================
