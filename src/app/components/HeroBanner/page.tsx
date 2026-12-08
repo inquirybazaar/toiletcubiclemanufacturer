@@ -1,13 +1,6 @@
-
 "use client";
 
-import React, {
-  memo,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +15,6 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
 
 import PopupForm from "@/components/PopupForm";
 
@@ -40,6 +32,7 @@ const HERO_SLIDES = [
     mobileSrc: "/appleMF.webp",
     alt: "Apple BKC Architectural Toilet Cubicle Showcase",
   },
+
   {
     id: 2,
     title: "Where Design Meets Performance.",
@@ -47,8 +40,9 @@ const HERO_SLIDES = [
       "Built around performance. Delivered for Maruti Suzuki. With 4,000+ toilet cubicles installed at the Kadkhoda plant, our solutions are made for scale, precision, and demanding environments.",
     src: "/marutiF.webp",
     mobileSrc: "/marutiMF.webp",
-    alt: "Maruti Suzuki Toilet Cubicle Partition",
+    alt: "Maruti Suzuki  Toilet Cubicle Partition",
   },
+
   {
     id: 5,
     title: "Custom Cubicles for Every Space.",
@@ -56,8 +50,9 @@ const HERO_SLIDES = [
       "Designed for demanding footfall. Delivered across 50+ MCD & McDonald’s outlets, our toilet cubicles combine durability, hygiene, and consistent performance across every location.",
     src: "/MCDF.webp",
     mobileSrc: "/mcdMF.webp",
-    alt: "McDonald Toilet Cubicle",
+    alt: "McDonald Toilet Cubicle ",
   },
+
   {
     id: 4,
     title: "Built for Modern Washrooms.",
@@ -85,6 +80,7 @@ const projects = [
       "500+ toilet cubicles installed at the Foxconn facility for Apple",
     button: "View Project",
   },
+
   {
     id: 1,
     image: "/hero2/marutiDoor.webp",
@@ -95,6 +91,7 @@ const projects = [
     description: "Built around performance. Delivered for Maruti Suzuki.",
     button: "View Project",
   },
+
   {
     id: 3,
     image: "/hero2/mcd.webp",
@@ -106,6 +103,7 @@ const projects = [
       "Restroom cubicle solutions across multiple outlets pan India.",
     button: "View Project",
   },
+
   {
     id: 4,
     image: "/hero2/oppo.webp",
@@ -121,6 +119,7 @@ const projects = [
 
 /* ============================================================
    TYPEWRITER
+   Optimized with timeout instead of setInterval.
 ============================================================ */
 
 interface TypewriterTextProps {
@@ -195,9 +194,7 @@ interface ProjectCardProps {
   project: (typeof projects)[number];
 }
 
-const ProjectCard = memo(function ProjectCard({
-  project,
-}: ProjectCardProps) {
+const ProjectCard = memo(function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article
       className="
@@ -220,6 +217,7 @@ const ProjectCard = memo(function ProjectCard({
             alt={project.alt}
             fill
             sizes="(max-width: 767px) 43vw, 220px"
+            loading="lazy"
             className="
               object-cover
               transition-transform
@@ -236,12 +234,15 @@ const ProjectCard = memo(function ProjectCard({
 
         <div className="flex min-w-0 flex-1 flex-col justify-between px-4 py-4">
           <div>
+            {/* LOGO */}
+
             <div className="mb-3 flex h-[40px] items-center">
               <Image
                 src={project.logo}
                 alt={`${project.title} logo`}
                 width={100}
                 height={30}
+                loading="lazy"
                 className="
                   max-h-[30px]
                   w-auto
@@ -252,14 +253,20 @@ const ProjectCard = memo(function ProjectCard({
               />
             </div>
 
+            {/* TITLE */}
+
             <h3 className="text-[17px] font-semibold leading-tight text-[#202020]">
               {project.title}
             </h3>
+
+            {/* DESCRIPTION */}
 
             <p className="mt-2 line-clamp-3 text-[9.5px] leading-[1.5] text-[#777]">
               {project.description}
             </p>
           </div>
+
+          {/* CTA */}
 
           <Link
             href="/projects"
@@ -300,7 +307,7 @@ const ProjectCard = memo(function ProjectCard({
 });
 
 /* ============================================================
-   HERO SECTION
+   HERO SECTIONp;
 ============================================================ */
 
 export default function HeroSection() {
@@ -348,7 +355,7 @@ export default function HeroSection() {
   }, []);
 
   /* ==========================================================
-     VIDEO MODAL
+     VIDEO MODAL CLOSE
   ========================================================== */
 
   const handleCloseVideo = useCallback(() => {
@@ -400,7 +407,6 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={handleConsultation}
-              aria-label="Book a free consultation"
               className="
                 inline-flex
                 w-fit
@@ -425,6 +431,7 @@ export default function HeroSection() {
               "
             >
               <span>Book a Free Consultation</span>
+
               <span className="text-sm leading-none">→</span>
             </button>
 
@@ -453,19 +460,15 @@ export default function HeroSection() {
 
           <div
             className="
-    mt-5
-    grid
-    grid-cols-1
-    items-stretch
-    gap-4
-    md:gap-6
-    sm:mt-8
-    lg:h-[440px]
-    lg:min-h-[440px]
-    xl:h-[480px]
-    xl:min-h-[480px]
-    lg:grid-cols-[20%_minmax(0,1fr)]
-  "
+              mt-5
+              grid
+              grid-cols-1
+              items-stretch
+              gap-4
+              md:gap-6
+              lg:grid-cols-[20%_80%]
+              sm:mt-8
+            "
           >
             {/* =================================================
                 DESKTOP VIDEO
@@ -475,32 +478,25 @@ export default function HeroSection() {
               className="
                 relative
                 hidden
-                h-full
-                min-h-0
                 overflow-hidden
                 rounded-[22px]
                 border
                 border-black/5
                 bg-[#f4f3ef]
                 shadow-sm
-                lg:block
+                lg:flex
               "
             >
               <video
+                src="/assets/video/meg (1).mp4"
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="none"
-                poster="/poster.webp"
-                className="absolute inset-0 h-full w-full object-cover"
+                preload="metadata"
+                className="h-full w-full object-cover"
                 aria-hidden="true"
-              >
-                <source
-                  src="/assets/video/meg (1).mp4"
-                  type="video/mp4"
-                />
-              </video>
+              />
             </div>
 
             {/* =================================================
@@ -511,8 +507,6 @@ export default function HeroSection() {
               className="
                 relative
                 flex
-                aspect-video
-                w-full
                 overflow-hidden
                 rounded-[22px]
                 border
@@ -523,20 +517,15 @@ export default function HeroSection() {
               "
             >
               <video
+                src="/assets/video/CLIP 4 COMPRESSED.mp4"
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="none"
-                poster="/poster-2.webp"
-                className="absolute inset-0 h-full w-full object-cover"
+                preload="metadata"
+                className="h-full w-full object-cover"
                 aria-hidden="true"
-              >
-                <source
-                  src="/assets/video/CLIP 4 COMPRESSED.mp4"
-                  type="video/mp4"
-                />
-              </video>
+              />
             </div>
 
             {/* =================================================
@@ -546,14 +535,14 @@ export default function HeroSection() {
             <div
               className="
                 relative
-                h-[320px]
-                min-w-0
+                min-h-[320px]
                 w-full
                 overflow-hidden
                 rounded-[22px]
                 shadow-sm
-                sm:h-[380px]
-                lg:h-full
+                sm:min-h-[380px]
+                lg:min-h-[440px]
+                xl:min-h-[480px]
               "
             >
               <Swiper
@@ -564,6 +553,7 @@ export default function HeroSection() {
                 }}
                 speed={650}
                 loop
+                watchSlidesProgress
                 pagination={{
                   clickable: true,
                 }}
@@ -578,23 +568,53 @@ export default function HeroSection() {
                 {HERO_SLIDES.map((slide, index) => (
                   <SwiperSlide
                     key={slide.id}
-                    className="relative !h-full w-full"
+                    className="
+                      relative
+                      h-[200px]
+                      w-full
+                      sm:min-h-[380px]
+                      lg:min-h-[440px]
+                      xl:min-h-[480px]
+                    "
                   >
-                    <picture className="absolute inset-0 block h-full w-full">
-                      <source
-                        media="(max-width: 767px)"
-                        srcSet={slide.mobileSrc}
-                      />
+                    {/* DESKTOP IMAGE */}
 
-                      <Image
-                        src={slide.src}
-                        alt={slide.alt}
-                        fill
-                        priority={index === 0}
-                        sizes="(max-width: 767px) 100vw, 80vw"
-                        className="object-cover object-center"
-                      />
-                    </picture>
+                    <Image
+                      src={slide.src}
+                      alt={slide.alt}
+                      fill
+                      priority={index === 0}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      sizes="
+                        (max-width: 767px) 0px,
+                        (max-width: 1199px) 80vw,
+                        80vw
+                      "
+                      className="
+                        hidden
+                        object-cover
+                        object-center
+                        md:block
+                      "
+                    />
+
+                    {/* MOBILE IMAGE */}
+
+                    <Image
+                      src={slide.mobileSrc}
+                      alt={slide.alt}
+                      fill
+                      priority={index === 0}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      sizes="100vw"
+                      className="
+                        object-cover
+                        object-center
+                        md:hidden
+                      "
+                    />
+
+                    {/* OVERLAY */}
 
                     <div
                       className="
@@ -638,7 +658,6 @@ export default function HeroSection() {
             p-4
             sm:p-6
           "
-          onClick={handleCloseVideo}
         >
           <div
             className="
@@ -652,8 +671,9 @@ export default function HeroSection() {
               bg-black
               shadow-2xl
             "
-            onClick={(event) => event.stopPropagation()}
           >
+            {/* HEADER */}
+
             <div
               className="
                 flex
@@ -687,7 +707,6 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handleCloseVideo}
-                aria-label="Close video"
                 className="
                   cursor-pointer
                   rounded-full
@@ -697,10 +716,13 @@ export default function HeroSection() {
                   transition-colors
                   hover:bg-white/20
                 "
+                aria-label="Close video"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
+
+            {/* VIDEO */}
 
             <div className="relative aspect-video w-full bg-black">
               <video
@@ -724,7 +746,9 @@ export default function HeroSection() {
 
       <section className="w-full bg-white py-6 md:py-5">
         <div className="mx-auto max-w-[1750px] px-5 md:px-8">
-          {/* DESKTOP GRID */}
+          {/* =================================================
+              DESKTOP GRID
+          ================================================= */}
 
           <div className="hidden min-[1200px]:grid grid-cols-4 gap-[18px]">
             {projects.map((project) => (
@@ -732,7 +756,9 @@ export default function HeroSection() {
             ))}
           </div>
 
-          {/* TABLET + MOBILE */}
+          {/* =================================================
+              TABLET + MOBILE
+          ================================================= */}
 
           <div className="block min-[1200px]:hidden">
             <Swiper
@@ -754,6 +780,7 @@ export default function HeroSection() {
                   slidesPerView: 1,
                   spaceBetween: 14,
                 },
+
                 768: {
                   slidesPerView: 3,
                   spaceBetween: 18,
