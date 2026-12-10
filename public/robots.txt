@@ -1,47 +1,38 @@
 # robots.txt for Megha System
-https://toiletcubiclemanufacturer.com/
+# Website: https://toiletcubiclemanufacturer.com/
 
 # Default rules for all crawlers
 User-agent: *
-
 Allow: /
+Disallow: /feed/
+Disallow: /feed$
+Disallow: /*/feed/
+Disallow: /*/feed$
+Disallow: /*?feed=
+Disallow: /comments/feed/
+Disallow: /rss/
+Disallow: /rss.xml
+Disallow: /atom.xml
 
-# API
-Disallow: /api/
-
-# Temporary/System
-Disallow: /tmp/
-Disallow: /temp/
-Disallow: /cache/
-
-
-# AI Crawlers
+# AI crawlers
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: meta-externalagent
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
 Allow: /
-
-# Yandex
-User-agent: YandexBot
-Allow: /
-
-# Google Ads
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: Adsbot-Google
-Allow: /
-
+Disallow: /feed/
+Disallow: /feed$
+Disallow: /*/feed/
+Disallow: /*/feed$
+Disallow: /*?feed=
+Disallow: /comments/feed/
+Disallow: /rss/
+Disallow: /rss.xml
+Disallow: /atom.xml
 
 # Sitemap
-https://toiletcubiclemanufacturer.com/sitemap.xml
+Sitemap: https://toiletcubiclemanufacturer.com/sitemap.xml
