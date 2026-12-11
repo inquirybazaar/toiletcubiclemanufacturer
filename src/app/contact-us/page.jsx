@@ -1,7 +1,9 @@
 import React from "react";
 import Contact from "./Contact";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+  alternates: { canonical: canonicalUrl("/contact-us") },
   title: "Contact Megha Systems | Toilet Cubicle",
   description:
     "Get in touch with Megha Systems for toilet cubicles, washroom partitions, customized solutions, project enquiries, and professional installation services.",

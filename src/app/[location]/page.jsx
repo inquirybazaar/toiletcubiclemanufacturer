@@ -5,6 +5,7 @@ import ToiletCubicle from "./ToiletCubicle";
 import RestRoom from "./RestRoom";
 import Commercial from "./Commercial";
 import ToiletCubiclePartition from "./ToiletCubiclesPartition";
+import { canonicalUrl } from "@/lib/seo";
 
 // ============================================================
 // ALLOWED CITIES
@@ -178,9 +179,11 @@ export async function generateMetadata({ params }) {
   }
 
   const { city, type } = pageData;
+  const canonical = canonicalUrl(`/${encodeURIComponent(location)}`);
 
   if (type === "toilet") {
     return {
+      alternates: { canonical },
       title: `Toilet Cubicle in ${city} | Toilet Partition Price`,
       description: `Find durable toilet cubicles in ${city} from Megha Systems. Explore HPL toilet cubicles and partitions with custom designs, quality materials, installation, and competitive pricing.`,
     };
@@ -188,6 +191,7 @@ export async function generateMetadata({ params }) {
 
   if (type === "restroom") {
     return {
+      alternates: { canonical },
       title: `Restroom Cubicle in ${city} | Restroom Partition Price`,
       description: `Looking for a restroom cubicle in ${city}? Megha Systems offers durable HPL restroom cubicles and partitions with custom designs, professional installation, and competitive pricing.`,
     };
@@ -195,6 +199,7 @@ export async function generateMetadata({ params }) {
 
   if (type === "commercial") {
     return {
+      alternates: { canonical },
       title: `Commercial Toilet Cubicle Manufacturer in ${city} | Megha Systems`,
       description: `Looking for commercial toilet cubicles in ${city}? Megha Systems offers customized HPL toilet cubicles and durable restroom partition solutions for commercial projects.`,
     };
@@ -202,6 +207,7 @@ export async function generateMetadata({ params }) {
 
   if (type === "partition") {
     return {
+      alternates: { canonical },
       title: `Toilet Cubicle Partition in  ${city} |Megha Systems`,
       description: `Get durable toilet cubicle partitions in ${city} from Megha Systems. Explore customized HPL and HDF partition solutions for commercial and institutional washrooms.`,
     };
