@@ -21,8 +21,7 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Megha Systems | Toilet Cubicle Partition & Restroom Partition in India",
+  title: "Toilet Cubicle Partition & Restroom Partition in India | Megha Systems",
   description:
     "Explore premium toilet cubicles and washroom partition by Megha Systems, from standard and luxury cubicles to kids, urinal, wall-hung, and customized systems.",
 };
