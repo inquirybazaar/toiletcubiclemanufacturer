@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "./components/SiteChrome";
+import CatalogDownload from "@/components/CatalogDownload";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
       <body className="min-h-full relative flex flex-col">
         <SiteChrome>{children}</SiteChrome>
+        
       </body>
     </html>
   );

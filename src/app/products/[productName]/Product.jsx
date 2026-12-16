@@ -18,6 +18,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { MdOutlineAddShoppingCart } from "react-icons/md";
 import CheckoutPopup from "@/components/CheckoutPopup";
+import CatalogDownload  from "@/components/CatalogDownload";
 
 export default function ProjectDetail() {
   const { productName } = useParams();
@@ -320,14 +321,7 @@ export default function ProjectDetail() {
                   <ArrowRight size={18} />
                 </Link>
 
-                <a
-                  href="/catalog.pdf"
-                  download
-                  className="w-full bg-white text-blue-950 mt-3 py-3.5 font-bold flex justify-center items-center gap-2 rounded-xl hover:bg-blue-50 transition-colors shadow-md"
-                >
-                  <span>Download Catalog</span>
-                  <FileText size={18} />
-                </a>
+                <CatalogDownload />
               </div>
             </div>
             {project.slider && (
