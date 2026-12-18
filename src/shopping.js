@@ -1,7 +1,7 @@
 export const shoppingProducts = [
   {
     name: "Toilet Cubicle Partition",
-    price: 12500,
+    price: 12000,
     oldPrice: 14000,
     slug: "toilet-cubicle-partition",
     image: "/shopping/toilet-cubcle-mob.webp",
@@ -329,7 +329,7 @@ export const shoppingProducts = [
   {
     name: "Office Cubicle Partition",
     slug: "office-cubicle-partition",
-    price: 13000,
+    price: 13500,
     oldPrice: 15000,
     image: "/shopping/office-mob.webp",
 
@@ -414,8 +414,8 @@ export const shoppingProducts = [
   {
     name: "Restroom Cubicle Partition",
     slug: "restroom-cubicle-partition",
-    price: 12500,
-    oldPrice: 14000,
+    price: 16000,
+    oldPrice: 18000,
     image: "/shopping/Restroom-mob.webp",
 
     images: [
@@ -580,7 +580,7 @@ export const shoppingProducts = [
   {
     name: "Public Restroom Cubicle",
     slug: "public-restroom-cubicle",
-    price: 13000,
+    price: 10000,
     oldPrice: 15000,
     image: "/shopping/public-mob.webp",
 
@@ -762,7 +762,7 @@ export const shoppingProducts = [
   {
     name: "Toilet Partitions Solutions",
     slug: "toilet-partitions-solutions",
-    price: 13000,
+    price: 11000,
     oldPrice: 15000,
     image: "/shopping/parti-sol-mob.webp",
 
