@@ -233,7 +233,7 @@ export default function FooterSection() {
                 </a>
 
                 <a
-                  href="https://www.instagram.com/megha_systems_restroomcubicles"
+                  href="https://www.instagram.com/megha_systems_toilet_cubicles"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-[#0b1329] transition-all shadow-sm"
